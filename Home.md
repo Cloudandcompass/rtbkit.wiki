@@ -4,4 +4,6 @@ Pull-requests are encouraged and issues can be reported in the [GitHub Issue Tra
 
 General questions about RTBkit should find answers on the [RTBkit website](http://rtbkit.org/).
 
+Pages in this wiki:
+
 * [Getting Started](wiki/Getting Started)
