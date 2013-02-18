@@ -2,4 +2,6 @@ Documentation for the RTBkit Technical Preview Release is still a work in progre
 
 Pull-requests are encouraged and issues can be reported in the [GitHub Issue Tracker](https://github.com/rtbkit/rtbkit-preview/issues).
 
+General questions about RTBkit should find answers on the [RTBkit website](http://rtbkit.org/).
+
 * [Getting Started](wiki/Getting Started)
