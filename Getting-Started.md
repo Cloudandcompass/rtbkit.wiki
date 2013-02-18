@@ -1,3 +1,5 @@
+# Machine-level Setup
+
 RTBkit was developed and is tested to run on [Ubuntu 12.04.2 LTS (Precise Pangolin)](http://releases.ubuntu.com/precise/). 
 
 You should run the following command to ensure you have all of the required dependencies which can be installed via apt:
@@ -13,3 +15,26 @@ python-setuptools ant openjdk-7-jdk libcppunit-dev doxygen \
 libfreetype6-dev libpng-dev python-tk tk-dev python-virtualenv \
 liblzma-dev sshfs rake ipmitool zookeeperd
 </pre>
+
+# User-level Setup
+
+## Environment Variables
+
+Add the following to your ~/.profile and/or whatever your shell requires for the equivalent effect:
+
+<pre>
+# Add local directory for libraries, etc
+mkdir -p $HOME/local/bin
+PATH="$HOME/local/bin:$PATH"
+ 
+mkdir -p $HOME/local/lib
+export LD_LIBRARY_PATH="$HOME/local/lib:$LD_LIBRARY_PATH"
+ 
+export PKG_CONFIG_PATH="$HOME/local/lib/pkgconfig/:$HOME/local/lib/pkg-config/"
+</pre>
+
+## platform-deps
+
+You'll need to install a bunch of dependencies which are wrapped up in the Datacratic platform-deps repo:
+
+`git clone https://github.com/datacratic/platform-deps.git && cd platform-deps && git submodule update --init && make -k all`
