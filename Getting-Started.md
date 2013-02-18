@@ -1,4 +1,6 @@
-To build RTBkit you will need an Ubuntu 12.04 machine. You should run the following command to ensure you have all the required dependencies which can be installed via apt:
+RTBkit was developed and is tested to run on [Ubuntu 12.04.2 LTS (Precise Pangolin)](http://releases.ubuntu.com/precise/). 
+
+You should run the following command to ensure you have all of the required dependencies which can be installed via apt:
 
 <pre>$ sudo apt-get install git-core g++ libbz2-dev \
 liblzma-dev libcrypto++-dev libpqxx3-dev scons libicu-dev \
