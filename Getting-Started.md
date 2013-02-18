@@ -1,3 +1,4 @@
+This guide will show you how to set up a machine and user environment to build RTBkit and run a demo program.
 
 # Machine-level Setup
 
