@@ -1,1 +1,1 @@
-* [wiki/Getting Started](Getting Started)
+* [Getting Started](wiki/Getting Started)
