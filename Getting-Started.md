@@ -35,6 +35,11 @@ export PKG_CONFIG_PATH="$HOME/local/lib/pkgconfig/:$HOME/local/lib/pkg-config/"
 
 ## platform-deps
 
-You'll need to install a bunch of dependencies which are wrapped up in the Datacratic platform-deps repo:
+You'll need to install a bunch of dependencies which are wrapped up in the [Datacratic platform-deps repo](https://github.com/datacratic/platform-deps):
 
-`git clone https://github.com/datacratic/platform-deps.git && cd platform-deps && git submodule update --init && make -k all`
+<pre>
+$ git clone https://github.com/datacratic/platform-deps.git
+$ cd platform-deps
+$ git submodule update --init
+$ make -k all`
+</pre>
