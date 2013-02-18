@@ -1,6 +1,6 @@
 This guide will show you how to set up a machine and user environment to build RTBkit and run a demo program.
 
-# Machine-level Setup
+## Machine-level Setup
 
 RTBkit was developed and is tested to run on [Ubuntu 12.04.2 LTS (Precise Pangolin)](http://releases.ubuntu.com/precise/). 
 
@@ -18,9 +18,9 @@ libfreetype6-dev libpng-dev python-tk tk-dev python-virtualenv \
 liblzma-dev sshfs rake ipmitool zookeeperd
 </pre>
 
-# User-level Setup
+## User-level Setup
 
-## Environment Variables
+### Environment Variables
 
 Add the following to your ~/.profile and/or whatever your shell requires for the equivalent effect:
 
@@ -35,7 +35,7 @@ export LD_LIBRARY_PATH="$HOME/local/lib:$LD_LIBRARY_PATH"
 export PKG_CONFIG_PATH="$HOME/local/lib/pkgconfig/:$HOME/local/lib/pkg-config/"
 </pre>
 
-## platform-deps
+### platform-deps
 
 You'll need to install a bunch of dependencies which are wrapped up in the [Datacratic platform-deps repo](https://github.com/datacratic/platform-deps):
 
