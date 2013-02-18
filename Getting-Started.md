@@ -43,5 +43,20 @@ You'll need to install a bunch of dependencies which are wrapped up in the [Data
 $ git clone https://github.com/datacratic/platform-deps.git
 $ cd platform-deps
 $ git submodule update --init
-$ make -k all`
+$ make -k all
 </pre>
+
+## Building RTBkit
+
+Now you're ready to build RTBkit proper.
+
+<pre>
+$ git clone https://github.com/rtbkit/rtbkit-preview.git
+$ cd rtbkit-preview
+$ git submodule update --init
+$ make nodejs_dependencies
+$ make compile
+$ make test
+</pre>
+
+## Now what?
