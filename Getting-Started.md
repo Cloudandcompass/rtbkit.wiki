@@ -60,3 +60,5 @@ $ make test
 </pre>
 
 ## Now what?
+
+The best entry-points into the RTBkit source are in the /examples directory, especially the rtbkit_integration_test, which can be run with `make run_rtbkit_integration_test`
