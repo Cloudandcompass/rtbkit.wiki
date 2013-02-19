@@ -7,4 +7,4 @@ General questions about RTBkit should find answers on the [RTBkit website](http:
 Documentation:
 
 * [What is RTBkit?](http://rtbkit.com/site/what-is-rtbkit) (includes high-level architectural overview)
-* [Getting Started](wiki/Getting Started)
+* [Getting Started](wiki/Getting Started) (Installation and build instructions)
