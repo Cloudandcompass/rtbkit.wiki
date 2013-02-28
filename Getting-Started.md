@@ -50,6 +50,8 @@ $ git submodule update --init
 $ make -k all
 </pre>
 
+If you have trouble compiling these dependencies, you may find some help in the [platform-deps README](https://github.com/datacratic/platform-deps/blob/master/README.md). One known issue is that it takes a fair bit of memory to compile these dependencies depending on how much parallelization you use with `make`.
+
 ## Building RTBkit
 
 Now you're ready to build RTBkit proper.
