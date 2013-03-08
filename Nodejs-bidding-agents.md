@@ -16,6 +16,7 @@ This reference describes the methods that are available in the BiddingAgent obje
     var agent = new RTBkit.BiddingAgent("myAgent", serviceProxies);
     agent.onBidRequest = function( ... ){ agent.doBid( ... ); } 
     agent.start()
+    agent.doConfig( ... )
     
 ## Bidding Agent Control Methods
 
