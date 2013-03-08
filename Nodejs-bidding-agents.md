@@ -6,16 +6,14 @@ This reference describes the methods that are available in the BiddingAgent obje
 
 ## Constructor
 
-`
-var RTBkit = require('rtb');
-var services = require('services');
-
-var zookeeperUri = "localhost:2181"; // must point to same Zookeeper as routers
-
-var services = new services.ServiceProxies();
-services.useZookeeper(zookeeperUri);
-var agent = new RTBkit.BiddingAgent("myAgent", serviceProxies);
-`
+    var RTBkit = require('rtb');
+    var services = require('services');
+    
+    var zookeeperUri = "localhost:2181"; // must point to same Zookeeper as routers
+    
+    var services = new services.ServiceProxies();
+    services.useZookeeper(zookeeperUri);
+    var agent = new RTBkit.BiddingAgent("myAgent", serviceProxies);
 
 
 ## Bidding Agent Control Methods
