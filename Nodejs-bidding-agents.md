@@ -14,8 +14,9 @@ This reference describes the methods that are available in the BiddingAgent obje
     var services = new services.ServiceProxies();
     services.useZookeeper(zookeeperUri);
     var agent = new RTBkit.BiddingAgent("myAgent", serviceProxies);
-
-
+    agent.onBidRequest = function( ... ){ agent.doBid( ... ); } 
+    agent.start()
+    
 ## Bidding Agent Control Methods
 
 `init()`
