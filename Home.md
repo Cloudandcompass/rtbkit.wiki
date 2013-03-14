@@ -10,5 +10,3 @@ Documentation:
 * [Getting Started](wiki/Getting Started) (Installation and build instructions)
 * [NodeJS Bidding Agents](wiki/NodeJS Bidding Agents)
 * [Architecture](wiki/Architecture)
-
-This is a test
