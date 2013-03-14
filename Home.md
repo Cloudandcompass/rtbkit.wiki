@@ -7,6 +7,6 @@ General questions about RTBkit should find answers on the [RTBkit website](http:
 Documentation:
 
 * [What is RTBkit?](http://rtbkit.com/site/what-is-rtbkit) (includes high-level architectural overview)
-* [Getting Started](wiki/Getting Started) (Installation and build instructions)
-* [NodeJS Bidding Agents](wiki/NodeJS Bidding Agents)
-* [Architecture](wiki/Architecture)
+* [[Getting Started]] (Installation and build instructions)
+* [[NodeJS Bidding Agents]]
+* [[Architecture]]
