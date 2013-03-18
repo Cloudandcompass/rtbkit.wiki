@@ -15,7 +15,7 @@ Additionally, we intend to support a runnable demo which implements a fully-func
 * External API stability.  We won't be able to commit to an unchanging ABI, but any changes required after this release will be small and incremental.
 * Exchange Connectors: C++ connectors for some popular exchanges such as the Rubicon Project and AppNexus
 * Fixed Price Bidding Agent: A fully functional bidding agent that will bid a fixed price.
-* Runnable Demo
+* Runnable Demo: Ability to run a fully functional bidder given a user's credentials on Rubicon Project or AppNexus.
 
 #### Reference Material
 * System Architecture: Document describing the architecture of RTBKit, focusing on the core components and the interaction between them
