@@ -49,13 +49,14 @@ Additionally, we intend to support a runnable demo which implements a fully-func
 
 #### Operations, Administration and Management 
 * Basic UI
-* * Exchange configuration
+*  Exchange configuration
 Banker introspection
 Access to Graphite
 Monitor status of all components
-Single-node RTBKit AMI
-Back-up scripts for Master Banker
-Q3 & Q4 2013 - Focus on High-Availability
+* Single-node RTBKit AMI
+* Back-up scripts for Master Banker
+
+## Q3 & Q4 2013 - Focus on High-Availability
 
 Features
 High Availability for all core components: Currently high-availability is supported only for routers and bidding agents. We will support HA for augmentors, post-auction service and the master banker.
