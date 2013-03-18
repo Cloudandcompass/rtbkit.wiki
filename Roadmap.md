@@ -3,18 +3,19 @@ RTBkit is an open-source software framework designed to make it easy to create r
 
 RTBKit is software that is used by production systems at Datacratic and we are very committed that feature-specification should be informed by production and end-user experience as well as engineering considerations around high-availability, reliability and performance guarantees. The following document represents a first-cut at a feature and documentation roadmap for the coming year. We fully expect that this list will change somewhat as RTBKit is adopted by a wider and diverse community of users. As such user feedback is of course most welcome.
 
-Please refer to the !architecture document for a detailed description of the components mentioned in this document.
+Please refer to the [Architecture document](Architecture) for a detailed description of the components mentioned in this page.
 ## Milestones
 ### Q1 2013 - Focus on API stability and documentation
 
 A user of RTBkit must supply the following plugins: Exchange Connectors, Ad Server Connectors, Bidding Agents and Data Loggers. Exchange connectors are responsible for translating exchange-specific bid requests to standard internal bid requests and Ad Server connectors will normalize campaign events to standard internal requests. The focus of this release is to make sure that our internal representation is general enough to support a wide variety of external-facing components such as exchanges and ad servers. Bidding Agents and Data Loggers are to a large extent internal-facing and should therefore be more stable.
 Additionally, we intend to support a runnable demo which implements a fully-functional bidder given a user's credentials on a particular exchange such as AppNexus or The Rubicon Project.
-####Features
+
+#### Features
 * External API stability.  We won't be able to commit to an unchanging ABI, but any changes required after this release will be small and incremental.
 * Exchange Connectors: C++ connectors for some popular exchanges such as the Rubicon Project and AppNexus
 * Fixed Price Bidding Agent: A fully functional bidding agent that will bid a fixed price.
 * Runnable Demo
-####Reference Material
+#### Reference Material
 System Architecture: Document describing the architecture of RTBKit, focusing on the core components and the interaction between them
 Lifetime of a bid request; Document describing which components are involved as a bid request flows through the system
 Banker Documentation: Document describing the design of the banker as well at its REST API and backend(Redis) data format
