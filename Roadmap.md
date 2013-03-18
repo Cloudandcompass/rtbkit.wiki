@@ -7,7 +7,7 @@ Please refer to the [Architecture document](Architecture) for a detailed descrip
 ## Milestones
 ### Q1 2013 - Focus on API stability and documentation
 
-A user of RTBkit must supply the following plugins: Exchange Connectors, Ad Server Connectors, Bidding Agents and Data Loggers. Exchange connectors are responsible for translating exchange-specific bid requests to standard internal bid requests and Ad Server connectors will normalize campaign events to standard internal requests. The focus of this release is to make sure that our internal representation is general enough to support a wide variety of external-facing components such as exchanges and ad servers. Bidding Agents and Data Loggers are to a large extent internal-facing and should therefore be more stable.
+A user of RTBkit must supply the following plugins: Exchange Connectors, Ad Server Connectors, Bidding Agents and Data Loggers. Exchange connectors are responsible for translating exchange-specific bid requests to standard internal bid requests and Ad Server connectors will normalize campaign events to standard internal events. The focus of this release is to make sure that our internal representation is general enough to support a wide variety of external-facing components such as exchanges and ad servers. Bidding Agents and Data Loggers are to a large extent internal-facing and should therefore be more stable.
 Additionally, we intend to support a runnable demo which implements a fully-functional bidder given a user's credentials on a particular exchange such as AppNexus or The Rubicon Project.
 
 #### Features
