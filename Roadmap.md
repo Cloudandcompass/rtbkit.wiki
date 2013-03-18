@@ -16,7 +16,7 @@ Additionally, we intend to support a runnable demo which implements a fully-func
 * Fixed Price Bidding Agent: A fully functional bidding agent that will bid a fixed price.
 * Runnable Demo
 
-### Reference Material
+#### Reference Material
 System Architecture: Document describing the architecture of RTBKit, focusing on the core components and the interaction between them
 Lifetime of a bid request; Document describing which components are involved as a bid request flows through the system
 Banker Documentation: Document describing the design of the banker as well at its REST API and backend(Redis) data format
