@@ -32,21 +32,24 @@ Additionally, we intend to support a runnable demo which implements a fully-func
 * How to set up a single node RTBkit installation with per-uid bidding (Redis-based)
 * How to integrate with an ad server
 
-Q2 2013 - Focus on scalability, multiple data centers and language bindings
+### Q2 2013 - Focus on scalability, multiple data centers and language bindings
 
-Features
-Language Bindings(Java, Python)
-Multiple data center support: Currently each data center needs to operate independently. This feature adds the ability to share budgets across data centers.
-Documentation
-Service Monitor Design: Document how the Service Monitor ensures that all components are healthy and stops bidding when any critical component fails.
-Troubleshooting document
-Tutorials
-How to share budgets over multiple data centers
-How to Implement a simple uniform spend pacer
-How to set up a multi-router RTBKit for load balancing
-Operations, Administration and Management 
-Basic UI
-Exchange configuration
+#### Features
+* Language Bindings(Java, Python)
+* Multiple data center support: Currently each data center needs to operate independently. This feature adds the ability to share budgets across data centers.
+
+#### Documentation
+* Service Monitor Design: Document how the Service Monitor ensures that all components are healthy and stops bidding when any critical component fails.
+* Troubleshooting document
+
+#### Tutorials
+* How to share budgets over multiple data centers
+* How to Implement a simple uniform spend pacer
+* How to set up a multi-router RTBKit for load balancing
+
+#### Operations, Administration and Management 
+* Basic UI
+* * Exchange configuration
 Banker introspection
 Access to Graphite
 Monitor status of all components
