@@ -17,19 +17,21 @@ Additionally, we intend to support a runnable demo which implements a fully-func
 * Runnable Demo
 
 #### Reference Material
-System Architecture: Document describing the architecture of RTBKit, focusing on the core components and the interaction between them
-Lifetime of a bid request; Document describing which components are involved as a bid request flows through the system
-Banker Documentation: Document describing the design of the banker as well at its REST API and backend(Redis) data format
-Graphite Keys: Description of all keys that are logged to Graphite by RTBKit's core components
-ZooKeeper nodes: RTBKit uses ZooKeeper for service discovery. Document the hierarchy and type of nodes
-Plugins API documentation for Exchange Connectors, Ad Server Connector and Bidding Agents
-Tutorials
-How to write an exchange connector
-How to write a bidding agent
-How to write an augmentor
-How to write a logger
-How to set up a single node RTBkit installation with per-uid bidding (Redis-based)
-How to integrate with an ad server
+* System Architecture: Document describing the architecture of RTBKit, focusing on the core components and the interaction between them
+* Lifetime of a bid request; Document describing which components are involved as a bid request flows through the system
+* Banker Documentation: Document describing the design of the banker as well at its REST API and backend(Redis) data format
+* Graphite Keys: Description of all keys that are logged to Graphite by RTBKit's core components
+* ZooKeeper nodes: RTBKit uses ZooKeeper for service discovery. Document the hierarchy and type of nodes
+* Plugins API documentation for Exchange Connectors, Ad Server Connector and Bidding Agents
+
+#### Tutorials
+* How to write an exchange connector
+* How to write a bidding agent
+* How to write an augmentor
+* How to write a logger
+* How to set up a single node RTBkit installation with per-uid bidding (Redis-based)
+* How to integrate with an ad server
+
 Q2 2013 - Focus on scalability, multiple data centers and language bindings
 
 Features
