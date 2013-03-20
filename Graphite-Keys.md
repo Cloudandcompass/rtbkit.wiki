@@ -4,7 +4,7 @@ Most RTBkit components log real-time information and metrics in [Graphite](http:
 
 This page gives some information about what those keys mean.
 
-Note that keys for each components are prefixed by an installation name and a node name (given as command line parameters) when launching each component. For example, starting the router with an installation (e.g. **prod**) and a node name (e.g. on server **rtb1**) would give :
+Note that keys for each component are prefixed by an installation name and a node name (given as command line parameters) when launching each component. For example, starting the router with an installation (e.g. **prod**) and a node name (e.g. on server **rtb1**) would give :
 
 <code>prod.rtb1.router.bid</code>
 
