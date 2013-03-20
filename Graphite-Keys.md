@@ -2,7 +2,7 @@
 
 Most RTBkit components log real-time information and metrics in [Graphite](http://graphite.wikidot.com/). This has proven invaluable for monitoring the current state of the RTB stack.
 
-This page gives some information about what those key means.
+This page gives some information about what those key mean.
 
 Note that keys for each components are prefixed by an installation name and a node name (given as command line parameters) when launching each component. For example, starting the router with an installation (e.g. **prod**) and a node name (e.g. on server **rtb1**) would give :
 
