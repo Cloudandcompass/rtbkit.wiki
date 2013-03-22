@@ -202,6 +202,7 @@ Finally, we make sure that `BiddingAgent` is also initialized.
         BiddingAgent::start();
         setConfig();
     }
+} // struct FixedPricedBiddingAgent
 ```
 
 In the `start` function we start the various message loops that compose our service. While we're at it, we also take the opportunity to tell the world about the configuration for our agent so that we can start receiving bid requests.
@@ -226,6 +227,7 @@ RTBKit requires a [Zookeeper](http://zookeeper.apache.org/) instance to do servi
     agent.init();
     agent.start();
     while (true) this_thread::sleep_for(chrono::seconds(10));
+}
 ```
 
 We finish things up by instantiating our agent using the service proxies object we just created and a unique service name which will be used for discovery. All that's left now is to initialize the agent, and start it and put the main thread to sleep while the background message loop does its thing.
