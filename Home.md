@@ -8,6 +8,7 @@ Documentation:
 
 * [What is RTBkit?](http://rtbkit.com/site/what-is-rtbkit) (includes high-level architectural overview)
 * [[Getting Started]] (Installation and build instructions)
+* [[How to write a bidding agent]]
 * [[NodeJS Bidding Agents]]
 * [[Architecture]]
 * [[Roadmap]]
