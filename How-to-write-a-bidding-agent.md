@@ -42,7 +42,7 @@ In addition to this mandatory filter, there are several other optional filters t
 * languages and locations
 * segments
 * exchanges
-* postion relative to the page's fold
+* position relative to the page's fold
 * hour of the week
 * user partitions
 * augmentation tags (see below)
@@ -54,7 +54,7 @@ In addition to this mandatory filter, there are several other optional filters t
 
 Next, we tell the router that we'd be interested in having our bid requests augmented by our [frequency cap example](https://github.com/rtbkit/rtbkit-preview/blob/master/examples/augmentor_ex.cc) and set the frequency cap ceiling to `42`. Since we don't want to see bid requests that haven't been augmented or that have hit our frequency cap ceiling, we also tell the router to filter out any bid request that doesn't contain the augmentation tag set by the frequency cap example.
 
-In this case, we use the augmentors output purely for filtering but it's still possible to retrieve information injected by an augmentor while we're making our bid decision.
+In this case, we use the augmenters output purely for filtering but it's still possible to retrieve information injected by an augmenter or while we're making our bid decision.
 
 ```c++
     doConfig(config.toJson());
@@ -80,13 +80,13 @@ void bid(
 {
 ```
 
-For our example, we'll shove the entire logic of the bidding agent within a `bid` function that will be called by the [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) class everytime it receives a bid request from a router.
+For our example, we'll shove the entire logic of the bidding agent within a `bid` function that will be called by the [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) class every time it receives a bid request from a router.
 
 ```c++
     for (Bid & bid : bids) {
 ```
 
-The `bids` object we get in the [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) callback is used to make our bid. It's contains a `Bid` objects for each of the available spots that match our agent configuration and that we can bid on. Spots from the bid request that our agent can't bid on will not apear in this array.
+The `bids` object we get in the [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) callback is used to make our bid. It contains a `Bid` objects for each of the available spot that match our agent's configuration and that we can bid on. Spots from the bid request that our agent can't bid on will not appear in this array.
 
 ```c++
         int availableCreative = bid.availableCreatives.front();
@@ -234,4 +234,4 @@ RTBKit requires a [Zookeeper](http://zookeeper.apache.org/) instance to do servi
 
 We finish things up by instantiating our agent using the service proxies object we just created and a unique service name which will be used for service discovery through Zookeeper. All that's left is to initialize the agent, start it and put the main thread to sleep while the background message loop does its thing.
 
-And that's it. You now have a production ready-ish fixed price bidding agent. Enjoy your stay in RTB land!
+And that's it. We now have a production ready-ish fixed price bidding agent.
