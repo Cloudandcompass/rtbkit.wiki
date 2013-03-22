@@ -209,7 +209,7 @@ Finally, we make sure that [`BiddingAgent`](https://github.com/rtbkit/rtbkit-pre
 
 In the `start` function we start the various message loops that compose our service. While we're at it, we also take the opportunity to send our configuration to the agent configuration service so that we can start receiving bid requests.
 
-Note that I'm skipping the `shutdown` function because, as we'll see below, our service is not meant to be shutdown cleanly. In fact, the `shutdown` functions in the various RTBKit services are only ever usefull when writting tests and none of the production runners call `shutdown. We prefer to close services by simply issuing a signal to the process which implies that all our services are crash resistant (or will be eventually) including the bidding agents.
+Note that I'm skipping the `shutdown` function because, as we'll see below, our service is not meant to be shutdown cleanly. In fact, the `shutdown` functions in the various RTBKit services are only ever usefull when writting tests and none of the production runners call `shutdown`. We prefer to close services by simply issuing a signal to the process which implies that all our services are crash resistant (or will be eventually) including the bidding agents.
 
 ```c++
 int main(int argc, char** argv)
