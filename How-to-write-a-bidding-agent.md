@@ -16,13 +16,13 @@ AgentConfig config;
 
 void setConfig()
 {
-	config = AgentConfig();
+    config = AgentConfig();
 ```
 
 Pretty straightforward but we had to start somewhere.
 
 ```c++
-	config.account = {"a", "very", "long", "account", "name", "thingy"};
+    config.account = {"a", "very", "long", "account", "name", "thingy"};
 ```
 
 Here we set up the account using the new and fancy C++11 initialization list[^1]. Accounts are used to keep track of the budget associated with each campaign and they're organized in a hierarchy. How this hierarchy is setup is entirely up to the writer of the bidding agents. A typical setup would be `<campaign>.<strategy>` but, as you can see in the example, you can use whatever silly setup your mind can conjure.
@@ -31,8 +31,8 @@ A more lengthy description of accounts can be found in the [banker's documentati
 
 ```c++
     config.creatives.push_back(Creative(160, 600, "LeaderBoard"));
-	config.creatives.push_back(Creative(300, 250, "BigBox"));
-	config.creatives.push_back(Creative(728, 90,  "LeaderBoard"));
+    config.creatives.push_back(Creative(300, 250, "BigBox"));
+    config.creatives.push_back(Creative(728, 90,  "LeaderBoard"));
 ```
 
 This bit sets up the format of the creatives that our agent is interesting to bid on. Any bid requests that doesn't contain at least one spot that fits one of these impression formats will be filtered out by the router and will never make it to our bidding agent. Less work for us, woo!
@@ -48,8 +48,8 @@ In addition to this mandatory filter, there are several other optional filters t
 * augmentation tags (see below)
 
 ```c++
-	config.addAugmentation("frequency-cap-ex", Json::Value(42));
-	config.augmentationFilter.include.push_back("pass-frequency-cap-ex");
+    config.addAugmentation("frequency-cap-ex", Json::Value(42));
+    config.augmentationFilter.include.push_back("pass-frequency-cap-ex");
 ```
 
 Next, we tell the router that we'd be interested in having our bid requests augmented by our [frequency cap example](https://github.com/rtbkit/rtbkit-preview/blob/master/examples/augmentor_ex.cc) and set the frequency cap ceiling to `42`. Since we don't want to see bid requests that haven't been augmented or that have hit our frequency cap ceiling, we also tell the router to filter out any bid request that doesn't contain the augmentation tag set by the frequency cap example.
@@ -57,7 +57,7 @@ Next, we tell the router that we'd be interested in having our bid requests augm
 In this case, we use the augmentors output purely for filtering but it's still possible to retrieve information injected by an augmentor while we're making our bid decision.
 
 ```c++
-	doConfig(config.toJson());
+    doConfig(config.toJson());
 }
 ```
 
@@ -89,9 +89,9 @@ For our example, we'll shove the entire logic of the bidding agent within the `b
 We'll use the `bids` object to make our bid. It contains an entry for each of the available spots that match our agent configuration.
 
 ```c++
-		int availableCreative = bid.availableCreatives.front();
-		(void) config.creatives[availableCreative];
-		(void) bidRequest->spots[bid.spotIndex];
+        int availableCreative = bid.availableCreatives.front();
+        (void) config.creatives[availableCreative];
+        (void) bidRequest->spots[bid.spotIndex];
 ```
 
 Each `Bid` object contains:
@@ -100,8 +100,8 @@ Each `Bid` object contains:
 Additionally, we can peruse the [bid request](https://github.com/rtbkit/rtbkit-preview/blob/master/common/bid_request.h) object and the augmentations json blob to gain additional data to inform our bid decision. For our example, we don't need fancy logic so we'll just pick the first available creative and continue on our merry way.
 
 ```c++
-	    bid.bid(availableCreative, USD_CPM(2));
-	}
+        bid.bid(availableCreative, USD_CPM(2));
+    }
 ```
 
 Here we register our bid with the `Bid` object by passing along the creative we wish to display and the amount we believe our bid is worth. To specify monetary values, we use the [`Amount` class](https://github.com/rtbkit/rtbkit-preview/blob/master/common/currency.h) which ensures that we don't go bankrupt due to scale bad currency conversions or a mis-scaled value. For example, if we wanted extra precisions for bid price, we could use the `MicroUSD_CPM` struct.
@@ -113,7 +113,7 @@ Here we register our bid with the `Bid` object by passing along the creative we 
 If required, we can also attach some metadata to our bids which will be passed back to our bidding agent in the bid results and the post auction events.
 
 ```c++
-	doBid(id, bids, metadata);
+    doBid(id, bids, metadata);
 }
 ```
 
@@ -140,16 +140,16 @@ SlaveBudgetController budgetController;
 bool accountSetup = false;
 void pace()
 {
-	 if (!accountSetup) {
-		 accountSetup = true;
-		 budgetController.addAccountSync(config.account);
-	 }
+    if (!accountSetup) {
+        accountSetup = true;
+	    udgetController.addAccountSync(config.account);
+    }    
  ```
 
 So the first step is the get the account information for our bidding agent from the master banker. We do this by initiallizing a `SlaveBudgetController` object which will act as a proxy to the master banker. This controller periodically communicates with the master banker to keep its budgets up to date.
 
 ```c++
-	 budgetController.topupTransferSync(config.account, USD(1));
+     budgetController.topupTransferSync(config.account, USD(1));
 }
 ```
 
@@ -168,7 +168,7 @@ Let's create a agent's class which will house the `setConfig`, `bid` and `pace` 
 ```c++
     void init()
     {
-		strictMode(false);
+        trictMode(false);
         onBidRequest = bind(
                 &FixedPriceBiddingAgent::bid, this, _1, _2, _3, _4, _5, _6);
 ```
@@ -216,16 +216,16 @@ int main(int argc, char** argv)
 Home stretch!
 
 ```c++
-	ServiceProxies servicesProxies;
+    ServiceProxies servicesProxies;
 ```
 
 RTBKit requires a [Zookeeper](http://zookeeper.apache.org/) instance to do service discory and a [Carbon](http://graphite.wikidot.com/) instance to dump some runtime metrics. These are specified to the service using the [`ServiceProxies`](https://github.com/datacratic/soa/blob/master/service/service_base.h#L349) class which acts as a proxy to these services and the easiest way to construct an instance of this class is to use a [`bootstrap.json`](https://github.com/rtbkit/rtbkit-preview/blob/master/sample.bootstrap.json) file.
 
 ```c++
-	FixedPriceBiddingAgent agent(serviceProxies, "fixed-price-agent-ex");
-	agent.init();
-	agent.start();
-	while (true) this_thread::sleep_for(chrono::seconds(10));
+    FixedPriceBiddingAgent agent(serviceProxies, "fixed-price-agent-ex");
+    agent.init();
+    agent.start();
+    while (true) this_thread::sleep_for(chrono::seconds(10));
 ```
 
 We finish things up by instantiating our agent using the service proxies object we just created and a unique service name which will be used for discovery. All that's left now is to initialize the agent, and start it and put the main thread to sleep while the background message loop does its thing.
