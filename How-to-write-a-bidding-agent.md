@@ -25,7 +25,7 @@ Pretty straightforward but we had to start somewhere.
     config.account = {"a", "very", "long", "account", "name", "thingy"};
 ```
 
-Here we set up the account using the new and fancy C++11 initialization list[^1]. Accounts are used to keep track of the budget associated with each campaign and they're organized in a hierarchy. How this hierarchy is setup is entirely up to the writer of the bidding agents. A typical setup would be `<campaign>.<strategy>` but, as you can see in the example, you can use whatever silly setup your mind can conjure.
+Here we set up the account using the new and fancy C++11 initialization list. Accounts are used to keep track of the budget associated with each campaign and they're organized in a hierarchy. How this hierarchy is setup is entirely up to the writer of the bidding agents. A typical setup would be `<campaign>.<strategy>` but, as you can see in the example, you can use whatever silly setup your mind can conjure.
 
 A more lengthy description of accounts can be found in the [banker's documentation]().
 
@@ -144,7 +144,7 @@ void pace()
         accountSetup = true;
 	    udgetController.addAccountSync(config.account);
     }    
- ```
+```
 
 So the first step is the get the account information for our bidding agent from the master banker. We do this by initiallizing a `SlaveBudgetController` object which will act as a proxy to the master banker. This controller periodically communicates with the master banker to keep its budgets up to date.
 
@@ -231,6 +231,3 @@ RTBKit requires a [Zookeeper](http://zookeeper.apache.org/) instance to do servi
 We finish things up by instantiating our agent using the service proxies object we just created and a unique service name which will be used for discovery. All that's left now is to initialize the agent, and start it and put the main thread to sleep while the background message loop does its thing.
 
 And that's it. You now have a production ready-ish fixed price bidding agent. Enjoy your stay in RTB land!
-
-
-[^1]: RTBKit makes heavy use of C++11 so learn it and love it. Well makes heavy use of the subset of C++11 that gcc 4.7 supports.
