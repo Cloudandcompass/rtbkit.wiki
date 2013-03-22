@@ -61,7 +61,7 @@ In this case, we use the augmentors output purely for filtering but it's still p
 }
 ```
 
-Finally, we tell the world about our new shiny configuration using `BiddingAgent`'s `doConfig` function. When called, `doConfig` will publish the agent's configuration to the [`AgentConfigurationService`](https://github.com/rtbkit/rtbkit-preview/blob/master/core/agent_configuration/agent_configuration_service.h) which will then repeat it to every [`AgentConfigurationListener`](https://github.com/rtbkit/rtbkit-preview/blob/master/core/agent_configuration/agent_configuration_listener.h) which includes the router, the post-auction loop and any augmenters that have per agent configuration.
+Finally, we tell the world about our new shiny configuration using [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h)'s `doConfig` function. When called, `doConfig` will publish the agent's configuration to the [`AgentConfigurationService`](https://github.com/rtbkit/rtbkit-preview/blob/master/core/agent_configuration/agent_configuration_service.h) which will then repeat it to every [`AgentConfigurationListener`](https://github.com/rtbkit/rtbkit-preview/blob/master/core/agent_configuration/agent_configuration_listener.h) which includes the router, the post-auction loop and any augmenters that have per agent configuration.
 
 Note that an agent can change its configuration at any time by calling `doConfig`. This is useful to update certain filters like `bidProbability` or `maxInFlight` which regulates the volume of the bid request stream that makes it to the agent.
 
@@ -80,13 +80,13 @@ void bid(
 {
 ```
 
-For our example, we'll shove the entire logic of the bidding agent within a `bid` function that will be called by the `BiddingAgent` class everytime it receives a bid request from a router.
+For our example, we'll shove the entire logic of the bidding agent within a `bid` function that will be called by the [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) class everytime it receives a bid request from a router.
 
 ```c++
     for (Bid & bid : bids) {
 ```
 
-The `bids` object we get in the `BiddingAgent` callback is used to make our bid. It's contains a `Bid` objects for each of the available spots that match our agent configuration and that we can bid on. Spots from the bid request that our agent can't bid on will not apear in this array.
+The `bids` object we get in the [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) callback is used to make our bid. It's contains a `Bid` objects for each of the available spots that match our agent configuration and that we can bid on. Spots from the bid request that our agent can't bid on will not apear in this array.
 
 ```c++
         int availableCreative = bid.availableCreatives.front();
@@ -118,7 +118,7 @@ If required, we can also attach some metadata to our bids which will be passed b
 }
 ```
 
-Moment of truth: time to place our bid with the router by calling `BiddingAgent`'s `doBid` function. Once the bid is placed, we'll receive a reply from the router which will trigger one of the following `BiddingAgent` callbacks:
+Moment of truth: time to place our bid with the router by calling [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h)'s `doBid` function. Once the bid is placed, we'll receive a reply from the router which will trigger one of the following [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) callbacks:
 * onWin: we won the auction for at least one of our bids.
 * onLoss: we loss the auction for all our bids.
 * onNoBudget: our account doesn't have the required budget to place the bid.
@@ -165,7 +165,7 @@ Almost done; all that's left is a little bit of glue code.
 struct FixedPriceBiddingAgent : public BiddingAgent {
 ```
 
-Let's create our agent's class which will house the `setConfig`, `bid` and `pace` function that we developped earlier. This class should either compose or derive the `BiddingAgent` class which handles the boring router protocol details.
+Let's create our agent's class which will house the `setConfig`, `bid` and `pace` function that we developped earlier. This class should either compose or derive the [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) class which handles the boring router protocol details.
 
 ```c++
     void init()
@@ -175,7 +175,7 @@ Let's create our agent's class which will house the `setConfig`, `bid` and `pace
                 &FixedPriceBiddingAgent::bid, this, _1, _2, _3, _4, _5, _6);
 ```
 
-In the `init` function we initialize the various components that make up our service. We start by setting up the bidding agent's callbacks. The `strictMode` function call supresses errors when `BiddingAgent` receives a message for which there's no callback defined. Disabling these checks is useful when writting simple example agents or tests.
+In the `init` function we initialize the various components that make up our service. We start by setting up the bidding agent's callbacks. The `strictMode` function call supresses errors when [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) receives a message for which there's no callback defined. Disabling these checks is useful when writting simple example agents or tests.
 
 ```c++
         budgetController.init(getServices()->config);
@@ -189,14 +189,14 @@ Next we setup our proxy to the master banker used by our pacer.
                 [&] (uint64_t) { this->pace(); });
 ```
 
-Here we exploit the fact that `BiddingAgent` is a [`MessageLoop`](https://github.com/datacratic/soa/blob/master/service/message_loop.h) by adding a periodic event source which will call our pacer every 10 seconds.
+Here we exploit the fact that [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) is a [`MessageLoop`](https://github.com/datacratic/soa/blob/master/service/message_loop.h) by adding a periodic event source which will call our pacer every 10 seconds.
 
 ```c++
         BiddingAgent::init();
     }
 ```
 
-Finally, we make sure that `BiddingAgent` is also initialized.
+Finally, we make sure that [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) is also initialized.
 
 ```c++
     void start()
