@@ -120,7 +120,7 @@ If required, we can also attach some metadata to our bids which will be passed b
 
 Moment of truth: time to place our bid with the router by calling [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h)'s `doBid` function. Once the bid is placed, we'll receive a reply from the router which will trigger one of the following [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) callbacks:
 * `onWin`: we won the auction for at least one of our bids.
-* `onLoss`: we loss the auction for all our bids.
+* `onLoss`: we lost the auction for all our bids.
 * `onNoBudget`: our account doesn't have the required budget to place the bid.
 * `onTooLate`: the auction was sent back to the exchange before we could place our bid.
 * `onDroppedBid`: the router didn't receive a bid response for a given bid request.
