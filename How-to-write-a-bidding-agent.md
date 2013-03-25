@@ -165,7 +165,7 @@ Almost done; all that's left is a little bit of glue code.
 struct FixedPriceBiddingAgent : public BiddingAgent {
 ```
 
-Let's create our agent's class which will house the `setConfig`, `bid` and `pace` function that we developed earlier. This class should either compose or derive the [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) class which handles the boring router protocol details.
+Let's create our agent's class which will house the `setConfig`, `bid` and `pace` function that we developed earlier. This class should either compose or derive the [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) class which handles the boiler-plate router protocol details.
 
 ```c++
     void init()
