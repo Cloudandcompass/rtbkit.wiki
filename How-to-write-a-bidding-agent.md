@@ -234,4 +234,4 @@ RTBKit requires a [Zookeeper](http://zookeeper.apache.org/) instance to do servi
 
 We finish things up by instantiating our agent using the service proxies object we just created and a unique service name which will be used for service discovery through Zookeeper. All that's left is to initialize the agent, start it and put the main thread to sleep while the background message loop does its thing.
 
-And that's it. We now have a production ready-ish fixed price bidding agent.
+And that's it. We now have a fully functional fixed price bidding agent.
