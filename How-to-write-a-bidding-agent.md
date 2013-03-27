@@ -25,7 +25,7 @@ Pretty straightforward but we had to start somewhere.
     config.account = {"a", "very", "long", "account", "name", "thingy"};
 ```
 
-Here we set up the account using the new and fancy C++11 initialization list. Accounts are used to keep track of the budget associated with each campaign and they're organized in a hierarchy. How this hierarchy is setup is entirely up to the writer of the bidding agents. A typical setup would be `<campaign>.<strategy>` but, as you can see in the example, you can use whatever setup best fits your setup.
+Here we set up the account using the new and fancy C++11 initialization list. Accounts are used to keep track of the budget associated with each campaign and they're organized in a hierarchy. How this hierarchy is setup is entirely up to the writer of the bidding agents. A typical setup would be `<campaign>.<strategy>` but, as you can see in the example, you can use whatever scheme best fits your setup.
 
 A more lengthy description of accounts can be found in the [banker's documentation]().
 
