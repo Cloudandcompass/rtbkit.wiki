@@ -25,7 +25,7 @@ Pretty straightforward but we had to start somewhere.
     config.account = {"a", "very", "long", "account", "name", "thingy"};
 ```
 
-Here we set up the account using the new and fancy C++11 initialization list. Accounts are used to keep track of the budget associated with each campaign and they're organized in a hierarchy. How this hierarchy is setup is entirely up to the writer of the bidding agents. A typical setup would be `<campaign>.<strategy>` but, as you can see in the example, you can use whatever setup your mind can conjure.
+Here we set up the account using the new and fancy C++11 initialization list. Accounts are used to keep track of the budget associated with each campaign and they're organized in a hierarchy. How this hierarchy is setup is entirely up to the writer of the bidding agents. A typical setup would be `<campaign>.<strategy>` but, as you can see in the example, you can use whatever setup best fits your setup.
 
 A more lengthy description of accounts can be found in the [banker's documentation]().
 
@@ -118,9 +118,9 @@ If required, we can also attach some metadata to our bids which will be passed b
 }
 ```
 
-Moment of truth: time to place our bid with the router by calling [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h)'s `doBid` function. Once the bid is placed, we'll receive a reply from the router which will trigger one of the following [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) callbacks:
-* `onWin`: we won the auction for at least one of our bids.
-* `onLoss`: we lost the auction for all our bids.
+Moment of truth: time to place our bid with the router by calling [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h)'s `doBid` function. Once the bid is placed, we'll receive a reply from the router for each impressions that we bid on which will trigger one of the following [`BiddingAgent`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/bidding_agent/bidding_agent.h) callbacks:
+* `onWin`: we won the auction for the impression.
+* `onLoss`: we lost the auction for the impression.
 * `onNoBudget`: our account doesn't have the required budget to place the bid.
 * `onTooLate`: the auction was sent back to the exchange before we could place our bid.
 * `onDroppedBid`: the router didn't receive a bid response for a given bid request.
