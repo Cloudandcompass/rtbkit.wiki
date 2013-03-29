@@ -39,6 +39,15 @@ export LD_LIBRARY_PATH="$HOME/local/lib:$LD_LIBRARY_PATH"
 export PKG_CONFIG_PATH="$HOME/local/lib/pkgconfig/:$HOME/local/lib/pkg-config/"
 </pre>
 
+To see if your environment is properly setup, make sure you get an output similar to this:
+
+<pre>
+$ env | grep PATH
+LD_LIBRARY_PATH=/home/rtbkit/local/lib:
+PATH=/home/rtbkit/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
+PKG_CONFIG_PATH=/home/rtbkit/local/lib/pkgconfig/:/home/rtbkit/local/lib/pkg-config/
+</pre>
+
 ### platform-deps
 
 You'll need to install a bunch of dependencies which are wrapped up in the [Datacratic platform-deps repo](https://github.com/datacratic/platform-deps):
