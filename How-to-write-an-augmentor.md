@@ -7,9 +7,7 @@ The complete source code for the example is available in the rtbkit repository u
 * [rtbkit/examples/augmentor_ex.cc](https://github.com/rtbkit/rtbkit-preview/blob/master/examples/augmentor_ex.cc)
 * [rtbkit/examples/augmentor_ex_runner.cc](https://github.com/rtbkit/rtbkit-preview/blob/master/examples/augmentor_ex_runner.cc)
 
-Note that the example is split into 3 files so that it could be more easily re-used in the [rtbkit integration test](https://github.com/rtbkit/rtbkit-preview/blob/master/examples/rtbkit_integration_test.cc) and is in fact quite a bit simpler then the [bidding agent example](https://github.com/rtbkit/rtbkit-preview/blob/master/examples/bidding_agent_ex.cc).
-
-Note that going forward we'll assume that [accounts](https://github.com/rtbkit/rtbkit-preview/blob/master/common/account_key.h) follow the `<campaign>.<strategy>` pattern. For more information on accounts, see the [banker's documentation]().
+Note that the example is split into 3 files so that it could be more easily re-used in the [rtbkit integration test](https://github.com/rtbkit/rtbkit-preview/blob/master/examples/rtbkit_integration_test.cc) and is in fact quite a bit simpler then the [bidding agent example](https://github.com/rtbkit/rtbkit-preview/blob/master/examples/bidding_agent_ex.cc). Going forward, we'll also assume that [accounts](https://github.com/rtbkit/rtbkit-preview/blob/master/common/account_key.h) follow the `<campaign>.<strategy>` pattern. For more information on accounts, see the [banker's documentation]().
 
 
 # Frequency Capping #
@@ -159,7 +157,7 @@ In the `init` function we initialize the various components that make up our ser
 Note that if we decided to compose the [`SyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) class we would also have to specify an additional `start` and `shutdown` function which would simply be forwarded to our base augmentor.
 
 ```c++
-	// Post auction loop event handler goes here.
+    // Post auction loop event handler goes here.
     agentConfig.init(getServices()->config);
     addSource("FrequencyCapAugmentor::agentConfig", agentConfig);
 }
