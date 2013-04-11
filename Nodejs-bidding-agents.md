@@ -10,9 +10,10 @@ This reference describes the methods that are available in the BiddingAgent obje
     var services = require('services');
     
     var zookeeperUri = "localhost:2181"; // must point to same Zookeeper as routers
+    var installation = "kittens";
     
     var services = new services.ServiceProxies();
-    services.useZookeeper(zookeeperUri);
+    services.useZookeeper(zookeeperUri, installation);
     var agent = new RTBkit.BiddingAgent("myAgent", serviceProxies);
     agent.onBidRequest = function( ... ){ agent.doBid( ... ); } 
     agent.start()
