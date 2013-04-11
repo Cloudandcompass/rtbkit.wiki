@@ -1,6 +1,6 @@
 # Introduction #
 
-In this document we'll write a simple frequency cap augmentor. For the uninitiated, an augmentor is responsible for adding data to a bid request as it goes through the router. This data is delivered to each agents that asked for the augmentation and can also be used by the router to apply custom filtering on the bid requests destined for a given agent.
+In this document we'll write a simple frequency cap augmentor. For the uninitiated, an augmentor is responsible for adding data to a bid request as it goes through the router. This data is delivered to each agent that asked for the augmentation and can also be used by the router to apply custom filtering on the bid requests destined for a given agent.
 
 The complete source code for the example is available in the rtbkit repository under the following 3 files:
 * [rtbkit/examples/augmentor_ex.h](https://github.com/rtbkit/rtbkit-preview/blob/master/examples/augmentor_ex.h)
@@ -12,7 +12,7 @@ Note that the example is split into 3 files so that it could be more easily re-u
 
 # Frequency Capping #
 
-We'll go straight to the meaty part of an augmentor: answer an augmentation request sent by the router. For a frequency cap augmentor this means adding the frequency count (the number won bids by an agent for a given user) to the bid request and determining whether the bid request should make it to the agent. Note that the augmentation will be unique to each agent which means that we will need to tailor our response for each currently active agents.
+We'll go straight to the meaty part of an augmentor: answer an augmentation request sent by the router. For a frequency cap augmentor this means adding the frequency count (the number won bids by an agent for a given user) to the bid request and determining whether the bid request should make it to the agent. Note that the augmentation will be unique to each agent which means that we will need to tailor our response for each currently active agent.
 
 ```c++
 RTBKIT::AugmentationList
@@ -22,13 +22,13 @@ onRequest(const RTBKIT::AugmentationRequest& request)
     recordHit("requests");
 ```
 
-Each augmentation request will start here, at the `onRequest` function which will be called by either the [`AsyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) or the [`SyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) class. Both these classes manages the protocol between the augmentor the router as well a providing a thread pool to farm out the augmentation work.
+Each augmentation request will start here, at the `onRequest` function which will be called by either the [`AsyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) or the [`SyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) class. Both these classes manage the protocol between the augmentor and the router as well a providing a thread pool to farm out the augmentation work.
 
 ```c++
     const RTBKIT::UserIds& uids = request.bidRequest->userIds;
 ```
 
-The bid request we're augmenting is available through the [`AugmentationRequest`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) object. In the case of our augmentor, we're only interested in the user that originated the bid request so we extract the various ids that are associated to that user.
+The bid request we're augmenting is available through the [`AugmentationRequest`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) object. In the case of our augmentor, we're only interested in the user that originated the bid request so we extract the various ids that are associated with that user.
 
 ```c++
     RTBKIT::AugmentationList result;
@@ -45,7 +45,7 @@ Next up is the augmentation list which contains the augmentation for each agent.
         }
 ```
 
-Next we'll iterate through all the currently active agents using C++11's for each statement and extract the corresponding [`AgentConfig`](https://github.com/rtbkit/rtbkit-preview/blob/master/core/agent_configuration/agent_config.h) object out of the [`AgentConfigurationListener`](https://github.com/rtbkit/rtbkit-preview/blob/master/core/agent_configuration/agent_configuration_listener.h). Note that, because of the asynchronous nature of the agent configuration protocol, it's entirely possible that an augmentation request destined for a specific agent will reach us before our configuration listener has received the configuration for that agent. In our case, there's very little we can do without the agent's configuration so we just skip the agent altimeter.
+Next we'll iterate through all the currently active agents using C++11's for each statement and extract the corresponding [`AgentConfig`](https://github.com/rtbkit/rtbkit-preview/blob/master/core/agent_configuration/agent_config.h) object out of the [`AgentConfigurationListener`](https://github.com/rtbkit/rtbkit-preview/blob/master/core/agent_configuration/agent_configuration_listener.h). Note that because of the asynchronous nature of the agent configuration protocol, it's entirely possible that an augmentation request destined for a specific agent will reach us before our configuration listener has received the configuration for that agent. In our case, there's very little we can do without the agent's configuration so we just skip the agent altogether.
 
 ```c++
         const RTBKIT::AccountKey& account = config.config->account;
@@ -74,7 +74,7 @@ Next we compare the frequency count for a given campaign to the cap supplied in 
 }
 ```
 
-Time to send our  [`AugmentationList`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) object back to the router and the method we'll used to do this will depend on whether we're using deriving/composing a [`SyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) or an [`AsyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h). Here we're using a [`SyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) so we can simply return the result from the `onRequest` function and we're done. The [`AsyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) is useful when we send we query the data from an external database where the reply will come in on a separate polling thread. For this situation, `onRequest` also supply a callback that should be used to send the response back to the router.
+Time to send our  [`AugmentationList`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) object back to the router and the method we'll use to do this will depend on whether we're using deriving/composing a [`SyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) or an [`AsyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h). Here we're using a [`SyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) so we can simply return the result from the `onRequest` function and we're done. The [`AsyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) is useful when we send we query the data from an external database where the reply will come in on a separate polling thread. For this situation, `onRequest` also supplies a callback that should be used to send the response back to the router.
 
 Note that each augmentor has 5 milliseconds to augment a bid request which is enforced by the router. If the augmentor doesn't answer within the allocated window, the router will forward the bid request down the pipeline and will ignore any late responses by the augmentors. In other words, we don't have to do any time keeping while writing an augmentor.
 
@@ -115,7 +115,7 @@ First up, we create a [`ZmqNamedMultipleSubscriber`](https://github.com/datacrat
 
 Here we extract and parse the bits of information we need for our augmentor out of the post auction event. That is, the account that won the auction and the user id that we bid on.
 
-Now there's an obvious piece of bad interface here: magic values to access the various piece of published data. We're currently aware of this issue and we'll be working on cleaning up this interface when we have a chance (patches are welcomed).
+Now there's an obvious piece of bad interface here: magic values to access the various piece of published data. We're currently aware of this issue and we'll be working on cleaning up this interface when we have a chance (patches are welcome).
 
 ```c++
             storage->inc(account, uids);
