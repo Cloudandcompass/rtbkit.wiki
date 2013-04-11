@@ -4,14 +4,4 @@ Pull-requests are encouraged and issues can be reported in the [GitHub Issue Tra
 
 General questions about RTBkit should find answers on the [RTBkit website](http://rtbkit.org/).
 
-Documentation:
-
-* [What is RTBkit?](http://rtbkit.com/site/what-is-rtbkit) (includes high-level architectural overview)
-* [[Getting Started]] (Installation and build instructions)
-* [[How to write a bidding agent]]
-* [[How to write an augmentor]]
-* [[NodeJS Bidding Agents]]
-* [[Architecture]]
-* [[Roadmap]]
-* [[Graphite Keys]]
-* [[ZooKeeper Nodes]]
+Please see the sidebar for available documentation.
