@@ -5,3 +5,8 @@ The following page describes the lifecycle of a bid request as it flows through 
 1. The exchange sends a bid request to the router where it is parsed by the exchange connector
 1. The router relays the bid request to the Augmenter
 1. The augmenter returns augmentations("+") to the router
+1. The router sends augmented bid request("BR+") to the bidding agent
+1. The bidding agent computes a bid and returns it to the router
+1. The router relays the bid back to the exchange
+1. The exchange (or Ad Server) sends a win notification to the post auction loop
+1. 
