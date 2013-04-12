@@ -12,255 +12,77 @@ GET /v1/accounts
   array of arrays of strings.
 
   parameters:
-    maxDepth: an integer describing the maximum length at which keys will be
-              sought (default: unlimited)
-    accountPrefix: a string that specifies the prefix against which the
-                   returned account names will be matched
+    maxDepth:
+      an integer describing the maximum length at which keys will be
+      sought (default: unlimited)
+    accountPrefix:
+      a string that specifies the prefix against which the returned account
+      names will be matched
 
 POST /v1/accounts
   This command is used to create a new account in the Banker database.
 
   parameters:
-    accountType: a string describing the account type to be created ("spend" or
-                 "budget")
-    accountName: a string describing the account name to be created
+    accountType:
+      a string describing the account type to be created ("spend" or "budget")
+    accountName:
+      a string describing the account name to be created
 
 GET /v1/accounts/<accountName>
+  This command returns a representation of the given account.
+
+POST,PUT /v1/accounts/<accountName>/balance
+  Transfer budget to or from the parent such that the account's balance amount
+  matches the amount passed in the request body. Note that by definition this
+  method is only valid for sub accounts.
+
+  body:
+    The body for that command must contain an amount encoded in a JSON Object.
+    For example: "{ "USD/1M": 123456 }" (123456 micro USD)
 
   parameters:
+    accountType:
+      If the account does not exist, this parameter defines the type of
+      account to be created ("spend" or "budget")
 
-  description:
+POST,PUT /v1/accounts/<accountName>/balance
+  Set the budget of the account to the amount passed in the request body. Note that by definition this
+  method is only valid for top accounts.
 
+GET /v1/accounts/<accountName>/children
+  This command returns the list of children for the account specified by
+  "accountName".
 
-    "/v1/accounts/<accountName> GET": {
-        "arguments": {
-            "resourceParams": [
-                {
-                    "cppType": "RTBKIT::AccountKey",
-                    "description": "account to operate on",
-                    "encoding": "URI encoded",
-                    "location": "URI",
-                    "name": "<account>"
-                }
-            ],
-            "result": "Representation of the named account"
-        },
-        "description": "Return a representation of the given account",
-        "path": "",
-        "verbs": [
-            "GET"
-        ]
-    },
+  parameters:
+    depth:
+      an integer describing the maximum length at which keys will be
+      sought (default: unlimited)
 
+POST,PUT /v1/accounts/<accountName>/shadow
+  This command enables the update of the corresponding spend account's spend
+  and commitments.
 
-    "/v1/accounts/<accountName>/balance POST,PUT": {
-        "arguments": {
-            "jsonParams": [
-                {
-                    "cppType": "RTBKIT::CurrencyPool",
-                    "description": "amount to set balance to",
-                    "encoding": "JSON",
-                    "location": "Request Body"
-                }
-            ],
-            "requestParams": [
-                {
-                    "cppType": "RTBKIT::AccountType",
-                    "defaultValue": "0",
-                    "description": "type of account for implicit creation (default no creation)",
-                    "encoding": "URI encoded",
-                    "location": "query string",
-                    "name": "accountType"
-                }
-            ],
-            "resourceParams": [
-                {
-                    "cppType": "RTBKIT::AccountKey",
-                    "description": "account to operate on",
-                    "encoding": "URI encoded",
-                    "location": "URI",
-                    "name": "<account>"
-                }
-            ],
-            "result": "Account: Representation of the modified account"
-        },
-        "description": "Transfer budget from the parent such that account's balance amount matches the parameter",
-        "path": "/balance",
-        "verbs": [
-            "POST",
-            "PUT"
-        ]
-    },
+  body:
+    The body for that command must contain a representation of the shadow
+    account in JSON.
 
+GET /v1/accounts/<accountName>/subtree
+  This command returns a representation of the given account and its children.
 
-    "/v1/accounts/<accountName>/budget POST,PUT": {
-        "arguments": {
-            "jsonParams": [
-                {
-                    "cppType": "RTBKIT::CurrencyPool",
-                    "description": "amount to set budget to",
-                    "encoding": "JSON",
-                    "location": "Request Body"
-                }
-            ],
-            "resourceParams": [
-                {
-                    "cppType": "RTBKIT::AccountKey",
-                    "description": "account to operate on",
-                    "encoding": "URI encoded",
-                    "location": "URI",
-                    "name": "<account>"
-                }
-            ],
-            "result": "Status of the account after the operation"
-        },
-        "description": "Set a top level account's budget to match the given amount. ",
-        "path": "/budget",
-        "verbs": [
-            "POST",
-            "PUT"
-        ]
-    },
+  parameters:
+    depth:
+      an integer describing the maximum length at which keys will be
+      sought (default: unlimited)
 
+GET /v1/accounts/<accountName>/summary
+  This command returns a JSON-encoded and aggregated summary of the given
+  account and its children.
 
-    "/v1/accounts/<accountName>/children GET": {
-        "arguments": {
-            "requestParams": [
-                {
-                    "cppType": "int",
-                    "defaultValue": "0",
-                    "description": "depth of children (default = 0)",
-                    "encoding": "URI encoded",
-                    "location": "query string",
-                    "name": "depth"
-                }
-            ],
-            "resourceParams": [
-                {
-                    "cppType": "RTBKIT::AccountKey",
-                    "description": "account to operate on",
-                    "encoding": "URI encoded",
-                    "location": "URI",
-                    "name": "<account>"
-                }
-            ],
-            "result": "Array of names of child accounts"
-        },
-        "description": "Return a list of the children of a given account",
-        "path": "/children",
-        "verbs": [
-            "GET"
-        ]
-    },
+  parameters:
+    maxDepth:
+      an integer describing the maximum length at which keys will be
+      sought (default: unlimited)
 
-
-    "/v1/accounts/<accountName>/shadow POST,PUT": {
-        "arguments": {
-            "jsonParams": [
-                {
-                    "cppType": "RTBKIT::ShadowAccount",
-                    "description": "Representation of the shadow account",
-                    "encoding": "JSON",
-                    "location": "Request Body"
-                }
-            ],
-            "resourceParams": [
-                {
-                    "cppType": "RTBKIT::AccountKey",
-                    "description": "account to operate on",
-                    "encoding": "URI encoded",
-                    "location": "URI",
-                    "name": "<account>"
-                }
-            ],
-            "result": "Account: Representation of the modified account"
-        },
-        "description": "Update a spend account's spend and commitments",
-        "path": "/shadow",
-        "verbs": [
-            "POST",
-            "PUT"
-        ]
-    },
-    "/v1/accounts/<accountName>/subtree GET": {
-        "arguments": {
-            "requestParams": [
-                {
-                    "cppType": "int",
-                    "defaultValue": "0",
-                    "description": "depth of children (default = 0)",
-                    "encoding": "URI encoded",
-                    "location": "query string",
-                    "name": "depth"
-                }
-            ],
-            "resourceParams": [
-                {
-                    "cppType": "RTBKIT::AccountKey",
-                    "description": "account to operate on",
-                    "encoding": "URI encoded",
-                    "location": "URI",
-                    "name": "<account>"
-                }
-            ],
-            "result": "Representation of the given subtree"
-        },
-        "description": "Return a representation of the given account and its children",
-        "path": "/subtree",
-        "verbs": [
-            "GET"
-        ]
-    },
-    "/v1/accounts/<accountName>/summary GET": {
-        "arguments": {
-            "requestParams": [
-                {
-                    "cppType": "int",
-                    "defaultValue": "3",
-                    "description": "maximum depth to traverse",
-                    "encoding": "URI encoded",
-                    "location": "query string",
-                    "name": "maxDepth"
-                }
-            ],
-            "resourceParams": [
-                {
-                    "cppType": "RTBKIT::AccountKey",
-                    "description": "account to operate on",
-                    "encoding": "URI encoded",
-                    "location": "URI",
-                    "name": "<account>"
-                }
-            ],
-            "result": "AccountSummary: aggregation of the given account and its children"
-        },
-        "description": "Return the aggregated summary of the given account",
-        "path": "/summary",
-        "verbs": [
-            "GET"
-        ]
-    },
-
-
-   "/v1/summary GET": {
-        "arguments": {
-            "requestParams": [
-                {
-                    "cppType": "int",
-                    "defaultValue": "3",
-                    "description": "maximum depth to traverse",
-                    "encoding": "URI encoded",
-                    "location": "query string",
-                    "name": "maxDepth"
-                }
-            ],
-            "result": ""
-        },
-        "description": "Return the simplified summaries of all existing accounts",
-        "path": "/summary",
-        "verbs": [
-            "GET"
-        ]
-    }
-  
-}
+GET /v1/summary
+  This command returns the simplified summaries of all existing accounts in a
+  JSON-encoded format.
