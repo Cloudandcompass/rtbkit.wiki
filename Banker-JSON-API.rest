@@ -1,7 +1,7 @@
 GET /
   The command returns the list of available commands in JSON format. This can
   be used as a reference card for basic commands as it is easily readable by a
-  hu man.
+  human.
 
 GET /ping
   This command enables to check whether the Banker service is available via
@@ -11,25 +11,25 @@ GET /v1/accounts
   This command returns the hierachical list of available accounts as a JSON
   array of arrays of strings.
 
-parameters:
-  maxDepth: an integer describing the maximum length at which keys will be
-            sought (default: unlimited)
-  accountPrefix: a string that specifies the prefix against which the returned
-                 account names will be matched
+  parameters:
+    maxDepth: an integer describing the maximum length at which keys will be
+              sought (default: unlimited)
+    accountPrefix: a string that specifies the prefix against which the
+                   returned account names will be matched
 
 POST /v1/accounts
   This command is used to create a new account in the Banker database.
 
-parameters:
-  accountType: a string describing the account type to be created ("spend" or
-               "budget")
-  accountName: a string describing the account name to be created. 
+  parameters:
+    accountType: a string describing the account type to be created ("spend" or
+                 "budget")
+    accountName: a string describing the account name to be created
 
 GET /v1/accounts/<accountName>
 
-parameters:
+  parameters:
 
-description:
+  description:
 
 
     "/v1/accounts/<accountName> GET": {
