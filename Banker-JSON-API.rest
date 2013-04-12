@@ -1,18 +1,15 @@
-(method URL method parameters)
-
 GET /
-
-The root node provides the list of available commands in JSON format. This can
-be used as a reference card for basic commands as it is easily readable by a
-human.
+  The command returns the list of available commands in JSON format. This can
+  be used as a reference card for basic commands as it is easily readable by a
+  hu man.
 
 GET /ping
-
-paremeters:
-This command enables to check whether the Banker service is available via
-HTTP. When everything is running, the response will be an immediate "pong".
+  This command enables to check whether the Banker service is available via
+  HTTP. When everything is running, the response will be an immediate "pong".
 
 GET /v1/accounts
+  This command returns the hierachical list of available accounts as a JSON
+  array of arrays of strings.
 
 parameters:
   maxDepth: an integer describing the maximum length at which keys will be
@@ -20,22 +17,13 @@ parameters:
   accountPrefix: a string that specifies the prefix against which the returned
                  account names will be matched
 
-description:
-
-This command returns the hierachical list of available accounts as a JSON
-array of arrays of strings.
-
 POST /v1/accounts
+  This command is used to create a new account in the Banker database.
 
 parameters:
   accountType: a string describing the account type to be created ("spend" or
                "budget")
   accountName: a string describing the account name to be created. 
-
-description:
-
-This command creates a new account in the Banker database.
-
 
 GET /v1/accounts/<accountName>
 
