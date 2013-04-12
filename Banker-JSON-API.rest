@@ -38,7 +38,8 @@ POST,PUT /v1/accounts/<accountName>/balance
 
   body:
     The body for that command must contain an amount encoded in a JSON Object.
-    For example: "{ "USD/1M": 123456 }" (123456 micro USD)
+    For example::
+      "{ "USD/1M": 123456 }" (123456 micro USD)
 
   parameters:
     accountType:
