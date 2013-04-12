@@ -1,4 +1,3 @@
-
 # Introduction #
 
 In this document we will cover the basics of monitoring RTBkit using [Graphite](http://graphite.wikidot.com/) and [Zabbix](http://www.zabbix.com/). Graphite allows us to navigate and comb through the hundreds of metrics that are generated every seconds by the RTBkit stack. Those metrics help us understand what is going on under the hood and by understanding what they represent they are a good way to know wether or not the stack is healthy. While Graphite is great at visually representing those values, it falls short when it is time to trigger events or alert on certain conditions. This is where we pair it with Zabbix, an open source software for monitoring infrastructure and applications.
@@ -50,7 +49,7 @@ config = {
             },
         },
     'graphite': {
-        'url': "https://graphite-bloom.datacratic.com/render?from=-5minutes&rawData=true&target=",
+        'url': "https://my-graphite-server/render?from=-5minutes&rawData=true&target=",
         },
     }
 
@@ -114,7 +113,7 @@ if __name__ == "__main__":
             key = item['key_']
 
             # Request the corresponding data from Graphite
-            http = urllib2.urlopen(config['graphite']['url'] + "adgear.ag4." + regex.lastMatch.group(1))
+            http = urllib2.urlopen(config['graphite']['url'] + regex.lastMatch.group(1))
             lines = http.read().strip().split("\n")
             http.close()
 
