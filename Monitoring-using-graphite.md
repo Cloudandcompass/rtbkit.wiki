@@ -43,13 +43,13 @@ config = {
         'api': {
             'protocol': "http",
             'username': "api",
-            'password': "q1w2e3r4!",
+            'password': "!!!my-zabbix-password!!!",
             'rpcport':  10051,
             'path':     "",
             },
         },
     'graphite': {
-        'url': "https://my-graphite-server/render?from=-5minutes&rawData=true&target=",
+        'url': "https://!!!my-graphite-server!!!/render?from=-5minutes&rawData=true&target=",
         },
     }
 
