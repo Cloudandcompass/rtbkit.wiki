@@ -10,5 +10,5 @@
 * [[Graphite Keys]]
 * [[ZooKeeper Nodes]]
 * [[Banker]]
- * [[Banker-JSON-API|pouet]]
+ * [[REST API|Banker-JSON-API]]
 
