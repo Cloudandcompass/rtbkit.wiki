@@ -1,6 +1,6 @@
 # Introduction #
 
-In this document we will cover the basics of monitoring RTBkit using [Graphite](http://graphite.wikidot.com/) and [Zabbix](http://www.zabbix.com/). Graphite allows us to navigate and comb through the hundreds of metrics that are generated every seconds by the RTBkit stack. Those metrics help us understand what is going on under the hood and by understanding what they represent they are a good way to know wether or not the stack is healthy. While Graphite is great at visually representing those values, it falls short when it is time to trigger events or alert on certain conditions. This is where we pair it with Zabbix, an open source software for monitoring infrastructure and applications.
+In this document we will cover the basics of monitoring RTBkit using [Graphite](http://graphite.wikidot.com/) and [Zabbix](http://www.zabbix.com/). Graphite allows us to navigate and comb through the hundreds of metrics that are generated every seconds by the RTBkit stack. Those metrics help us understand what is going on under the hood and by understanding what they represent they are a good way to know whether or not the stack is healthy. While Graphite is great at visually representing those values, it falls short when it is time to trigger events or alert on certain conditions. This is where we pair it with Zabbix, an open source software for monitoring infrastructure and applications.
 
 # Graphite #
 
