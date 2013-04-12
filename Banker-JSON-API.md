@@ -1,8 +1,3 @@
-{
-
-    "": {
-        "description": "API for the Datacratic Banker Service"
-    },
     "/ GET": {
         "description": "Get help on the available API commands",
         "path": "/",
@@ -17,14 +12,10 @@
             "GET"
         ]
     },
-    "/v1": {
-        "description": "version 1 of API",
-        "path": "/v1"
-    },
-    "/v1/accounts": {
-        "description": "Operations on accounts",
-        "path": "/accounts"
-    },
+
+
+
+
     "/v1/accounts GET": {
         "arguments": {
             "requestParams": [
@@ -53,6 +44,9 @@
             "GET"
         ]
     },
+
+
+
     "/v1/accounts POST": {
         "arguments": {
             "requestParams": [
@@ -79,13 +73,8 @@
             "POST"
         ]
     },
-    "/v1/accounts/<accountName>": {
-        "description": "operations on an individual account",
-        "path": {
-            "desc": "/<accountName>",
-            "regex": "/([^/]*)"
-        }
-    },
+
+
     "/v1/accounts/<accountName> GET": {
         "arguments": {
             "resourceParams": [
@@ -105,6 +94,8 @@
             "GET"
         ]
     },
+
+
     "/v1/accounts/<accountName>/balance POST,PUT": {
         "arguments": {
             "jsonParams": [
@@ -143,6 +134,8 @@
             "PUT"
         ]
     },
+
+
     "/v1/accounts/<accountName>/budget POST,PUT": {
         "arguments": {
             "jsonParams": [
@@ -171,6 +164,8 @@
             "PUT"
         ]
     },
+
+
     "/v1/accounts/<accountName>/children GET": {
         "arguments": {
             "requestParams": [
@@ -200,6 +195,8 @@
             "GET"
         ]
     },
+
+
     "/v1/accounts/<accountName>/shadow POST,PUT": {
         "arguments": {
             "jsonParams": [
