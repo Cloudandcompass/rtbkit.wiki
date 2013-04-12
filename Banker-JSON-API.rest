@@ -1,78 +1,47 @@
-    "/ GET": {
-        "description": "Get help on the available API commands",
-        "path": "/",
-        "verbs": [
-            "GET"
-        ]
-    },
-    "/ping GET": {
-        "description": "availability request",
-        "path": "/ping",
-        "verbs": [
-            "GET"
-        ]
-    },
+(method URL method parameters)
+
+GET /
+
+The root node provides the list of available commands in JSON format. This can
+be used as a reference card for basic commands as it is easily readable by a
+human.
+
+GET /ping
+
+paremeters:
+This command enables to check whether the Banker service is available via
+HTTP. When everything is running, the response will be an immediate "pong".
+
+GET /v1/accounts
+
+parameters:
+  maxDepth: an integer describing the maximum length at which keys will be
+            sought (default: unlimited)
+  accountPrefix: a string that specifies the prefix against which the returned
+                 account names will be matched
+
+description:
+
+This command returns the hierachical list of available accounts as a JSON
+array of arrays of strings.
+
+POST /v1/accounts
+
+parameters:
+  accountType: a string describing the account type to be created ("spend" or
+               "budget")
+  accountName: a string describing the account name to be created. 
+
+description:
+
+This command creates a new account in the Banker database.
 
 
+GET /v1/accounts/<accountName>
 
+parameters:
 
-    "/v1/accounts GET": {
-        "arguments": {
-            "requestParams": [
-                {
-                    "cppType": "int",
-                    "defaultValue": "-1",
-                    "description": "maximum depth to search (default unlimited)",
-                    "encoding": "URI encoded",
-                    "location": "query string",
-                    "name": "maxDepth"
-                },
-                {
-                    "cppType": "RTBKIT::AccountKey",
-                    "defaultValue": "",
-                    "description": "account name to look under (default empty which means return all accounts)",
-                    "encoding": "URI encoded",
-                    "location": "query string",
-                    "name": "accountPrefix"
-                }
-            ],
-            "result": "List of account names matching the given prefix"
-        },
-        "description": "List accounts that are in the banker",
-        "path": "",
-        "verbs": [
-            "GET"
-        ]
-    },
-
-
-
-    "/v1/accounts POST": {
-        "arguments": {
-            "requestParams": [
-                {
-                    "cppType": "RTBKIT::AccountType",
-                    "description": "account type (spend or budget)",
-                    "encoding": "URI encoded",
-                    "location": "query string",
-                    "name": "accountType"
-                },
-                {
-                    "cppType": "RTBKIT::AccountKey",
-                    "description": "account name to create x:y:z",
-                    "encoding": "URI encoded",
-                    "location": "query string",
-                    "name": "accountName"
-                }
-            ],
-            "result": "Representation of the added account"
-        },
-        "description": "Add a new account to the banker",
-        "path": "",
-        "verbs": [
-            "POST"
-        ]
-    },
+description:
 
 
     "/v1/accounts/<accountName> GET": {
@@ -283,7 +252,9 @@
             "GET"
         ]
     },
-    "/v1/summary GET": {
+
+
+   "/v1/summary GET": {
         "arguments": {
             "requestParams": [
                 {
@@ -303,5 +274,5 @@
             "GET"
         ]
     }
-
+  
 }
