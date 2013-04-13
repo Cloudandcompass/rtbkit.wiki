@@ -14,7 +14,7 @@ To be able to find each other, RTBkit components use a central naming service im
 
 Simply run:
 
-	cp sample.zookeeper.conf ~local/bin/zookeeper/conf/zoo.conf
+	cp sample.zookeeper.conf ~/local/bin/zookeeper/conf/zoo.conf
 	~/local/bin/zookeeper/bin/zkServer.sh start
 
 If you already have an instance running, you will be able to specify it later.
@@ -115,6 +115,8 @@ When budget gets added, you should start to see wins getting back to the exchang
 	
 	win sent payload={"account":["hello","world"],"adSpotId":"1","auctionId":"18652","bidTimestamp":0.0,"channels":null,"timestamp":1365793564.086975,"type":1,"uids":{"prov":"bar","xchg":"foo"},"winPrice":[396665,"USD/1M"]}
 
+To stop the whole stack, simply hit Ctrl-C on pane 0 to close it. Note that all the other panes are simply showing logs. Those can be found in `./logs`
+
 #Notes
 
-More exchanges are currently being added. Stay tuned.
+Support for real exchanges are currently being added. Stay tuned.
