@@ -2,7 +2,7 @@
 
 This page will walk you through the steps needed to launch an RTB stack. Of course, this is not meant to be a full production deployment of any kind but a presentation to showcase how the different components interact with each other.
 
-One word of notice before we began: Depending on your setup, this could be spending real money. So, beware and use wisely.
+One word before we begin: Depending on your setup, this could be spending real money. So, beware and use wisely.
 
 #Preparation
 
@@ -31,7 +31,7 @@ If you already have an instance running, you will be able to specify it later.
 
 #[Graphite](http://graphite.wikidot.com/)
 
-This step is recommended but optional. RTBkit components use Graphite to report various metrics and events that are happening within the system in real-time. Without a tool like this, the system is pretty opaque and it's really hard to tell what is going on. The first step is to install the required components:
+This step is optional but recommended. RTBkit components use Graphite to report various metrics and events that are happening within the system in real-time. Without a tool like this, the system is pretty opaque and it's really hard to tell what is going on. The first step is to install the required components:
 
 	pip install carbon
 	pip install whisper
@@ -50,31 +50,31 @@ Now, to setup Graphite itself, follow the installation instructions on the web s
 
 #Mock Exchange
 
-In RTBkit, we added a simple mock exchange to validate the stack before going in production. We'll be using that to begin with and make sure that the whole thing works before pointing to a real exchange. The mock exchange simply generate a number of synthetic bid request and randomly returns wins.
+In RTBkit, we have added a simple mock exchange to validate the stack before going into production. We'll be using that to begin with and we will make sure that the whole thing works before pointing to a real exchange. The mock exchange simply generates a number of synthetic bid requests and randomly returns wins.
 
 To start it, simply run:
 
 	./build/x86_64/bin/mock_exchange_runner
 
-By default, this will send bid requests on port 12339 and wins notification on port 12340 if someone is listening.
+By default, this will send bid requests on port 12339 and wins notification on port 12340.
 
 #RTBkit
 
 With the preparation out of the way, let's focus on RTBkit components. To be able to run, we need:
 
-- the request router to receive bid request
-- at least one agent that will perform the actual bid
+- the request router to receive bid requests
+- at least one agent that will perform the actual bidding
 - the banker to manage accounts
 - an optional augmenter to add content to a bid request
-- some interface to ad server to process wins
-- the post auction loop service to process results from it
+- some interface to an ad server to process wins
+- the post auction loop service to process results from the ad server
 - a data logger to store events on disk
 - the agent configuration service
 - and the monitor to track the sanity of the whole stack
 
-That's quite a few processes. For this demo, I'll use the fixed price bidding agent and the frequency cap augmenter that are available as examples in RTBkit.
+That's quite a few processes. For this demo, you will use the fixed price bidding agent and the frequency cap augmenter that are available as examples in RTBkit.
 
-To make things simpler, we created a launcher application that starts those process along with a launch script.
+To make things simpler, we have created a launcher application that starts those process along with a launch script.
 
 Simply run:
 
@@ -84,9 +84,9 @@ This should start a tmux session that looks like the following:
 
 ![launcher](images/launcher-small.png "launcher")
 
-By pressing Ctrl-B and 7, you can see the router processing bids. Right now, all bids are performed by the agent but they get rejected because there's no budget. Thus, with Ctrl-B and 8, nothing is really happening in the post auction loop.
+By pressing Ctrl-B and 7, you can see the router processing bids. Right now, all bids are performed by the agent but they get rejected because there's no budget. Thus, with Ctrl-B and 8, you can't win any bids so nothing is happening in the post auction loop.
 
-So, let's add some budget.
+So let's add some budget.
 
 The agent currently is tied to a budget account named `hello:world`. Since the banker has a REST API, you can take a look in your browser or by doing this:
 
@@ -96,9 +96,9 @@ To add budget, simply do a POST request like so:
 
 	curl http://localhost:9985/v1/accounts/hello/budget -d '{ "USD/1M": 123456789 }'
 
-Note that this notation specify that the amount is in micro dollards. Thus, this is about 125$.
+Note that this notation specify that the amount is in micro dollars. Thus, this is about 125$.
 
-When budget gets added, you should start to see wins getting back to the exchange:
+When budget gets added, you should start to see wins coming back to the exchange:
 
 	$ ./build/x86_64/bin/mock_exchange_runner
 	publishing on port 12339
@@ -119,4 +119,4 @@ To stop the whole stack, simply hit Ctrl-C on pane 0 to close it. Note that all 
 
 #Notes
 
-Support for real exchanges are currently being added. Stay tuned.
+Support for real exchanges is currently being added. Stay tuned.
