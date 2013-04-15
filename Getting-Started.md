@@ -19,7 +19,7 @@ libblas-dev libevent-dev flex bison pkg-config python-dev \
 python-numpy python-numpy-dev python-matplotlib libcppunit-dev \
 python-setuptools ant openjdk-7-jdk libcppunit-dev doxygen \
 libfreetype6-dev libpng-dev python-tk tk-dev python-virtualenv \
-liblzma-dev sshfs rake ipmitool zookeeperd
+liblzma-dev sshfs rake ipmitool mm-common
 </pre>
 
 ## User-level Setup
