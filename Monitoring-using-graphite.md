@@ -1,19 +1,19 @@
 # Introduction #
 
-In this document we will cover the basics of monitoring RTBkit using [Graphite](http://graphite.wikidot.com/) and [Zabbix](http://www.zabbix.com/). Graphite allows us to navigate and comb through the hundreds of metrics that are generated every seconds by the RTBkit stack. Those metrics help us understand what is going on under the hood and by understanding what they represent they are a good way to know whether or not the stack is healthy. While Graphite is great at visually representing those values, it falls short when it is time to trigger events or alert on certain conditions. This is where we pair it with Zabbix, an open source software for monitoring infrastructure and applications.
+In this document we will cover the basics of monitoring RTBkit using [Graphite](http://graphite.wikidot.com/) and [Zabbix](http://www.zabbix.com/). Graphite allows us to navigate and comb through the hundreds of metrics that are generated every seconds by the RTBkit stack. Those metrics help us understand what is going on under the hood and, with a good understanding of what they represent, they can tell us whether the stack is healthy or not. While Graphite is great at visually representing those values, it falls short when it is time to trigger events or alert on certain conditions. This is where we pair it with Zabbix, an open source software for monitoring infrastructure and applications.
 
 # Graphite #
 
-At first glance the sheer amount of data available in Graphite might be overwhelming. The metrics are displayed in Graphite in a way similar to a folder tree but in reality they are dot seperated keys and values. The keys have been named in a logical manner but knowing exactly what the values mean will require having a look at the source code.
+At first glance the sheer amount of data available in Graphite might be overwhelming. The metrics are displayed in Graphite in a way similar to a folder tree but, in reality, they are dot separated keys. The keys have been named in a logical manner but knowing exactly what the values mean will usually require a trip to the source code.
 
 Here is some basic keys that will help you know if you are bidding, winning, seeing impressions and clicks:
 
 | Key                                        | Description |
 |:-------------------------------------------|:------------|
-| router.bid                                 | Average amount of Bids we are sending per seconds |
-| postAuction.bidResult.WIN.messagesReceived | Average amount of Wins received per seconds |
-| postAuction.delivery.IMPRESSION.delivered  | Average amount of Impressions received per seconds |
-| postAuction.delivery.CLICK.delivered       | Average amount of Clicks received per seconds |
+| router.bid                                 | Total number of Bids sent per seconds |
+| postAuction.bidResult.WIN.messagesReceived | Total number of Wins received per seconds |
+| postAuction.delivery.IMPRESSION.delivered  | Total number of Impressions received per seconds |
+| postAuction.delivery.CLICK.delivered       | Total number of Clicks received per seconds |
 
 ![Graphite-Browser](images/Monitoring-using-graphite-Graphite-Browser.png)
 
@@ -21,7 +21,7 @@ A more detailed list is available [here](https://github.com/rtbkit/rtbkit-previe
 
 # Zabbix #
 
-Zabbix offers a broad range of checks that are useful to monitor the health of a system but nothing really specific to Graphite.
+Zabbix offers a broad range of checks that are useful for monitoring the health of a system but doesn't support Graphite out of the box.
 
 Meant to be used as an example, the following script can be run in a cron and will take care of linking the two systems. It starts by retrieving the list of keys monitored in Zabbix and extracts the ones that match the pattern "graphite[(.*)]". The next step is to query graphite for the value in (.*) and it finally pushes the result back to Zabbix via the trap system.
 
@@ -135,7 +135,7 @@ if __name__ == "__main__":
 
 # Putting It All Together #
 
-Here is an example of how a check on the key router.bid could be implemented in Zabbix:
+Here is an example of how a check on the key `router.bid` could be implemented in Zabbix:
 
 1. Define an Item that will gather data on our metric:
 ![Zabbix-Item](images/Monitoring-using-graphite-Zabbix-Item.png)
