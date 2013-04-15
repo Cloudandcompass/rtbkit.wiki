@@ -72,7 +72,7 @@ With the preparation out of the way, let's focus on RTBkit components. To be abl
 - the agent configuration service
 - and the monitor to track the sanity of the whole stack
 
-That's quite a few process. For this demo, I'll use the fixed price bidding agent and the frequency cap augmenter that are available as examples in RTBkit.
+That's quite a few processes. For this demo, I'll use the fixed price bidding agent and the frequency cap augmenter that are available as examples in RTBkit.
 
 To make things simpler, we created a launcher application that starts those process along with a launch script.
 
