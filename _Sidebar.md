@@ -4,6 +4,7 @@
 * [[Getting Started]]
 * [[Architecture]]
 * [[Bid Request Lifecycle]]
+* [[Pacing]]
 * [[Roadmap]]
 * [[Demo Stack]]
 * [[How to write a bidding agent]]
