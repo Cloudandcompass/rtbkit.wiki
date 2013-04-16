@@ -10,6 +10,7 @@
 * [[How to write a bidding agent]]
 * [[How to write an augmentor]]
 * [[NodeJS Bidding Agents]]
+* [[How to configure an Exchange Connector]]
 * [[Graphite Keys]]
 * [[Monitoring using graphite]]
 * [[ZooKeeper Nodes]]
