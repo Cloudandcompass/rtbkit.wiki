@@ -1,0 +1,2 @@
+* RTBkit has no explicit pacing mechanism included, this is delegated to user plugins.
+* However, the Banker API and the bidProbability agent configuration variable can be used together to provide simple pacing.
