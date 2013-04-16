@@ -2,12 +2,13 @@
 
 * [What is RTBkit?](http://rtbkit.com/site/what-is-rtbkit) (on rtbkit.org)
 * [[Getting Started]]
+* [[Architecture]]
+* [[Bid Request Lifecycle]]
+* [[Roadmap]]
 * [[Demo Stack]]
 * [[How to write a bidding agent]]
 * [[How to write an augmentor]]
 * [[NodeJS Bidding Agents]]
-* [[Architecture]]
-* [[Roadmap]]
 * [[Graphite Keys]]
 * [[ZooKeeper Nodes]]
 * [[Banker]]
