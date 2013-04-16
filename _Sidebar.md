@@ -1,6 +1,6 @@
 ##Table of Contents
 
-* [What is RTBkit?](http://rtbkit.com/site/what-is-rtbkit) (on rtbkit.org)
+* [[What is RTBkit?]]
 * [[Getting Started]]
 * [[Architecture]]
 * [[Bid Request Lifecycle]]
