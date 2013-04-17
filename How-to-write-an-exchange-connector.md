@@ -92,7 +92,7 @@ Datacratic::HttpResponse getResponse(HttpAuctionHandler const & handler,
         return getErrorResponse(handler, auction, current->error + ": " + current->details);
     
     // begin the JSON string that will be returned
-    result = "{\"imp\":[";
+    result = "{\\"imp\\":[";
     
     bool first = true;
     for (unsigned spotNum = 0; spotNum < current->responses.size(); ++spotNum) {
