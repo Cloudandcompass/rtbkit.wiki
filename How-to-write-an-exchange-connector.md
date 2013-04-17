@@ -52,14 +52,14 @@ std::shared_ptr<BidRequest> parseBidRequest(HttpAuctionHandler & handler,
 
 # Processing time
 
-Next are 2 functions that handles time real-time side of processing bids. When a bid request is emited by the exchange, it expects an answer within a certain amount of time. The router is going to make sure that this condition is meet whatever happens within the stack. Thus, the exchange connect needs to specify how much time is allowed to process the bid request and answer with an actual bid. This is done using 2 functions to return:
+Next are 2 functions that handle time real-time side of processing bids. When a bid request is emitted by the exchange, it expects an answer within a certain amount of time. The router is going to make sure that this condition is met whatever happens within the stack. Thus, the exchange connector needs to specify how much time is allowed to process the bid request and answer with an actual bid. This is done using 2 functions to return:
 
 * the total amount of time available
 * an estimation of the round trip time to account for the network latency
 
 Therefore, the maximum amount of time available is: time_available - round_trip_time
 
-Here, we return simple hardcoded values i.e. 35ms and 5ms. Thus, the router will now be thinking that each bid request much be answered within 30ms. Of course, more elaborate scheme are possible...
+Here, we return simple hardcoded values i.e. 35ms and 5ms. Thus, the router will now be thinking that each bid request must be answered within 30ms. Of course, more elaborate schemes are possible...
 
 ```c++
 double getTimeAvailableMs(HttpAuctionHandler & handler,
@@ -76,9 +76,9 @@ double getRoundTripTimeMs(HttpAuctionHandler & handler,
 
 # Bid response
 
-Last but not least, the exchange connector is also responsible of send back the bid response to the exchange in the proper format.
+Last but not least, the exchange connector is also responsible for sending back the bid response to the exchange in the proper format.
 
-There isn't much to it. The auction object contains data that represent reponses of agents that choosed to bid on this particular auction. For each spot in the impression, we simply select the winning reponse and build the JSON string that will be sent back via HTTP.
+There isn't much to it. The auction object contains data that represent responses of agents that chose to bid on this particular auction. For each spot in the impression, we simply select the winning response and build the JSON string that will be sent back via HTTP.
 
 ```c++
 Datacratic::HttpResponse getResponse(HttpAuctionHandler const & handler,
@@ -137,7 +137,7 @@ int main(int argc, char ** argv)
     ExchangeConnector::registerFactory("mock", createMockExchange);
 ```
 
-Then, simply start the whole thing and specify a JSON configuration file. The actual configuration parameters are specific to the type of exchange and handled in the `configure` function of the `ExchangeConnector`. Here, we're simply relying on the existing configuration handling of the `HttpExchangeConnector` where those parameters are defined and documented. For example, this is where the number of worker thread is defined.
+Then, simply start the whole thing and specify a JSON configuration file. The actual configuration parameters are specific to the type of exchange and handled in the `configure` function of the `ExchangeConnector`. Here, we're simply relying on the existing configuration handling of the `HttpExchangeConnector` where those parameters are defined and documented. For example, this is where the number of worker threads is defined.
 
 ```c++
     // create the router runner from a configuration file
