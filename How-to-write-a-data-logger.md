@@ -40,7 +40,7 @@ Once everything is setup, we can start the logger a take a well deserved nap.
 
 # Outputs #
 
-Here we'll look into the real-meat of the data logger which we'll house in the `setupOutputs` function.
+Here we'll look into the core of the data logger which we'll house in the `setupOutputs` function.
 
 ```c++
 void
@@ -51,7 +51,7 @@ setupOutputs(
 {
 ```
 
-In this function we'll setup two [`LogOutput`](https://github.com/datacratic/soa/blob/master/logger/logger.h) object which will be used to write our logging events to files. Note that a log output is analoguous to a sink in other logging frameworks. The two parameter will determine the folder in which we'll dump the log files and the frequency at which we'll rotate the log files.
+In this function we'll setup two [`LogOutput`](https://github.com/datacratic/soa/blob/master/logger/logger.h) object which will be used to write our logging events to files. Note that a log output is analoguous to a sink in other logging frameworks. The two parameters will determine the folder in which we'll dump the log files and the frequency at which we'll rotate the log files.
 
 ```c++
     auto errorOutput = make_shared<RotatingFileOutput>();
@@ -61,7 +61,7 @@ In this function we'll setup two [`LogOutput`](https://github.com/datacratic/soa
 
 So first up, we'll create a [`RotatingFileOutput`](https://github.com/datacratic/soa/blob/master/logger/file_output.h) which will create a series of rotating log files that will contain every event that it receives. In the second line we use a format string to specify the location and the name of our log files based on the time at which the file was created. The syntax of the format string should adhere to C++'s [`strftime`](http://en.cppreference.com/w/cpp/chrono/c/strftime) function.
 
-The final line, is used to register our output with the data logger and specifies the log events we're interested in through a regex filter. In this case we want all error messages coming from the router and the post-auction loop.
+The final line is used to register our output with the data logger and specifies the log events we're interested in through a regex filter. In this case we want all error messages coming from the router and the post-auction loop.
 
 ```c++
     auto strategyOutput = make_shared<MultiOutput>();
