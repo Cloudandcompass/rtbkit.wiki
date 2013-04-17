@@ -7,9 +7,6 @@
 * [[Pacing]]
 * [[Roadmap]]
 * [[Demo Stack]]
-* [[How to write a bidding agent]]
-* [[How to write an augmentor]]
-* [[How to write an exchange connector]]
 * [[NodeJS Bidding Agents]]
 * [[How to configure an Exchange Connector]]
 * [[Graphite Keys]]
@@ -17,4 +14,8 @@
 * [[ZooKeeper Nodes]]
 * [[Banker]]
     * [[REST API|Banker-JSON-API]]
-
+* Tutorials
+    * [[How to write a bidding agent]]
+    * [[How to write an augmentor]]
+    * [[How to write an exchange connector]]
+    * [[How to write a data logger]]
