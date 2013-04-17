@@ -8,7 +8,7 @@ The annotated source code for the full exchange connector that we will present i
 
 # Exchange Connector
 
-In general, to build an exchange connector, you need to extend the `ExchangeConnector` class and implement a few methods. Those methods enables you to specify how to react to a bid request.
+In general, to build an exchange connector, you need to extend the `ExchangeConnector` class and implement a few methods. Those methods enable you to specify how to react to a bid request.
 
 Here, we'll inherit from `HttpExchangeConnector` instead of directly from `ExchangeConnector` to reuse the built-in HTTP interface that most exchanges will require.
 
@@ -22,7 +22,7 @@ struct MockExchangeConnector : public HttpExchangeConnector
     	// setup the HTTP endpoint
         this->auctionResource = "/bids";
         this->auctionVerb = "POST";
-    }
+}
 ```
 
 Then, we need to supply a unique exchange name that will be used by to router to do its configuration.
