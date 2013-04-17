@@ -78,7 +78,7 @@ double getRoundTripTimeMs(HttpAuctionHandler & handler,
 
 Last but not least, the exchange connector is also responsible for sending back the bid response to the exchange in the proper format.
 
-There isn't much to it. The auction object contains data that represent responses of agents that chose to bid on this particular auction. For each spot in the impression, we simply select the winning response and build the JSON string that will be sent back via HTTP.
+There isn't much to it. The auction object contains data that represent responses of agents that chose to bid on this particular auction. For each impression in the bid request, we simply select the winning response and build the JSON string that will be sent back via HTTP.
 
 ```c++
 Datacratic::HttpResponse getResponse(HttpAuctionHandler const & handler,
