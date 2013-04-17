@@ -106,7 +106,7 @@ Datacratic::HttpResponse getResponse(HttpAuctionHandler const & handler,
 
         // simply take the winning response and append it to the JSON string
         auto & resp = current->winningResponse(spotNum);
-        result += ML::format("{\\"id\":\\"%s\",\\"max_price\\":%lld,\\"account\\":\"%s\"}",
+        result += ML::format("{\\"id\":\\"%s\",\\"max_price\\":%lld,\\"account\\":\\"%s\\"}",
                              ML::jsonEscape(auction.request->spots.at(spotNum).id.toString()).c_str(),
                              (long long) (MicroUSD_CPM(resp.price.maxPrice)),
                              resp.account.toString('.'));
