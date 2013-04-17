@@ -8,5 +8,9 @@ The following page describes the lifecycle of a bid request as it flows through 
 1. The router sends augmented bid request("BR+") to the bidding agent
 1. The bidding agent computes a bid and returns it to the router
 1. The router relays the bid back to the exchange
-1. The exchange (or Ad Server) sends a win notification to the post auction loop
-1. 
+1. The exchange (or Ad Server) sends a win notification to the Ad Server Connector
+1. The Ad Server Connector forwards the win to the post-auction service 
+1. The post-auction service forwards the win notification to the agents
+
+
+Additionally bid requests, wins as well as other events such as clicks are also forward to the logger for persistence.
