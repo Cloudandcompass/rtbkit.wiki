@@ -28,9 +28,9 @@ struct MockExchangeConnector : public HttpExchangeConnector
 Then, we need to supply a unique exchange name that will be used by to router to do its configuration.
 
 ```c++
-    std::string exchangeName() const {
-        return "mock";
-    }
+std::string exchangeName() const {
+    return "mock";
+}
 ```
 
 # Parsing request
@@ -41,13 +41,13 @@ Here, we cheat a little bit and use the internal `BidRequest` JSON parsing in "d
 
 
 ```c++
-    std::shared_ptr<BidRequest> parseBidRequest(HttpAuctionHandler & handler,
-                                                Datacratic::HttpHeader const & header,
-                                                std::string const & payload) {
-        std::shared_ptr<BidRequest> request;
-        request.reset(BidRequest::parse("datacratic", payload));
-        return request;
-    }
+std::shared_ptr<BidRequest> parseBidRequest(HttpAuctionHandler & handler,
+                                            Datacratic::HttpHeader const & header,
+                                            std::string const & payload) {
+    std::shared_ptr<BidRequest> request;
+    request.reset(BidRequest::parse("datacratic", payload));
+    return request;
+}
 ```
 
 # Processing time
@@ -62,16 +62,16 @@ Therefore, the maximum amount of time available is: time_available - round_trip_
 Here, we return simple hardcoded values i.e. 35ms and 5ms. Thus, the router will now be thinking that each bid request much be answered within 30ms. Of course, more elaborate scheme are possible...
 
 ```c++
-    double getTimeAvailableMs(HttpAuctionHandler & handler,
-                              const HttpHeader & header,
-                              const std::string & payload) {
-        return 35.0;
-    }
+double getTimeAvailableMs(HttpAuctionHandler & handler,
+                          const HttpHeader & header,
+                          const std::string & payload) {
+    return 35.0;
+}
 
-    double getRoundTripTimeMs(HttpAuctionHandler & handler,
-                              const HttpHeader & header) {
-        return 5.0;
-    }
+double getRoundTripTimeMs(HttpAuctionHandler & handler,
+                          const HttpHeader & header) {
+    return 5.0;
+}
 ```
 
 # Bid response
@@ -81,43 +81,43 @@ Last but not least, the exchange connector is also responsible of send back the 
 There isn't much to it. The auction object contains data that represent reponses of agents that choosed to bid on this particular auction. For each spot in the impression, we simply select the winning reponse and build the JSON string that will be sent back via HTTP.
 
 ```c++
-    Datacratic::HttpResponse getResponse(HttpAuctionHandler const & handler,
-                                         const HttpHeader & header,
-                                         Auction const & auction) const {
-        std::string result;
+Datacratic::HttpResponse getResponse(HttpAuctionHandler const & handler,
+                                     const HttpHeader & header,
+                                     Auction const & auction) const {
+    std::string result;
     
-    	// get the auction's result data
-        const Auction::Data * current = auction.getCurrentData();
-        if (current->hasError())
-            return getErrorResponse(handler, auction, current->error + ": " + current->details);
+    // get the auction's result data
+    const Auction::Data * current = auction.getCurrentData();
+    if (current->hasError())
+        return getErrorResponse(handler, auction, current->error + ": " + current->details);
+    
+    // begin the JSON string that will be returned
+    result = "{\"imp\":[";
+    
+    bool first = true;
+    for (unsigned spotNum = 0; spotNum < current->responses.size(); ++spotNum) {
 
-		// begin the JSON string that will be returned
-        result = "{\"imp\":[";
+        // only process impression with at least one valid response
+        if (!current->hasValidResponse(spotNum))
+            continue;
 
-        bool first = true;
-        for (unsigned spotNum = 0; spotNum < current->responses.size(); ++spotNum) {
+        if (!first) result += ",";
+        first = false;
 
-        	// only process impression with at least one valid response
-            if (!current->hasValidResponse(spotNum))
-                continue;
-
-            if (!first) result += ",";
-            first = false;
-
-			// simply take the winning response and append it to the JSON string
-            auto & resp = current->winningResponse(spotNum);
-            result += ML::format("{\"id\":\"%s\",\"max_price\":%lld,\"account\":\"%s\"}",
+        // simply take the winning response and append it to the JSON string
+        auto & resp = current->winningResponse(spotNum);
+        result += ML::format("{\"id\":\"%s\",\"max_price\":%lld,\"account\":\"%s\"}",
                              ML::jsonEscape(auction.request->spots.at(spotNum).id.toString()).c_str(),
                              (long long) (MicroUSD_CPM(resp.price.maxPrice)),
                              resp.account.toString('.'));
         }
 
-		// we're done, send the response back
-        result += "]}";
-        return HttpResponse(200, "application/json", result);
-    }
-};
+    // we're done, send the response back
+    result += "]}";
+    return HttpResponse(200, "application/json", result);
+}
 ```
+
 # Router
 
 And that's it. We now have a fully functional exchange connector.
@@ -133,7 +133,7 @@ namespace {
 
 int main(int argc, char ** argv)
 {
-	// register our exchange connector
+    // register our exchange connector
     ExchangeConnector::registerFactory("mock", createMockExchange);
 ```
 
@@ -144,17 +144,17 @@ Then, simply start the whole thing and specify a JSON configuration file. The ac
     RouterRunner runner;
     exchangeConfigurationFile = "examples/mock-config.json";
  	
- 	// launch it
+    // launch it
     runner.doOptions(argc, argv);
     runner.init();
     runner.start();
 
-	// enable all exchanges forever
+    // enable all exchanges forever
     runner.router->forAllExchanges([](std::shared_ptr<ExchangeConnector> const & item) {
         item->enableUntil(Date::positiveInfinity());
     });
 
-	// and also
+    // and also
     for (;;) {
         ML::sleep(10.0);
     }
