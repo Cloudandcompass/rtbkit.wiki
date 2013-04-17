@@ -9,6 +9,7 @@
 * [[Demo Stack]]
 * [[How to write a bidding agent]]
 * [[How to write an augmentor]]
+* [[How to write an exchange connector]]
 * [[NodeJS Bidding Agents]]
 * [[How to configure an Exchange Connector]]
 * [[Graphite Keys]]
