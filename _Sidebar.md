@@ -18,4 +18,5 @@
     * [[How to write a bidding agent]]
     * [[How to write an augmentor]]
     * [[How to write an exchange connector]]
+    * [[How to write an ad server connector]]
     * [[How to write a data logger]]
