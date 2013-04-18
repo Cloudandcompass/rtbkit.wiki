@@ -23,7 +23,7 @@ Here, we'll inherit from `HttpAdServerConnector` instead of directly from `AdSer
 
 So, let's begin with the class definition:
 
-```
+```c++
 struct MockAdServerConnector : public HttpAdServerConnector
 {
     /// Generic publishing endpoint to forward wins to anyone registered. Currently, there's only the
@@ -33,7 +33,7 @@ struct MockAdServerConnector : public HttpAdServerConnector
 
 Then, let's construct all those pretty things:
 
-```
+```c++
 MockAdServerConnector(const std::string& serviceName,
                       std::shared_ptr<Datacratic::ServiceProxies> proxies)
     : HttpAdServerConnector(serviceName, proxies),
@@ -47,7 +47,7 @@ Here, we will only handle win events received directly from the mock exchange. A
 
 So, we can simply bind the incoming port to the `handleEvent` function like so:
 
-```
+```c++
 void init(int port) {
     auto services = getServices();
 
@@ -64,7 +64,7 @@ void init(int port) {
 
 Then, to provide an endpoint that the logger can connect to, we'll simply publish our service. This will endup in ZooKeeper so that the usual discovery mechanism can kick in.
 
-```
+```c++
     // And initialize the generic publisher on a predefined range of ports to try avoiding that
     // collision between different kind of service occurs.
     publisher.init(services->config, serviceName() + "/logger");
@@ -76,7 +76,7 @@ Then, to provide an endpoint that the logger can connect to, we'll simply publis
 
 Lastly, we need the piece of code to actually handle the event. We simply publish the win to the post auction loop. Then, that message is forward to the publisher.
 
-```
+```c++
 void handleEvent(PostAuctionEvent const & event) {
     if(event.type == PAE_WIN) {
         publishWin(event.auctionId,
