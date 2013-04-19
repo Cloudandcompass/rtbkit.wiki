@@ -8,6 +8,7 @@
 * [[Roadmap]]
 * [[Demo Stack]]
 * [[NodeJS Bidding Agents]]
+* [[Overview of Developing an Exchange Connector]]
 * [[How to configure an Exchange Connector]]
 * [[Graphite Keys]]
 * [[Monitoring using graphite]]
