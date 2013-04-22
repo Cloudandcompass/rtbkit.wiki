@@ -6,7 +6,7 @@ One word before we begin: Depending on your setup, this could be spending real m
 
 #Preparation
 
-First, make sure that you have a working build of RTBkit and that all tests are passing. The process is described [here](https://github.com/rtbkit/rtbkit-preview/wiki/Getting%20Started).
+First, make sure that you have a working build of RTBkit and that all tests are passing. The process is described [here](https://github.com/rtbkit/rtbkit/wiki/Getting%20Started).
 
 #[Apache ZooKeeper](http://zookeeper.apache.org/)
 

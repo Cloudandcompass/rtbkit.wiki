@@ -68,8 +68,8 @@ If you have trouble compiling these dependencies, you may find some help in the 
 Now you're ready to build RTBkit proper.
 
 <pre>
-$ git clone https://github.com/rtbkit/rtbkit-preview.git
-$ cd rtbkit-preview
+$ git clone https://github.com/rtbkit/rtbkit.git
+$ cd rtbkit
 $ git submodule update --init
 $ make nodejs_dependencies
 $ make compile

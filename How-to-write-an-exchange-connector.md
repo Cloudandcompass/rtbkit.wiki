@@ -4,7 +4,7 @@ In this document, we'll write a basic exchange connector that connects to a mock
 
 This code is used in the demo stack to provide support to the mock exchange.
 
-The annotated source code for the full exchange connector that we will present in this example is available in [rtbkit's repository](https://github.com/rtbkit/rtbkit-preview/blob/master/examples/mock_exchange_connector.h).
+The annotated source code for the full exchange connector that we will present in this example is available in [rtbkit's repository](https://github.com/rtbkit/rtbkit/blob/master/examples/mock_exchange_connector.h).
 
 # Exchange Connector
 

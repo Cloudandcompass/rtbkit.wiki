@@ -1,6 +1,6 @@
 ### Architecture
 
-[This page](https://github.com/rtbkit/rtbkit-preview/wiki/Architecture) on the RTBKit wiki describes the architecture of RTBKit. It also provides a summary description of the function of each major component of the platform.
+[This page](https://github.com/rtbkit/rtbkit/wiki/Architecture) on the RTBKit wiki describes the architecture of RTBKit. It also provides a summary description of the function of each major component of the platform.
 
 ### Development Assumptions
 
@@ -18,11 +18,11 @@ Exchange Connectors must be implemented in C++, because exchange connectors live
 
 ### Creating a Development Environment
 
-To create a local development environment and a working test instances of RTBKit, follow the instructions [here](https://github.com/rtbkit/rtbkit-preview/wiki/Getting%20Started).
+To create a local development environment and a working test instances of RTBKit, follow the instructions [here](https://github.com/rtbkit/rtbkit/wiki/Getting%20Started).
 
 ### Generating Bid Requests to Work With
 
-[This section](https://www.google.com/url?q=https%3A%2F%2Fgithub.com%2Frtbkit%2Frtbkit-preview%2Fwiki%2FDemo-Stack&sa=D&sntz=1&usg=AFQjCNERigpDJgtMQO4SeQ39vSAVBtLrVw) of the RTBKit wiki explains how to set up a complete working instance pointing at a mock exchange and recieving synthetic but realistic bid requests.
+[This section](https://www.google.com/url?q=https%3A%2F%2Fgithub.com%2Frtbkit%2Frtbkit%2Fwiki%2FDemo-Stack&sa=D&sntz=1&usg=AFQjCNERigpDJgtMQO4SeQ39vSAVBtLrVw) of the RTBKit wiki explains how to set up a complete working instance pointing at a mock exchange and recieving synthetic but realistic bid requests.
 
 ### Development Overview
 
@@ -30,7 +30,7 @@ You implement your Exchange Connector by creating a derived class from `HttpExch
 
 Perhaps the best way to understand how to implement your Connector is to review the code, following the class hierarchy from the `ExchangeConnector` base class to the `HttpExchangeConnector` base class and then to one of the production-ready derived Connectors that ships with RTBKit, such as `RubiconExchangeConnector.` Review the code and doc comments to understand the methods' purpose.
 
-You define your custom Connector logic by implementing virtual methods. Some of these methods are given more full treatment elsewhere in this documentation.  In particular review ["How to configure an Exchange Connector"](https://github.com/rtbkit/rtbkit-preview/wiki/How-to-configure-an-Exchange-Connector), ["How to write an Exchange Connector bid request parser"](https://github.com/rtbkit/rtbkit-preview/wiki/How-to-write-an-Exchange-Connector-bid-request-parser) and ["How to implement an Exchange Connector bid response generator"](https://github.com/rtbkit/rtbkit-preview/wiki/How-to-write-an-Exchange-Connector-bid-response-generator).
+You define your custom Connector logic by implementing virtual methods. Some of these methods are given more full treatment elsewhere in this documentation.  In particular review ["How to configure an Exchange Connector"](https://github.com/rtbkit/rtbkit/wiki/How-to-configure-an-Exchange-Connector), ["How to write an Exchange Connector bid request parser"](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-Exchange-Connector-bid-request-parser) and ["How to implement an Exchange Connector bid response generator"](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-Exchange-Connector-bid-response-generator).
 
 Other methods are discussed in the following sections.
 

@@ -17,7 +17,7 @@ Here is some basic keys that will help you know if you are bidding, winning, see
 
 ![Graphite-Browser](images/Monitoring-using-graphite-Graphite-Browser.png)
 
-A more detailed list is available [here](https://github.com/rtbkit/rtbkit-preview/wiki/Graphite-Keys)
+A more detailed list is available [here](https://github.com/rtbkit/rtbkit/wiki/Graphite-Keys)
 
 # Zabbix #
 
