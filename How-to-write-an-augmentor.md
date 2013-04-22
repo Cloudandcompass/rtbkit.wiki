@@ -22,7 +22,7 @@ onRequest(const RTBKIT::AugmentationRequest& request)
     recordHit("requests");
 ```
 
-Each augmentation request will start here, at the `onRequest` function which will be called by either the [`AsyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) or the [`SyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) class. Both these classes manage the protocol between the augmentor and the router as well a providing a thread pool to farm out the augmentation work.
+Each augmentation request will start here, at the `onRequest` function which will be called by either the [`AsyncAugmentor`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) or the [`SyncAugmentor`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) class. Both these classes manage the protocol between the augmentor and the router as well a providing a thread pool to farm out the augmentation work.
 
 ```c++
     const RTBKIT::UserIds& uids = request.bidRequest->userIds;
@@ -74,7 +74,7 @@ Next we compare the frequency count for a given campaign to the cap supplied in 
 }
 ```
 
-Time to send our  [`AugmentationList`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) object back to the router and the method we'll use to do this will depend on whether we're using deriving/composing a [`SyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) or an [`AsyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h). Here we're using a [`SyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) so we can simply return the result from the `onRequest` function and we're done. The [`AsyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) is useful when we send we query the data from an external database where the reply will come in on a separate polling thread. For this situation, `onRequest` also supplies a callback that should be used to send the response back to the router.
+Time to send our  [`AugmentationList`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) object back to the router and the method we'll use to do this will depend on whether we're using deriving/composing a [`SyncAugmentor`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) or an [`AsyncAugmentor`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h). Here we're using a [`SyncAugmentor`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) so we can simply return the result from the `onRequest` function and we're done. The [`AsyncAugmentor`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) is useful when we send we query the data from an external database where the reply will come in on a separate polling thread. For this situation, `onRequest` also supplies a callback that should be used to send the response back to the router.
 
 Note that each augmentor has 5 milliseconds to augment a bid request which is enforced by the router. If the augmentor doesn't answer within the allocated window, the router will forward the bid request down the pipeline and will ignore any late responses by the augmentors. In other words, we don't have to do any time keeping while writing an augmentor.
 
@@ -132,29 +132,29 @@ Once the information is extracted out of the post auction event, we can register
 }
 ```
 
-Finally, we connect our subscriber to the [post auction loop](https://github.com/rtbkit/rtbkit-preview/blob/master/core/post_auction/post_auction_loop.h) through our [zookeeper](http://zookeeper.apache.org/) service discovery and we set a filter on `MATCHWIN` events which will be sent every time and auction wins an auction on a particular spot. The call to `addSource` registers our subscriber with the [`SyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) [`MessageLoop`](https://github.com/datacratic/soa/blob/master/service/message_loop.h) which will poll the zmq endpoint for new post auction events.
+Finally, we connect our subscriber to the [post auction loop](https://github.com/rtbkit/rtbkit-preview/blob/master/core/post_auction/post_auction_loop.h) through our [zookeeper](http://zookeeper.apache.org/) service discovery and we set a filter on `MATCHWIN` events which will be sent every time and auction wins an auction on a particular spot. The call to `addSource` registers our subscriber with the [`SyncAugmentor`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) [`MessageLoop`](https://github.com/datacratic/soa/blob/master/service/message_loop.h) which will poll the zmq endpoint for new post auction events.
 
 # Putting It All Together #
 
 Time for some glue code to tie everything together.
 
 ```c++
-struct FrequencyCapAugmentor : public RTBKIT::SyncAugmentorBase { ... };
+struct FrequencyCapAugmentor : public RTBKIT::SyncAugmentor { ... };
 ```
 
-Our class will derive directly from [`SyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) but it's also possible to compose the class by overwriting [`SyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h)'s `doRequest` callback.
+Our class will derive directly from [`SyncAugmentor`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) but it's also possible to compose the class by overwriting [`SyncAugmentor`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h)'s `doRequest` callback.
 
 ```c++
 void
 FrequencyCapAugmentor::
 init()
 {
-    SyncAugmentorBase::init(2 /* numThreads */);
+    SyncAugmentor::init(2 /* numThreads */);
 ```
 
 In the `init` function we initialize the various components that make up our service. We begin by initializing our parent class and specifying how many worker threads this augmentor will use to answer augmentation requests. The augmentor API will automagically farm all augmentation requests to a thread pool to keep its network thread responsive.
 
-Note that if we decided to compose the [`SyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) class we would also have to specify an additional `start` and `shutdown` function which would simply be forwarded to our base augmentor.
+Note that if we decided to compose the [`SyncAugmentor`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h) class we would also have to specify an additional `start` and `shutdown` function which would simply be forwarded to our base augmentor.
 
 ```c++
     // Post auction loop event handler goes here.
@@ -163,7 +163,7 @@ Note that if we decided to compose the [`SyncAugmentorBase`](https://github.com/
 }
 ```
 
-Next up we initialize our [`AgentConfigListener`](https://github.com/rtbkit/rtbkit-preview/blob/master/core/agent_configuration/agent_configuration_listener.h) and attach it to the [`SyncAugmentorBase`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h)'s [`MessageLoop`](https://github.com/datacratic/soa/blob/master/service/message_loop.h). We also include the code from the frequency counting section in here.
+Next up we initialize our [`AgentConfigListener`](https://github.com/rtbkit/rtbkit-preview/blob/master/core/agent_configuration/agent_configuration_listener.h) and attach it to the [`SyncAugmentor`](https://github.com/rtbkit/rtbkit-preview/blob/master/plugins/augmentor/augmentor_base.h)'s [`MessageLoop`](https://github.com/datacratic/soa/blob/master/service/message_loop.h). We also include the code from the frequency counting section in here.
 
 ```c++
 int main(int argc, char** argv)
