@@ -9,7 +9,6 @@
 * [[Demo Stack]]
 * [[NodeJS Bidding Agents]]
 * [[Overview of Developing an Exchange Connector]]
-* [[How to configure an Exchange Connector]]
 * [[Graphite Keys]]
 * [[Monitoring using graphite]]
 * [[ZooKeeper Nodes]]
@@ -22,3 +21,4 @@
     * [[How to write an exchange connector]]
     * [[How to write an ad server connector]]
     * [[How to write a data logger]]
+    * [[How to configure an Exchange Connector]]
