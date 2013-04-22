@@ -22,7 +22,7 @@ To create a local development environment and a working test instances of RTBKit
 
 ### Generating Bid Requests to Work With
 
-[This section](https://www.google.com/url?q=https%3A%2F%2Fgithub.com%2Frtbkit%2Frtbkit%2Fwiki%2FDemo-Stack&sa=D&sntz=1&usg=AFQjCNERigpDJgtMQO4SeQ39vSAVBtLrVw) of the RTBKit wiki explains how to set up a complete working instance pointing at a mock exchange and recieving synthetic but realistic bid requests.
+[This section](https://github.com/rtbkit/rtbkit/wiki/Demo-Stack) of the RTBKit wiki explains how to set up a complete working instance pointing at a mock exchange and recieving synthetic but realistic bid requests.
 
 ### Development Overview
 
