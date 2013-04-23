@@ -94,7 +94,7 @@ The agent currently is tied to a budget account named `hello:world`. Since the b
 
 To add budget, simply do a POST request like so:
 
-	curl http://localhost:9985/v1/accounts/hello/budget -d '{ "USD/1M": 123456789 }'
+	curl http://localhost:9985/v1/accounts/hello/budget -d '{ "USD/1M": 123456789000 }'
 
 Note that this notation specify that the amount is in micro dollars. Thus, this is about 125$.
 
