@@ -51,6 +51,9 @@ So, we can simply bind the incoming port to the `handleEvent` function like so:
 void init(int port) {
     auto services = getServices();
 
+    // Initialize our base class
+    HttpAdServerConnector::init(services->config);
+
     // Prepare a simple JSON handler that already parsed the incoming HTTP payload so that it can
     // create the requied post auction object.
     auto handleEvent = [&](const Datacratic::HttpHeader & header,
@@ -60,6 +63,9 @@ void init(int port) {
     };
     
     registerEndpoint(port, handleEvent);
+
+    // Publish the endpoint now that it exists.
+    HttpAdServerConnector::bindTcp();
 ```
 
 Then, to provide an endpoint that the logger can connect to, we'll simply publish our service. This will endup in ZooKeeper so that the usual discovery mechanism can kick in.
@@ -69,8 +75,6 @@ Then, to provide an endpoint that the logger can connect to, we'll simply publis
     // collision between different kind of service occurs.
     publisher.init(services->config, serviceName() + "/logger");
     publisher.bindTcp(services->ports->getRange("adServer/logger"));
-
-    HttpAdServerConnector::init(services->config);
 }
 ```
 
