@@ -14,7 +14,7 @@ To be able to find each other, RTBkit components use a central naming service im
 
 Simply run:
 
-	cp sample.zookeeper.conf ~/local/bin/zookeeper/conf/zoo.conf
+	cp sample.zookeeper.conf ~/local/bin/zookeeper/conf/zoo.cfg
 	~/local/bin/zookeeper/bin/zkServer.sh start
 
 If you already have an instance running, you will be able to specify it later.
