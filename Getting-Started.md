@@ -8,7 +8,7 @@ The first two steps can be skipped by launching an Amazon instance based on **am
 
 RTBkit was developed and is tested to run on [Ubuntu 12.04.2 LTS (Precise Pangolin)](http://releases.ubuntu.com/precise/) 64-bit. Note that a 64-bit system is currently required because of the 4GB memory limit of 32-bit systems. 
 
-Make sure you have at least 16GB of disk for building from the source. 
+Make sure you have at least 16GB of disk for building from the source. Also, your CPU should have support for SSE4.2 as it greatly improves performances. 
 
 You should run the following command to ensure you have all of the required dependencies which can be installed via apt:
 
