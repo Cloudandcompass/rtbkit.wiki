@@ -1,6 +1,6 @@
 # Introduction #
 
-Here we'll give an overview of how RTBKit copes in high load scenario. We'll start describing how RTBKit is capable of detecting high loads within it's various components and how it uses that information to shed messages in order to remain responsive.
+Here we'll give an overview of how RTBKit copes in high load scenario. We'll start describing how RTBKit is capable of detecting high loads within its various components and how it uses that information to shed messages in order to remain responsive.
 
 # Loop Monitor #
 
@@ -10,7 +10,7 @@ The loop monitor will periodically sample the load of each message loop within a
 
 # Load Stabilizer #
 
-Now that we can detect message loops that are under heavy load, we need to be able to react somehow to alleviate the strain. Since RTBKit is arranged in a pipeline we decided that the best and most efficient way of handling high load scenario is to cut off messages at the head of the pipeline. In other words, we'll reduce the number of incoming auction that we accept into the system using a probability the is adjusted with the load of the pipeline. This probability will henceforth be refered to as the shed probability.
+Now that we can detect message loops that are under heavy load, we need to be able to react somehow to alleviate the strain. Since RTBKit is arranged in a pipeline we decided that the best and most efficient way of handling high load scenario is to cut off messages at the head of the pipeline. In other words, we'll reduce the number of incoming auction that we accept into the system using a probability that is adjusted with the load of the pipeline. This probability will henceforth be refered to as the shed probability.
 
 In more concrete terms, our load stabilizer aims to maintain a load of 0.9 at all times which allows us to fully utilize the capabilities of our system while still being able to handle the occasional load spikes and making it easier to mesure the effects of our changes to the shed probability. To achieve this, we periodically sample the load of the system through the loop monitor and modify the shed probability according to the following rules:
 
