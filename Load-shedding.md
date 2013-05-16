@@ -4,9 +4,9 @@ Here we'll give an overview of how RTBKit copes in high load scenario. We'll sta
 
 # Loop Monitor #
 
-Before we can start shedding load, we first have to detect whether our system is being strained or not. To do this, we introduced a new component into RTBKit called the Loop Monitor whose job is to monitor the [duty cycle]() of the various message loops that form the basis of RTBKit's event handling mechanism. It will produce a series of values between 0 and 1 where 0 indicates a loop that is completely idle and 1 indicates a loop that is operating a maximum capacity.
+Before we can start shedding load, we first have to detect whether our system is being strained or not. To do this, we introduced a new component into RTBKit called the Loop Monitor whose job is to monitor the [duty cycles](http://en.wikipedia.org/wiki/Duty_cycle) of the various message loops that form the basis of RTBKit's event handling mechanism. It will produce a series of values between 0 and 1 where 0 indicates a loop that is completely idle and 1 indicates a loop that is operating a maximum capacity.
 
-The loop monitor will periodically sample the load of each message loop within a component. These samples will be published to carbon under the key pattern `<installation>.<node>.<component>.loopMonitor.<loop>` and the the highest load of all the loops will be published under `<installation>.<node>.<component>.loopMonitor.maxLoad`. These keys can be monitored by outside tools like zabbix to raise alerts or automatically spin up new instances of a service. Note that we're also planing to publish these values to a REST api in a future release of RTBKit.
+The loop monitor will periodically sample the load of each message loops within a component. These samples will be published to carbon under the key pattern `<installation>.<node>.<component>.loopMonitor.<loop>` and the the highest load of all the loops will be published under `<installation>.<node>.<component>.loopMonitor.maxLoad`. These keys can be monitored by outside tools like zabbix to raise alerts or automatically spin up new instances of a service. Note that we're also planing to publish these values to a REST api in a future release of RTBKit.
 
 # Load Stabilizer #
 
@@ -18,11 +18,11 @@ In more concrete terms, our load stabilizer aims to maintain a load of 0.9 at al
     else if (load > 0.9) shedProbability +=  5%
     else if (load < 0.9) shedProbability -=  1%
 
-Note how the probability raises faster then it falls. This is because a system that is overloaded will quickly fall behind which will can quickly snowball which is why it's important that we react quickly. We can then gradually ease back until we find a stable shed probability.
+Note how the probability raises faster then it falls. This is because a system that is overloaded will start to fall behind and slowly snowball out of control which is why it's important that we react quickly. Once our system starts to recover we can slowly ease back into a more stable level.
 
 The shed probability is also published to carbon in various ways depending on the components being monitored:
 
 * Router: `<installation>.<node>.router.auctionKeepPercentage`
 * Augmentors: `<installation>.<node>.augmentor.shedProbability` (will vary depending on how the augmentor is built).
 
-Note that for augmenters the load shedding mechanism is slightly different because it can't directly affect the components of the router. Instead it simply returns a null augmentation response which may later be used as a signal by the router's loop monitor.
+Note that for augmenters, the load shedding mechanism is slightly different because it can't directly affect the components of the router. Instead it simply returns a null augmentation response which may later be used as a signal by the router's loop monitor.
