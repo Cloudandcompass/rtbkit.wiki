@@ -12,6 +12,7 @@
 * [[Graphite Keys]]
 * [[Monitoring using graphite]]
 * [[ZooKeeper Nodes]]
+* [[Load Shedding]]
 * [[Banker]]
     * [[REST API|Banker-JSON-API]]
     * [[Banker Database|Banker-Database]]
