@@ -2,7 +2,7 @@ This guide will show you how to set up a machine and user environment to build R
 
 There are three levels of setup: you need need to have a machine with all the right packages installed, you need to install some packages within a user's home directory, and then you need to build RTBkit.
 
-The first two steps can be skipped by launching an Amazon instance based on **ami-340f9f5d** available in the **US East (N. Virginia)** region: the right packages are installed and the user-level setup has already been done for the _rtbkit_ user.
+The first two steps can be skipped by launching an Amazon instance based on **ami-f719719e** available in the **US East (N. Virginia)** region: the right packages are installed and the user-level setup has already been done for the _rtbkit_ user.
 
 ## Machine-level Setup
 
