@@ -132,7 +132,7 @@ If we won the auction, the post-auction loop may trigger these additional callba
 * `onClick`: the user clicked on the creative.
 * `onVisit`: the user did an action after having clicked on the creative.
 
-Note that the `wcm` parameter can be used to compute the real cost of the impression and augment that model if necessary. More details are available here [[How to write a win cost model]].
+Note that the `wcm` parameter can be used to compute the real cost of the impression and augment the data attached to the `WinCostModel` object if necessary. More details are available here [[How to write a win cost model]].
 
 # Pacer #
 
