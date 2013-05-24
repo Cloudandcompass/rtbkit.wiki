@@ -20,6 +20,7 @@
     * [[How to write a bidding agent]]
     * [[How to write an augmentor]]
     * [[How to write an exchange connector]]
+    * [[How to write a win cost model]]
     * [[How to write an ad server connector]]
     * [[How to write a data logger]]
     * [[How to configure an Exchange Connector]]

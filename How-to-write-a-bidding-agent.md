@@ -76,7 +76,8 @@ void bid(
     std::shared_ptr<RTBKIT::BidRequest> bidRequest,
     Bids bids,
     double timeLeftMs,
-    const Json::Value & augmentations)
+    const Json::Value & augmentations,
+    WinCostModel const & wcm)
 {
 ```
 
@@ -114,7 +115,7 @@ Here we register our bid with the [`Bid`](https://github.com/rtbkit/rtbkit/blob/
 If required, we can also attach some metadata to our bids which will be passed back to our bidding agent in the bid results and the post auction events.
 
 ```c++
-    doBid(id, bids, metadata);
+    doBid(id, bids, metadata, wcm);
 }
 ```
 
@@ -130,6 +131,8 @@ If we won the auction, the post-auction loop may trigger these additional callba
 * `onImpression`: our creative was shown to the user.
 * `onClick`: the user clicked on the creative.
 * `onVisit`: the user did an action after having clicked on the creative.
+
+Note that the `wcm` parameter can be used to compute the real cost of the impression and augment that model if necessary. More details are available here [[How to write a win cost model]].
 
 # Pacer #
 
