@@ -50,12 +50,12 @@ Next we'll iterate through all the currently active agents using C++11's for eac
 ```c++
         const RTBKIT::AccountKey& account = config.config->account;
         size_t count = storage->get(account[0], uids);
-        result[account[0]].data[request.augmentor] = count;
+        result[account[0]].data = count;
 ```
 
 In this part we augment the bid request with some data that is tailored to a specific agent. This is done by querying our storage backend for the frequency count of the current agent's campaign which is then inserted into our augmentation object using the campaign name as the key. The storage backend of this augmentor is out of scope for this tutorial but any low latency persistent storage (eg. redis) will do.
 
-Note that the data member of the augmentation object is a json blob and can follow whatever structure is required by the current implementation. To avoid problems when merging augmentations for a given agent, it's recommended that each augmentor keys its data with the name of the augmentor.
+Note that the data member of the augmentation object is a json blob and can follow whatever structure is required by the current implementation.
 
 ```c++
         if (count < getCap(request.augmentor, agent, config)) {
@@ -67,7 +67,7 @@ Note that the data member of the augmentation object is a json blob and can foll
 
 ```
 
-Next we compare the frequency count for a given campaign to the cap supplied in the agent's configuration and we add a tag to the augmentation to allow the router to filter any bid requests that are over the cap. Here, we only place the tag if the bid request should make it to the agent because we consider this augmentor mandatory so that if we're unable to augment the bid request (crash, exception thrown, unknown config, blew time budget, etc.) then the router will filter the bid request because the tag is missing. In other words, the tag allows us to filter the bid requests if it wasn't augmented or if the frequency count is above the cap.
+Next we compare the frequency count for a given campaign to the cap supplied in the agent's configuration and we add a tag to the augmentation to allow the router to filter any bid requests that are over the cap.
 
 ```c++
     return result;
@@ -113,9 +113,7 @@ First up, we create a [`ZmqNamedMultipleSubscriber`](https://github.com/datacrat
                 RTBKIT::UserIds::createFromJson(msg[15].toString());
 ```
 
-Here we extract and parse the bits of information we need for our augmentor out of the post auction event. That is, the account that won the auction and the user id that we bid on.
-
-Now there's an obvious piece of bad interface here: magic values to access the various piece of published data. We're currently aware of this issue and we'll be working on cleaning up this interface when we have a chance (patches are welcome).
+Here we extract and parse the bits of information we need for our augmentor out of the post auction event. That is, the account that won the auction and the user id that we bid on. You may notice a slightly shoddy interface here: magic values to access the various piece of published data. We're currently aware of this issue and we'll be working on cleaning up this interface when we have a chance (patches are welcome).
 
 ```c++
             storage->inc(account, uids);

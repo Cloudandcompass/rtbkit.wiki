@@ -48,11 +48,14 @@ In addition to this mandatory filter, there are several other optional filters t
 * augmentation tags (see below)
 
 ```c++
-    config.addAugmentation("frequency-cap-ex", Json::Value(42));
-    config.augmentationFilter.include.push_back("pass-frequency-cap-ex");
+    AugmentationConfig augConfig("frequency-cap-ex");
+    augConfig.required = true;
+    augConfig.config = Json::Value(42);
+    augConfig.filters.include.push_back("pass-frequency-cap-ex");
+    config.addAugmentation(augConfig);
 ```
 
-Next, we tell the router that we'd be interested in having our bid requests augmented by our [frequency cap example](https://github.com/rtbkit/rtbkit/blob/master/examples/augmentor_ex.cc) and set the frequency cap ceiling to `42`. Since we don't want to see bid requests that haven't been augmented or that have hit our frequency cap ceiling, we also tell the router to filter out any bid request that doesn't contain the augmentation tag set by the frequency cap example.
+Next, we tell the router that we'd be interested in having our bid requests augmented by our [frequency cap example](https://github.com/rtbkit/rtbkit/blob/master/examples/augmentor_ex.cc) and set the frequency cap ceiling to `42`. Since we don't want to see bid requests that haven't been augmented or that have hit our frequency cap ceiling, we also tell the router to filter out any bid request that hasn't been augmented by the frequency cap augmenter and that don't have the augmentation tag set by the frequency cap example.
 
 In this case, we use the augmenters output purely for filtering but it's still possible to retrieve information injected by an augmenter or while we're making our bid decision.
 
