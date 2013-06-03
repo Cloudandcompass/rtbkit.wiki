@@ -2,7 +2,7 @@
 
 This document describes the JSON protocol used by the standard ad server connector.
 
-#Impression Win Integration
+##Impression Win Integration
 
 The format for the Impression Win data source is:
 
@@ -56,7 +56,7 @@ Some commonly available fields include:
 - "referer"
 - "protocol"
 
-#Click Integration
+##Click Integration
 
 The format for the Click data source is:
 
@@ -83,7 +83,7 @@ An example:
 }
 ```
 
-#Conversion Integration (Optional)
+##Conversion Integration (Optional)
 
 Conversions should be collected for campaigns that have conversion ­related goals, typically CPA. There are two types of optimization possible from conversions, matched and unmatched.
 
@@ -161,7 +161,7 @@ An example:
 }
 ```
 
-#External Wins Integration (Optional)
+##External Wins Integration (Optional)
 
 External Wins are impressions won outside the RTBkit stack. This is useful in some situation where the knowledge of those events can be used to optimize the bidding process. For example, a system could replay logs of past won auctions to learn from them, before being turned on for optimization on live campaigns. Another scenario is while online, there may be certain campaigns you need to run or wish to run without optimization, perhaps to test the impact of optimization. Such a system can learn online from a data source reporting such winning bids, and more effectively optimize a campaign should your bidder begin passing the campaign's bid requests to it.
 
