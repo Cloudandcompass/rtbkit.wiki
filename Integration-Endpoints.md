@@ -29,6 +29,8 @@ By default, they are configured to run on ports 18142 to 18145.
 
 The following are examples of requests that can be performed on those endpoints. By default, the setup will use the `OpenRTBExchangeConnector` and the `StandardAdServerConnector`.
 
+See [[Standard Ad Server Protocol]] for more details on the ad server protocol.
+
 ##Bid request
 
 By default, this endpoint is an OpenRTB exchange connector on port `18142` and will accept only `POST` requests made on the `/auctions` resource. Here is an example of a bid request message accepted by the endpoint:
