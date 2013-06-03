@@ -16,7 +16,7 @@ The format for the Impression Win data source is:
     "winPrice":NUMBER,     // Floating point
     "userIds":[STRING],
     "dataCost":NUMBER,     // Floating point, optional, default: 0.0
-    "winMeta:OBJECT        // JSON Container for additional fields
+    "winMeta":OBJECT        // JSON Container for additional fields
 }
 ```
 
