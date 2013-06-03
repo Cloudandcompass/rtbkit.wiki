@@ -65,14 +65,14 @@ curl -d '{"timestamp":1365517883.9742889404,"bidTimestamp":1365517882.6742439502
 
 First, make sure that you have a working build of RTBkit and that all tests are passing. The process is described [here](https://github.com/rtbkit/rtbkit/wiki/Getting%20Started).
 
-Then, to start the integration enpoint, simply do:
+Then, to start the integration endpoint, simply do:
 
 ```
 $> ./build/x86_64/bin/integration_endpoints
 ```
 
-This will start the enpoint.
+This will start the endpoint.
 
 #Configuration
 
-To configure the endpoints, edit the file `example/integration-endpoints.json`.
+To configure the endpoints, edit the file `example/integration-config.json`.
