@@ -183,6 +183,6 @@ An example:
     "auctionId":"4BZkWjMDeAWZ",
     "winPrice":0.8493150684931507,
     "dataCost":0.0,
-    "bidRequest:{...}
+    "bidRequest":{...}
 }
 ```
