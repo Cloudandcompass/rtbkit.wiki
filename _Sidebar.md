@@ -7,6 +7,7 @@
 * [[Pacing]]
 * [[Roadmap]]
 * [[Demo Stack]]
+* [[Integration Endpoints]]
 * [[NodeJS Bidding Agents]]
 * [[Overview of Developing an Exchange Connector]]
 * [[Graphite Keys]]
