@@ -1,12 +1,16 @@
 This guide will show you how to set up a machine and user environment to build RTBkit and run a demo program.
 
-There are three levels of setup: you need need to have a machine with all the right packages installed, you need to install some packages within a user's home directory, and then you need to build RTBkit.
+There are three levels of setup: 
+
+1. you need need to have a machine with all the right packages installed
+1. you need to install some packages within a user's home directory
+1. you need to build RTBkit.
+
+## 1) Machine-level Setup
 
 **Important note: if you are using Amazon instances for this, please do not use a Micro instance, as it will have insufficient RAM to compile. Amazon Small instances should be sufficient.**
 
-The first two steps (machine-level and user-level setup) can be skipped by launching an Amazon instance based on **ami-4389fc2a** available in the **US East (N. Virginia)** region: the right packages are installed and the user-level setup has already been done for the _rtbkit_ user.
-
-## 1) Machine-level Setup
+This step and the next one (user-level setup) can be skipped by launching an Amazon instance based on **ami-4389fc2a** available in the **US East (N. Virginia)** region: the right packages are installed and the user-level setup has already been done for the _rtbkit_ user.
 
 RTBkit was developed and is tested to run on [Ubuntu 12.04.2 LTS (Precise Pangolin)](http://releases.ubuntu.com/precise/) 64-bit. Note that a 64-bit system is currently required because of the 4GB memory limit of 32-bit systems. 
 
