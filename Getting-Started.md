@@ -4,9 +4,9 @@ There are three levels of setup: you need need to have a machine with all the ri
 
 **Important note: if you are using Amazon instances for this, please do not use a Micro instance, as it will have insufficient RAM to compile. Amazon Small instances should be sufficient.**
 
-The first two steps can be skipped by launching an Amazon instance based on **ami-4389fc2a** available in the **US East (N. Virginia)** region: the right packages are installed and the user-level setup has already been done for the _rtbkit_ user.
+The first two steps (machine-level and user-level setup) can be skipped by launching an Amazon instance based on **ami-4389fc2a** available in the **US East (N. Virginia)** region: the right packages are installed and the user-level setup has already been done for the _rtbkit_ user.
 
-## Machine-level Setup
+## 1) Machine-level Setup
 
 RTBkit was developed and is tested to run on [Ubuntu 12.04.2 LTS (Precise Pangolin)](http://releases.ubuntu.com/precise/) 64-bit. Note that a 64-bit system is currently required because of the 4GB memory limit of 32-bit systems. 
 
@@ -28,7 +28,9 @@ libcairo2-dev libcairomm-1.0-dev
 
 </pre>
 
-## User-level Setup
+## 2) User-level Setup
+
+This setup needs to be done for the user which will be used to compile/run RTBkit.
 
 ### Environment Variables
 
@@ -67,9 +69,9 @@ $ make -k all
 
 If you have trouble compiling these dependencies, you may find some help in the [platform-deps README](https://github.com/datacratic/platform-deps/blob/master/README.md). One known issue is that it takes a fair bit of memory to compile these dependencies depending on how much parallelization you use with `make`. Another known issue is the use of sse4.2 instructions when building cityhash which can sometimes result in illegal instructions being raised when used on migrated VMs.
 
-## Building RTBkit
+## 3) Building RTBkit
 
-Now you're ready to build RTBkit proper.
+Now you're ready to build RTBkit proper, logged in as the user for which the above "user-level setup" has been performed. If you are using the pre-built AMI mentioned at the top of this page, the user is _rtbkit_.
 
 <pre>
 $ sudo su - rtbkit
