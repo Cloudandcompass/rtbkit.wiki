@@ -14,9 +14,12 @@ The AMI is updated periodically and is currently: TBD
 
 It can be accessed live at the following address: http://integration.sandbox.rtbkit.org
 
+Status: DOWN
+
 Note that this instance of the sandbox is public and thus, can be used concurrently by multiple users. Be sure not to supply any personal, private or offensive material as this information is logged and available for viewing at the following address:
 
-Logs: http://integration.sandbox.rtbkit.org:14181
+Logs:
+http://integration.sandbox.rtbkit.org:14181
 
 #Integration endpoints
 
