@@ -11,4 +11,4 @@ RTBkit is an open-source software package that takes much of the hard engineerin
 
 The RTBkit core is implemented as a set of C++ services which run on Linux and communicate with each other using ZeroMQ, and which expose a set of REST APIs for monitoring and configuration. It is highly optimized and can deal with 20,000 bid-requests per second on a single server. Service discovery is provided by Apache Zookeeper and basic reporting is via Graphite.
  
-Bidding Agents, Augmenters and Data Loggers can be implemented in C++ or Javascript at the moment, with support for Python, Java and other languages planned for the near future. RTBkit comes with C++ base classes for these components with hooks to implement custom logic.
+Bidding Agents can be implemented in C++ or Javascript at the moment while Augmenters and Data Loggers are supported only for C++, with support for Python, Java and other languages planned for the near future. RTBkit comes with C++ base classes for these components with hooks to implement custom logic.
