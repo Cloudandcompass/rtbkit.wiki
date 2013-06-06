@@ -18,8 +18,7 @@ Status: DOWN
 
 Note that this instance of the sandbox is public and thus, can be used concurrently by multiple users. Be sure not to supply any personal, private or offensive material as this information is logged and available for viewing at the following address:
 
-Logs:
-http://integration.sandbox.rtbkit.org:14181
+http://integration.sandbox.rtbkit.org:18141
 
 #Integration endpoints
 
