@@ -8,17 +8,9 @@ This document will explain how to setup and use the integration endpoints tool t
 
 #Instance
 
-A quick and easy way to get running is to simply connect to the instance that we are making available to the public and send requests to it. The endpoints running there are setup exactly as what follows.
+A quick and easy way to get running is to simply create an instance that we are making available to the public and send requests to it. The endpoints running there are setup exactly as what follows.
 
-The AMI is updated periodically and is currently: TBD
-
-It can be accessed live at the following address: http://integration.sandbox.datacratic.com
-
-Status: DOWN
-
-Note that this instance of the sandbox is public and thus, can be used concurrently by multiple users. Be sure not to supply any personal, private or offensive material as this information is logged and available for viewing at the following address:
-
-http://integration.sandbox.datacratic.com:18141
+The AMI is updated periodically and is currently: ami-31acd858
 
 #Integration endpoints
 
