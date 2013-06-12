@@ -82,6 +82,7 @@ $ sudo su - rtbkit
 $ git clone https://github.com/rtbkit/rtbkit.git
 $ cd rtbkit
 $ git submodule update --init
+$ cp jml-build/sample.local.mk local.mk
 $ make nodejs_dependencies
 $ make compile
 $ make test
