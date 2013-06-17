@@ -1,0 +1,111 @@
+#Agent Configuration and Filtering
+
+##The Agent Configures the Core
+
+An RTBkit Agent, upon bootup, sends a 'config' message into the RTBkit Core, specifically to the Agent Configuration Service, whose function it is to rebroadcast the agent configuration message to any other component that needs it. The key RTBkit Core components which consume agent configuration messages are the Router, Post-Auction Loop and Augmenters:
+
+* The Router, upon receiving an agent configuration message, will start sending bid requests to the agent, according to the filtering rules in the configuration
+* The Post-Auction Loop will relay post-auction messages (wins, impressions, clicks, conversions) to the agent.
+* Augmenters add per-agent augmentations to bid requests as per the agent configuration message.
+
+In this way, the Agent is configuring the Core so as to be able to receive a tailored stream of events. By analogy, the Agent is like a customer and the Core is like a restaurant: the Agent tells the restaurant exactly what it would like to be served.
+
+##Sample Agent Configuration Message
+
+For reference in the rest of this section, here is a sample JSON-ified agent configuration message:
+
+<pre>
+{
+	"account": ["parent", "child"],
+	"bidProbability": 0.1,
+	"creatives": [ 
+		{"id": 1, "width": 300, "height": 250}, 
+		{"id": 2, "width": 160, "height": 600} 
+	],
+	"languageFilter": { "include" : ["en"], "exclude": [] },
+	"segmentFilter": {
+		"sample1": { "include" : [], "exclude": ["bad"] },
+		"sample2": { "include" : ["good"], "exclude": [] },
+	},
+	"augmentations": {
+		"freq-rec": {
+			"required": true,
+			"config": {"maxPerDay": 10},
+			"filter": { "include": [], "exclude": ["too-many"] }
+		}
+	},
+	"maxInFlight": 10
+}
+</pre>
+
+
+##Filters
+
+The RTBkit core receives, via its Exchange Connector, a stream of bid requests. Each Agent, via its configuration message, informs the Core about which subset of the bid request stream it would like the Core to relay. Every time the Router receives from an Exchange Connector, it goes through its matching logic to figure out which Agents it should relay the request to. The matching looks at the following chunks of the agent configuration: bid probability, creatives, static filters, augmenter filters and dynamic filters.
+
+As a general note, the filters are all ANDed together: a bid request must pass all of the filters to be relaye to the Agent. For the "include"/"exclude" pairs, the logic is: the bid request passes if it matches any of the values in the "include" list and none of the values in the "exclude" list.
+
+###Bid Probability
+
+A key part of pacing and load management is to not bid on every single possible bid request, so an Agent can ask of the Core to only pass it a certain fraction of the elligible bid requests. This is the bid probability.
+
+The bid probabiliy in the example above is 0.1, so the Agent will only receive 10% of the bid requests which match the rest of the filters.
+
+###Creatives
+
+An Agent declares to the Core which creatives it is willing to bid with, and the Core will only relay bid requests for which the Agent has at least one compatible creative (where compatibility refers at the very least to dimensions, but possibly other factors). The Exchange Connector can also enforce business rules that matter to the the supply source, for  example some exchanges deem certain types of creatives to be objectionable for certain bid requests.
+
+In the example above, the Agent will only receive bid requests which are for IAB 'medium rectangle' or 'wide skyscraper' units.
+
+###Static Filters
+
+There are two kinds of static filters: RTBkit predefined filters, such as location, language etc, and 'segment' filters, which are Exchange Connector-dependent.
+
+####Predefined Filters
+
+RTBkit defines hardcoded filters for the following fields in the bid request object, provided that the bid request parser has populated those fields:
+
+* hosts and urls
+* languages and locations
+* exchanges
+* position relative to the page's fold
+* hour of the week
+* user partitions
+
+In the example above, the Agent will only receive bid requests if the language field is set to "en".
+
+####Segment Filters
+
+RTBkit allows for arbitrary filtering based on 'segments'. Segments are values which are set by the bid-request parser at parse-time. For example, a parser could look at a bid request and decide that for a segment called "x", the bid request has values "y" and "z".
+
+In the example above, the Agent will receive bid requests which don't have a value "bad" for a segment called "sample1" and do have a value "good" for a segment called "sample2".
+
+###Augmenter Filters
+
+RTBkit Augmenters are components which the Core calls upon to add data to bid requests. Data is added on a per-Agent basis. An Agent requests that the Core pass its bid requests through a given Augmenter via its configuration message. Beyond adding arbitrary data to the bid request, an Augmenter can add 'tags' that an Agent can instruct the Core to use for filtering.
+
+In the example above, the Agent will only receive bid requests which have been augmented by an Augmenter called "freq-rec" and furthermore, which that Augmenter has not tagged with "too-many". Note that the configuration for the Augmenter specifies max=10, which in the context of this fictional Augmenter, could mean that the Augmenter should tag requests with "too-many" if this Agent has already shown 10 impressions.
+
+###Dynamic Filters
+
+Finally, the Core can apply some dynamic filters to a bid request. For example, an Agent can tell the core that it can only operate on a certain number of bid requests simultaneously, and the Core will honour this by only keeping this number of bid requests "in flight" at any one time.
+
+In the example above, the Agent will only receive a max of 10 bid-requests at any one time, and will not receive any more until it responds to one of the 10.
+
+##How do I...?
+
+Given the basic rules above, there are a number of questions which come up repeatedly:
+
+###How do I apply more than one rule at a time?
+
+For example, if I wanted to apply above-the-fold filtering only at certain times of the day?
+
+At the moment, this is not supported: filters are applied indepedently and ANDed together. That said, an augmenter could be used to implement specific cases.
+
+###How do I filter on X?
+
+* If X is present in the bid request received by the Exchange Connector, then the bid request parser should set some field in the bid request object. 
+    * If X is a 'standard'/'predefined' field such as language or location, this is very straightforward and a predefined filter can be used. 
+    * If X is something implementation-specific for which there is no predefined field, it can be stored as a 'segment' and a segment filter can be used.
+* If X is not present in the original bid request but is available in, a data store, and the key for the data store is available in the bid request, then an augmenter is required to look up X based on some piece of the bid request, and an augmenter-filter can then be used.
+
