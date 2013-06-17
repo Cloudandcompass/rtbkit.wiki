@@ -4,7 +4,6 @@
 * [[Getting Started]]
 * [[Architecture]]
 * [[Bid Request Lifecycle]]
-* [[Pacing]]
 * [[Roadmap]]
 * [[Demo Stack]]
 * [[Integration Endpoints]]
@@ -17,6 +16,7 @@
 * [[Banker]]
     * [[REST API|Banker-JSON-API]]
     * [[Banker Database|Banker-Database]]
+    * [[Pacing]]
 * Tutorials
     * [[How to write a bidding agent]]
         * [[NodeJS Bidding Agents]]
