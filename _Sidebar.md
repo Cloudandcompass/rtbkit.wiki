@@ -19,6 +19,7 @@
 * Tutorials
     * [[How to write a bidding agent]]
         * [[NodeJS Bidding Agents]]
+        * [[Agent Configuration and Filtering]]
     * [[How to write an augmentor]]
     * [[How to write an exchange connector]]
         * [[Overview of Developing an Exchange Connector]]
