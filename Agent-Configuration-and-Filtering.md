@@ -41,15 +41,9 @@ For reference in the rest of this section, here is a sample JSON-ified agent con
 
 ##Filters
 
-The RTBkit core receives, via its Exchange Connector, a stream of bid requests. Each Agent, via its configuration message, informs the Core about which subset of the bid request stream it would like the Core to relay. Every time the Router receives from an Exchange Connector, it goes through its matching logic to figure out which Agents it should relay the request to. The matching looks at the following chunks of the agent configuration: bid probability, creatives, static filters, augmenter filters and dynamic filters.
+The RTBkit core receives, via its Exchange Connector, a stream of bid requests. Each Agent, via its configuration message, informs the Core about which subset of the bid request stream it would like the Core to relay. Every time the Router receives a bid request from an Exchange Connector, it goes through its matching logic to figure out which Agents it should relay the request to. The matching looks at the following chunks of the agent configuration: bid probability, creatives, static filters, augmenter filters and dynamic filters.
 
-As a general note, the filters are all ANDed together: a bid request must pass all of the filters to be relaye to the Agent. For the "include"/"exclude" pairs, the logic is: the bid request passes if it matches any of the values in the "include" list and none of the values in the "exclude" list.
-
-###Bid Probability
-
-A key part of pacing and load management is to not bid on every single possible bid request, so an Agent can ask of the Core to only pass it a certain fraction of the elligible bid requests. This is the bid probability.
-
-The bid probabiliy in the example above is 0.1, so the Agent will only receive 10% of the bid requests which match the rest of the filters.
+As a general note, the filters are all ANDed together: a bid request must pass all of the filters to be relayed to the Agent. For the `include`/`exclude` pairs, the logic is: the bid request passes if it matches any of the values in the `include` list and none of the values in the `exclude` list.
 
 ###Creatives
 
@@ -72,19 +66,26 @@ RTBkit defines hardcoded filters for the following fields in the bid request obj
 * hour of the week
 * user partitions
 
-In the example above, the Agent will only receive bid requests if the language field is set to "en".
+In the example above, the Agent will only receive bid requests if the language field is set to `en`.
 
 ####Segment Filters
 
-RTBkit allows for arbitrary filtering based on 'segments'. Segments are values which are set by the bid-request parser at parse-time. For example, a parser could look at a bid request and decide that for a segment called "x", the bid request has values "y" and "z".
+RTBkit allows for arbitrary filtering based on 'segments'. Segments are values which are set by the bid-request parser at parse-time. For example, a parser could look at a bid request and decide that for a segment called `x`, the bid request has values `y` and `z`.
 
-In the example above, the Agent will receive bid requests which don't have a value "bad" for a segment called "sample1" and do have a value "good" for a segment called "sample2".
+In the example above, the Agent will receive bid requests which don't have a value `bad` for a segment called `sample1` and do have a value `good` for a segment called `sample2`.
+
+###Bid Probability
+
+A key part of pacing and load management is to not bid on every single possible bid request, so an Agent can ask of the Core to only pass it a certain fraction of the elligible bid requests. This is the bid probability.
+
+The bid probabiliy in the example above is 0.1, so the Agent will only receive 10% of the bid requests which matched the previous filters.
+
 
 ###Augmenter Filters
 
 RTBkit Augmenters are components which the Core calls upon to add data to bid requests. Data is added on a per-Agent basis. An Agent requests that the Core pass its bid requests through a given Augmenter via its configuration message. Beyond adding arbitrary data to the bid request, an Augmenter can add 'tags' that an Agent can instruct the Core to use for filtering.
 
-In the example above, the Agent will only receive bid requests which have been augmented by an Augmenter called "freq-rec" and furthermore, which that Augmenter has not tagged with "too-many". Note that the configuration for the Augmenter specifies max=10, which in the context of this fictional Augmenter, could mean that the Augmenter should tag requests with "too-many" if this Agent has already shown 10 impressions.
+In the example above, the Agent will only receive bid requests which have been augmented by an Augmenter called `freq-rec` and furthermore, which that Augmenter has not tagged with `too-many`. Note that the configuration for the Augmenter specifies `max=10`, which in the context of this fictional Augmenter, could mean that the Augmenter should tag requests with `too-many` if this Agent has already shown 10 impressions.
 
 ###Dynamic Filters
 
