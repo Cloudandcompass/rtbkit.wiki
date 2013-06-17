@@ -9,7 +9,6 @@
 * [[Demo Stack]]
 * [[Integration Endpoints]]
     * [[Standard Ad Server Protocol]]
-* [[NodeJS Bidding Agents]]
 * [[Overview of Developing an Exchange Connector]]
 * [[Graphite Keys]]
 * [[Monitoring using graphite]]
@@ -20,6 +19,7 @@
     * [[Banker Database|Banker-Database]]
 * Tutorials
     * [[How to write a bidding agent]]
+        * [[NodeJS Bidding Agents]]
     * [[How to write an augmentor]]
     * [[How to write an exchange connector]]
     * [[How to write a win cost model]]
