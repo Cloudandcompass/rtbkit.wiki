@@ -64,7 +64,6 @@ RTBkit defines hardcoded filters for the following fields in the bid request obj
 * exchanges
 * position relative to the page's fold
 * hour of the week
-* user partitions
 
 In the example above, the Agent will only receive bid requests if the language field is set to `en`.
 
