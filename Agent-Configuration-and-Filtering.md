@@ -100,12 +100,12 @@ Given the basic rules above, there are a number of questions which come up repea
 
 For example, if I wanted to apply above-the-fold filtering only at certain times of the day?
 
-At the moment, this is not supported: filters are applied indepedently and ANDed together. That said, an augmenter could be used to implement specific cases.
+At the moment, this is not supported: filters are applied independently and ANDed together. That said, an augmenter could be used to implement specific cases.
 
 ###How do I filter on X?
 
 * If X is present in the bid request received by the Exchange Connector, then the bid request parser should set some field in the bid request object. 
     * If X is a 'standard'/'predefined' field such as language or location, this is very straightforward and a predefined filter can be used. 
     * If X is something implementation-specific for which there is no predefined field, it can be stored as a 'segment' and a segment filter can be used.
-* If X is not present in the original bid request but is available in, a data store, and the key for the data store is available in the bid request, then an augmenter is required to look up X based on some piece of the bid request, and an augmenter-filter can then be used.
+* If X is not present in the original bid request but is available in a data store, and the key for the data store is available in the bid request, then an augmenter is required to look up X based on some piece of the bid request, and an augmenter-filter can then be used.
 
