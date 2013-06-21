@@ -46,7 +46,7 @@ POST,PUT /v1/accounts/<accountName>/balance
       If the account does not exist, this parameter defines the type of
       account to be created ("spend" or "budget")
 
-POST,PUT /v1/accounts/<accountName>/balance
+POST,PUT /v1/accounts/<accountName>/budget
   Set the budget of the account to the amount passed in the request body. Note that by definition this
   method is only valid for top accounts.
 
