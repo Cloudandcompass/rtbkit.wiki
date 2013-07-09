@@ -1,4 +1,3 @@
-
 ##The Agent Configures the Core
 
 An RTBkit Agent, upon bootup, sends a 'config' message into the RTBkit Core, specifically to the Agent Configuration Service, whose function it is to rebroadcast the agent configuration message to any other component that needs it. The key RTBkit Core components which consume agent configuration messages are the Router, Post-Auction Loop and Augmenters:
@@ -133,9 +132,14 @@ For example, if I wanted to apply above-the-fold filtering only at certain times
 
 At the moment, this is not supported: filters are applied independently and ANDed together. That said, an augmenter could be used to implement specific cases.
 
-###How do I filter on X?
+###How do I filter on X (i.e. only match 'males in Germany')?
 
 * If X is present in the bid request received by the Exchange Connector, then the bid request parser should set some field in the bid request object. 
     * If X is a 'standard'/'predefined' field such as language or location, this is very straightforward and a predefined filter can be used. 
     * If X is something implementation-specific for which there is no predefined field, it can be stored as a 'segment' and a segment filter can be used.
 * If X is not present in the original bid request but is available in a data store, and the key for the data store is available in the bid request, then an augmenter is required to look up X based on some piece of the bid request, and an augmenter-filter can then be used.
+
+For example, if X is 'males in Germany', here is how these rules would apply:
+* Geo-location data is usually present in the bid request, and should be parsed by the Exchange Connector into the standard location fields in the bid request object, so the predefined `locationFilter` mechanism can be used.
+* Gender data is usually not present in the bid request, and so an augmenter would have to be built, which sets "genderMale" or "genderFemale" tags wich could then be used by augmenter-filters.
+* If gender data is present in the bid request, the Exchange Connector could parse that data into a `segment` and the `segmentFilter` mechanism could be used.
