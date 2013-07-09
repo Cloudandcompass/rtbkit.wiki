@@ -1,4 +1,3 @@
-#Agent Configuration and Filtering
 
 ##The Agent Configures the Core
 
@@ -50,6 +49,38 @@ As a general note, the filters are all ANDed together: a bid request must pass a
 An Agent declares to the Core which creatives it is willing to bid with, and the Core will only relay bid requests for which the Agent has at least one compatible creative (where compatibility refers at the very least to dimensions, but possibly other factors). The Exchange Connector can also enforce business rules that matter to the the supply source, for  example some exchanges deem certain types of creatives to be objectionable for certain bid requests.
 
 In the example above, the Agent will only receive bid requests which are for IAB 'medium rectangle' or 'wide skyscraper' units.
+
+#### HTML/Markup/JS etc
+
+Within the Core, the Exchange Connector is responsible for parsing incoming bid requests from a specific exchange, in that exchange's format, into the RTBkit internal bid request object. It is also responsible for the inverse operation: assembling bid responses in the exchange-specific correct format out of bids from Agents.
+
+When an Agent's bid (which refers to a specific creative in this Agent's list of creatives) wins the internal auction within the Core, the Exchange Connector will get all the information related to this bid, including the creative configuration specific to the creative referred to by the bid. If the supply source that the Exchange Connector connects to requires, for example, some HTML markup for the creative, then the creative configuration will need to contain this markup. The proper place for this is in a block called `providerConfig`, which is a dictionary whose keys should be the names of the Exchange Connectors (see below).
+
+#### Supply-source-specific creative matching
+
+The Exchange Connector is also responsible for matching creatives to supply source filtering rules (i.e. publisher constraints). For example, if a creative contains references to alcohol, and a publisher doesn't wish to have such creatives on their site, the bid request may contain some filtering directives, and the Exchange Connector is responsible for implementing this filtering. Creative-level attributes that feed into this filtering logic can also be passed to the Exchange Connector via the `providerConfig` block.
+
+#### Creative configuration sample with `providerConfig` block
+
+<pre>
+	...
+	"creatives": [ 
+		{
+			"id": 1, "width": 300, "height": 250,
+			"providerConfig": {
+				"supplySourceX: {
+					"markup": "markup goes here",
+					"attributes": ["alcohol"],
+					...
+				},
+				...
+			} 
+		}, 
+		...
+	],
+	...
+</pre>
+
 
 ###Static Filters
 
@@ -108,4 +139,3 @@ At the moment, this is not supported: filters are applied independently and ANDe
     * If X is a 'standard'/'predefined' field such as language or location, this is very straightforward and a predefined filter can be used. 
     * If X is something implementation-specific for which there is no predefined field, it can be stored as a 'segment' and a segment filter can be used.
 * If X is not present in the original bid request but is available in a data store, and the key for the data store is available in the bid request, then an augmenter is required to look up X based on some piece of the bid request, and an augmenter-filter can then be used.
-
