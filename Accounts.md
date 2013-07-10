@@ -66,7 +66,6 @@ From these, we derive some Currency Pools *per Account tree* which have useful e
   * this is used rarely, and only to reflect spend that has been mis-recorded due to known errors
   * either `adjustmentsIn` or `adjustmentsOut` increases
   * implicitly increases or decreases `tree.adjustments`, `tree.adjustedSpent` and `tree.available`
-  
 * **account.importSpend**:
   * this is used only for administrative actions
   * `spent` increases
