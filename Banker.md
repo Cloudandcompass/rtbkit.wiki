@@ -13,5 +13,3 @@ Within an Account tree, the leaf Accounts are Spend Accounts while the others ar
 RTBkit Routers and Post-Auction Loops have an on-board Slave Banker (which can be considered to be a Banker Proxy) which maintains Shadow Accounts linked to the Spend Accounts in the Master Banker (and in fact it is the Routers and Post-Auction Loops that create these Spend Accounts underneath whichever Budget Account an Agent declares that it is bidding with, see [[Agent Configuration and Filtering]]). Routers and Post-Auction Loops operate on their local Shadow Accounts and their local Slave Banker is responsible for keeping the Shadow Accounts in sync with their counterparts in the Master Banker.
 
 The design of the Accounts themselves was driven by this synchronization requirement: the Currency Pools in Accounts are laid out such that any given Currency Pool in any given Account can only be mutated by one process. Furthermore, Currency Pools can only ever go up in value, meaning that the 'most recent' version of a Currency Pool is the one with a higher value. This lowers the synchronization overhead.
-
-![Banker Flows](images/banker.png)
