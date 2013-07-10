@@ -71,3 +71,6 @@ From these, we derive some Currency Pools *per Account tree* which have useful e
   * `spent` increases
   * implicitly increases `tree.spent` and `tree.adjustedSpent` and decreases `tree.available`
 
+### Graphical Representation of Operations
+
+![Banker Flows](images/banker.png)
