@@ -12,7 +12,7 @@ There are three levels of setup:
 
 This step and the next one (user-level setup) can be skipped by launching an Amazon instance based on **ami-4389fc2a** available in the **US East (N. Virginia)** region: the right packages are installed and the user-level setup has already been done for the _rtbkit_ user.
 
-RTBkit was developed and is tested to run on [Ubuntu 12.04.2 LTS (Precise Pangolin)](http://releases.ubuntu.com/precise/) 64-bit. Note that a 64-bit system is currently required because of the 4GB memory limit of 32-bit systems. 
+RTBkit was developed and is tested to run on [Ubuntu 12.04.2 LTS (Precise Pangolin)](http://releases.ubuntu.com/precise/) **64-bit** and to be compiled with **gcc 4.6**. Note that a 64-bit system is currently required because of the 4GB memory limit of 32-bit systems. 
 
 Make sure you have at least 16GB of disk for building from the source. Also, your CPU should have support for SSE4.2 as it greatly improves performances. 
 
