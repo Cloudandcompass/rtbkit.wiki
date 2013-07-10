@@ -1,6 +1,6 @@
 ## Account Structure and Constraints
 
-Accounts consist of a number of Currency Pools and can have one parent, meaning that they can be arranged in a tree structure. 
+Accounts consist of a number of Currency Pools and can have one parent and multiple children, meaning that they can be arranged in a tree structure. 
 
 A Currency Pool is either a credit pool or a debit pool except for the `balance` pool, which is computed to equal `sum(credit)  - sum(debit)`. 
 
