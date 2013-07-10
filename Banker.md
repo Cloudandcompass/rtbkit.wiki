@@ -6,7 +6,7 @@ RTBkit ships with a standard Banker implementation (the Master Banker System) wh
 
 The primary requirement driving the design of the Master Banker and associated infrastructure (Slave Bankers, Accounts, Shadow Accounts, Currency Pools etc) is that it function in a distributed fashion using high-latency, low-bandwidth, unreliable links.
 
-The Master Banker is a data store with a [[[REST API|Banker-JSON-API]] which is responsible for managing and persisting Accounts in the [[Banker Database]]. Accounts contain Currency Pools and can have one parent and multiple children, meaning they can be arranged in a tree structure. See [[Accounts]] for more details and [[Pacing]] to find out how to use this tree structure to control spend and pacing.
+The Master Banker is a data store with a [[REST API|Banker-JSON-API]] which is responsible for managing and persisting Accounts in the [[Banker Database]]. Accounts contain Currency Pools and can have one parent and multiple children, meaning they can be arranged in a tree structure. See [[Accounts]] for more details and [[Pacing]] to find out how to use this tree structure to control spend and pacing.
 
 Within an Account tree, the leaf Accounts are Spend Accounts while the others are Budget Accounts. Spend accounts can have non-zero `spent` Currency Pools.
 
