@@ -73,4 +73,6 @@ From these, we derive some Currency Pools *per Account tree* which have useful e
 
 ### Graphical Representation of Operations
 
+In the image below you can see how currency flows down from the `tree.budget` Currency Pool at the top through the Budget Account, then to the Router Spend Account, to the `tree.inFlight` Currency Pool, then to the Post-Auction Loop Spend Account and then to the `tree.spent` Currency Pool (phew!).
+
 ![Banker Flows](images/banker.png)
