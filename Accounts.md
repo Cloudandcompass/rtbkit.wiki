@@ -37,11 +37,11 @@ From these, we derive some Currency Pools *per Account tree* which have useful e
 
 (i.e. within a parent/child relationship):
 
-* **child.setBalance**: 
+* **`child.setBalance`**: 
   * if the balance being set is lower than the current balance, then this will increase the `child.recycledOut` and `parent.recycledIn`
   * if the balance being set is higher than the current balance, this will increase `child.recycledIn` and `parent.recycledOut`
     * if that is not sufficient, will then increase `child.budgetIncreases` and `parent.allocatedOut`
-* **child.recuperateTo**
+* **`child.recuperateTo`**
   * this will increase `child.recycledOut` and `parent.recycledIn` such that `child.balance` becomes 0
 
 ### Operations to move currency *into or out of* an Account tree
