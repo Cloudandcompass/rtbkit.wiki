@@ -24,14 +24,25 @@ Credit | Debit
 
 ### Derived Currency Pools per Account tree
 
-From these, we derive some Currency Pools *per Account tree* which have useful external meaning: 
+From these, we can derive some Currency Pools *per Account tree* which have useful external meaning: 
 
-* `tree.inFlight` = `sum(commitmentsMade) - sum(commitmentsRetired)` (total value of all outstanding bids)
-* `tree.spent` = `sum(spent)` (total recorded spent)
-* `tree.adjustments` = `sum(adjustmentsIn) - sum(adjustmentsOut)` (total adjustments made to spent)
-* `tree.adjustedSpent` = `spent - adjustments` (total recorded spent after adjustments)
-* `tree.budget` = `sum(budgetIncreases) - sum(budgetDecreases) - sum(allocatedOut)` (maximum spendable amount)
-* `tree.available` = `budget + adjustments - spent - inflight` (remaining spendable amount)
+* **`tree.inFlight`**
+    * = `sum(commitmentsMade) - sum(commitmentsRetired)`
+    * total value of all outstanding bids
+* **`tree.spent`**
+    * = `sum(spent)`
+    * total recorded spent
+* **`tree.adjustments`**
+    * = `sum(adjustmentsIn) - sum(adjustmentsOut)`
+    * total adjustments made to spent
+* **`tree.adjustedSpent`**
+    * = `spent - adjustments`
+    * total recorded spent after adjustments
+* **`tree.budget`**
+    *  = `sum(budgetIncreases) - sum(budgetDecreases) - sum(allocatedOut)`
+    * maximum spendable amount
+* **`tree.available` = `budget + adjustments - spent - inflight`
+    * remaining spendable amount
 
 ### Operations to move currency *within* an Account tree
 
