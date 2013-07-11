@@ -11,7 +11,7 @@ Operations which reflect currency moving around must increase a credit and a deb
 
 ### Currency Pools per Account
 
-Here is a list of the credit and debit Currency Pools *per Account*, and visible via the [[REST API|Banker-JSON-API]] call **GET /v1/accounts/<accountName>**:
+Here is a list of the credit and debit Currency Pools *per Account*, and are accessible via the [[REST API|Banker-JSON-API]] call **GET /v1/accounts/<accountName>**:
 
 Credit | Debit 
 ---: | :--- 
@@ -24,7 +24,7 @@ Credit | Debit
 
 ### Derived Currency Pools per Account tree
 
-From these, we can derive some Currency Pools *per Account tree* which have useful external meaning, and visible via the [[REST API|Banker-JSON-API]] call **GET /v1/accounts/<accountName>/summary**: 
+From these, we can derive some Currency Pools *per Account tree* which have useful external meaning, and are accessible via the [[REST API|Banker-JSON-API]] call **GET /v1/accounts/<accountName>/summary**: 
 
 * **`tree.inFlight`**
     * = `sum(commitmentsMade) - sum(commitmentsRetired)`
