@@ -46,27 +46,27 @@ From these, we derive some Currency Pools *per Account tree* which have useful e
 
 ### Operations to move currency *into or out of* an Account tree
 
-* **account.setBudget**: 
+* **`account.setBudget`**: 
   * should be called only on a root account
   * either `budgetIncreases` or `budgetDecreases` increases
   * implicitly increases or decreases `tree.budget` and `tree.available` 
-* **account.authorizeBid**:
+* **`account.authorizeBid`**:
   * should only be called on a router account when a bid is made
   * `commitmentsMade` increases
   * implicitly decreases `tree.available` and increases `tree.inFlight`
-* **account.cancelBid**: 
+* **`account.cancelBid`**: 
   * should only be called on a router account when a bid is cancelled
   * `commitmentsRetired` increases
   * implicitly decreases `tree.inFlight` and increases `tree.available`
-* **account.commitBid**:
+* **`account.commitBid`**:
   * should only be called on a post-auction-loop account when a bid response is received (win or loss)
   * `commitmentsRetired` increases and `spent` optionally increases by a smaller amount
   * implicitly decreases `tree.inFlight` and increases `tree.available` and can increase `tree.spent` and `tree.adjustedSpent`
-* **account.addAdjustment**:
+* **`account.addAdjustment`**:
   * this is used rarely, and only to reflect spend that has been mis-recorded due to known errors
   * either `adjustmentsIn` or `adjustmentsOut` increases
   * implicitly increases or decreases `tree.adjustments`, `tree.adjustedSpent` and `tree.available`
-* **account.importSpend**:
+* **`account.importSpend`**:
   * this is used only for administrative actions
   * `spent` increases
   * implicitly increases `tree.spent` and `tree.adjustedSpent` and decreases `tree.available`
