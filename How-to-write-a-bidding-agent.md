@@ -27,7 +27,7 @@ Pretty straightforward but we had to start somewhere.
 
 Here we set up the account using the new and fancy C++11 initialization list. Accounts are used to keep track of the budget associated with each campaign and they're organized in a hierarchy. How this hierarchy is setup is entirely up to the writer of the bidding agents. A typical setup would be `<campaign>.<strategy>` but, as you can see in the example, you can use whatever scheme best fits your setup.
 
-A more lengthy description of accounts can be found in the [banker's documentation]().
+A more lengthy description of accounts can be found in the [banker's documentation](https://github.com/rtbkit/rtbkit/wiki/Accounts).
 
 ```c++
     config.creatives.push_back(Creative(160, 600, "LeaderBoard"));

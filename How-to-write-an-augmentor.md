@@ -7,7 +7,7 @@ The complete source code for the example is available in the rtbkit repository u
 * [rtbkit/examples/augmentor_ex.cc](https://github.com/rtbkit/rtbkit/blob/master/examples/augmentor_ex.cc)
 * [rtbkit/examples/augmentor_ex_runner.cc](https://github.com/rtbkit/rtbkit/blob/master/examples/augmentor_ex_runner.cc)
 
-Note that the example is split into 3 files so that it could be more easily re-used in the [rtbkit integration test](https://github.com/rtbkit/rtbkit/blob/master/examples/rtbkit_integration_test.cc) and is in fact quite a bit simpler then the [bidding agent example](https://github.com/rtbkit/rtbkit/blob/master/examples/bidding_agent_ex.cc). Going forward, we'll also assume that [accounts](https://github.com/rtbkit/rtbkit/blob/master/common/account_key.h) follow the `<campaign>.<strategy>` pattern. For more information on accounts, see the [banker's documentation]().
+Note that the example is split into 3 files so that it could be more easily re-used in the [rtbkit integration test](https://github.com/rtbkit/rtbkit/blob/master/examples/rtbkit_integration_test.cc) and is in fact quite a bit simpler then the [bidding agent example](https://github.com/rtbkit/rtbkit/blob/master/examples/bidding_agent_ex.cc). Going forward, we'll also assume that [accounts](https://github.com/rtbkit/rtbkit/blob/master/common/account_key.h) follow the `<campaign>.<strategy>` pattern. For more information on accounts, see the [banker's documentation](https://github.com/rtbkit/rtbkit/wiki/Accounts).
 
 
 # Frequency Capping #
