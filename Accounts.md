@@ -41,7 +41,8 @@ From these, we can derive some Currency Pools *per Account tree* which have usef
 * **`tree.budget`**
     *  = `sum(budgetIncreases) - sum(budgetDecreases) - sum(allocatedOut)`
     * maximum spendable amount
-* **`tree.available`** = `budget + adjustments - spent - inflight`
+* **`tree.available`**
+    * = `budget + adjustments - spent - inflight`
     * remaining spendable amount
 
 ### Operations to move currency *within* an Account tree
