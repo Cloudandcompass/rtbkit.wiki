@@ -88,6 +88,8 @@ $ make compile
 $ make test
 </pre>
 
+For the test suite to pass it is currently required that you do not have a `bootstrap.json` in your project root and that you do not try to run `make test` in parallel mode (`-jX` option).
+
 ## Now what?
 
 The best entry-points into the RTBkit source are in the /examples directory, especially the rtbkit_integration_test, which can be run with `make run_rtbkit_integration_test`
