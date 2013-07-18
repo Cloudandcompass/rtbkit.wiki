@@ -1,4 +1,3 @@
-
 This doc describes how a bid request arrives to stack, as a consequence,
 an internal auction is performed, a bid response is sent but loses the
 auction at the exchange.
@@ -8,7 +7,6 @@ Assumptions :
   * Only one bid request arrives to the stack 
 
 ###Account structure
-
 
 The example uses the following account structure.
 <pre>
@@ -27,9 +25,8 @@ the bid request was processed and more than 15 second have gone by.
 Next to some of the money pools are the references to the steps, ie:
 === 3.1 === means step 3 sub-step 1.
 
---------------------------------------------------------
-Account Name : nemi
---------------------------------------------------------
+###Account Name : nemi
+
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi
 {
@@ -59,9 +56,9 @@ $ curl http://localhost:9985/v1/accounts/nemi
    "type" : "budget"
 }
 </pre>
---------------------------------------------------------
-Account Name : nemi:saturno
---------------------------------------------------------
+
+###Account Name : nemi:saturno
+
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi:saturno
 {
@@ -93,9 +90,9 @@ $ curl http://localhost:9985/v1/accounts/nemi:saturno
    "type" : "budget"
 }
 </pre>
---------------------------------------------------------
-Account Name : nemi:jupiter
---------------------------------------------------------
+
+###Account Name : nemi:jupiter
+
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi:jupiter
 {
@@ -123,9 +120,9 @@ $ curl http://localhost:9985/v1/accounts/nemi:jupiter
    "type" : "budget"
 }
 </pre>
---------------------------------------------------------
-Account Name : nemi:saturno:router.slaveBanker
---------------------------------------------------------
+
+###Account Name : nemi:saturno:router.slaveBanker
+
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi:saturno:router.slaveBanker
 {
@@ -153,9 +150,9 @@ $ curl http://localhost:9985/v1/accounts/nemi:saturno:router.slaveBanker
    "type" : "spend"
 }
 </pre>
---------------------------------------------------------
-Account Name : nemi:saturno:postAuction.slaveBanker
---------------------------------------------------------
+
+###Account Name : nemi:saturno:postAuction.slaveBanker
+
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi:saturno:postAuction.slaveBanker
 {
@@ -185,9 +182,9 @@ $ curl http://localhost:9985/v1/accounts/nemi:saturno:postAuction.slaveBanker
    "type" : "spend"
 }
 </pre>
---------------------------------------------------------
-Account Name : nemi:jupiter:router.slaveBanker
---------------------------------------------------------
+
+###Account Name : nemi:jupiter:router.slaveBanker
+
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi:jupiter:router.slaveBanker
 {
@@ -218,29 +215,20 @@ $ curl http://localhost:9985/v1/accounts/nemi:jupiter:router.slaveBanker
 }
 </pre>
 
-Steps for the cash flow
------------------------
+###Steps for the cash flow
 
-1.  external call to nemi.setBudget(123 USD): causes nemi.budgetIncreases 
-    to go up by 123,000,000
-2.  external calls to saturno.setBalance(1USD) and jupiter.setBalance(1USD): 
-    causes nemi->allocatedOut to go up by 2,000,000 and :
-    1.  saturno->budgetIncreases to go up by 1,000,000 
-    2.  jupiter->budgetIncreases to go up by 1,000,000
-3.  internal timed calls every second to *-router.setBalance(0.1USD) and 
-    *-pal.setBalance(0.1USD) cause each of these accounts' budgetIncreases to 
-    go up by 100,000 and the parent accounts' allocatedOut to go up by 200,000 
-    and thus:
-        1.  saturno:router.slaveBanker->budgetIncreases goes up by 100,000
-        2.  saturno:postAuction.slaveBanker->budgetIncreases goes up by 100,000
-        3.  saturno->allocatedOut goes up by 200,000
-        4.  jupiter:router.slaveBanker->budgetIncreases goes up by 100,000
-        5.  jupiter->allocatedOut goes up by 100,000
-        NOTE :  notice that jupiter:postAuction.slaveBanker is not there, this 
-                is because this PAL slave accounts get created when the first 
-                message for a given account makes it that specific loop. And 
-                since we are running from scratch with new accounts, and jupiter
-                won no internal auctions no postAuction.slaveBanker got created.
+1. external call to nemi.setBudget(123 USD): causes nemi.budgetIncreases to go up by 123,000,000
+1. external calls to saturno.setBalance(1USD) and jupiter.setBalance(1USD):  causes nemi->allocatedOut to go up by 2,000,000 and :
+  1. saturno->budgetIncreases to go up by 1,000,000 
+  1. jupiter->budgetIncreases to go up by 1,000,000
+
+3.  internal timed calls every second to *-router.setBalance(0.1USD) and *-pal.setBalance(0.1USD) cause each of these accounts' budgetIncreases to go up by 100,000 and the parent accounts' allocatedOut to go up by 200,000  and thus:
+   1.  saturno:router.slaveBanker->budgetIncreases goes up by 100,000
+   2.  saturno:postAuction.slaveBanker->budgetIncreases goes up by 100,000
+   3.  saturno->allocatedOut goes up by 200,000
+   4.  jupiter:router.slaveBanker->budgetIncreases goes up by 100,000
+   5.  jupiter->allocatedOut goes up by 100,000
+   6. NOTE :  notice that jupiter:postAuction.slaveBanker is not there, this  is because this PAL slave accounts get created when the first message for a given account makes it that specific loop. And since we are running from scratch with new accounts, and jupiter won no internal auctions no postAuction.slaveBanker got created.
 4.  now we can bid!
     1.  router call to jupiter-router.authorizeBid(5) causes 
         jupiter-router.commitmentsMade to go up by 5
@@ -252,24 +240,14 @@ Steps for the cash flow
     4.  saturno wins the internal auction, so the commitment is communicated 
         out of band to the post-auction loop
 5.  now we wait 1 second
-    1.  internal timed calls every second to *-router.setBalance(0.1USD) and 
-        *-pal.setBalance(0.1USD)  cause saturno.allocatedOut to increase by 
-        20 and 
-    2.  saturno-router.budgetIncreases to go up by 20
+    1.  internal timed calls every second to *-router.setBalance(0.1USD) and *-pal.setBalance(0.1USD)  cause saturno.allocatedOut to increase by 20 and saturno-router.budgetIncreases to go up by 20
 6.  now we wait 1 second
-    1.  internal timed calls every second to *-router.setBalance(0.1USD) and 
-        *-pal.setBalance(0.1USD)  cause no change
+    1.  internal timed calls every second to *-router.setBalance(0.1USD) and *-pal.setBalance(0.1USD)  cause no change
     2.  ... 13 more times...
-7.  15 seconds after the bid, the post-auction loop declares that saturno's 
-    bid has been lost
-    1.  post-auction-loop call to saturno-pal.commitBid() causes 
-        saturno-pal.commitmentsRetired to go up by 20
+7.  15 seconds after the bid, the post-auction loop declares that saturno's bid has been lost
+    1.  post-auction-loop call to saturno-pal.commitBid() causes saturno-pal.commitmentsRetired to go up by 20
 8.  now we wait 1 second
-    1.  internal timed calls every second to *-router.setBalance(0.1USD) and 
-        *-pal.setBalance(0.1USD) cause saturno-pal.recycledOut to increase by 
-        20 and 
-    2.  saturno.recycledIn to go up by 20
+    1.  internal timed calls every second to *-router.setBalance(0.1USD) and *-pal.setBalance(0.1USD) cause saturno-pal.recycledOut to increase by 20 and saturno.recycledIn to go up by 20
 9.  now we wait 1 second
-    1.  internal timed calls every second to *-router.setBalance(0.1USD) and 
-        *-pal.setBalance(0.1USD)  cause no change
+    1.  internal timed calls every second to *-router.setBalance(0.1USD) and *-pal.setBalance(0.1USD)  cause no change
     2.  ... and so on ...
