@@ -12,6 +12,7 @@
 * [[Load Shedding]]
 * [[Banker]]
     * [[Accounts]]
+    * [[Cash flow steps]]
     * [[REST API|Banker-JSON-API]]
     * [[Banker Database|Banker-Database]]
     * [[Pacing]]
