@@ -1,19 +1,17 @@
 
-
 This doc describes how a bid request arrives to stack, as a consequence,
 an internal auction is performed, a bid response is sent but loses the
 auction at the exchange.
 
 Assumptions :
+  * All accounts have just been created and thus they are all clean
+  * Only one bid request arrives to the stack 
 
-    + All accounts have just been created and thus they are all clean
-    + Only one bid request arrives to the stack 
+###Account structure
 
-Account structure
------------------
 
 The example uses the following account structure.
-
+<pre>
 nemi
   |--> saturno
   |       |--> router.slaveBanker
@@ -22,7 +20,7 @@ nemi
   |--> jupiter
           |--> router.slaveBanker
           |--> postAuction.slaveBanker
-
+</pre>
 
 The following is a snapshot of the state of the account structure after 
 the bid request was processed and more than 15 second have gone by.
@@ -32,7 +30,7 @@ Next to some of the money pools are the references to the steps, ie:
 --------------------------------------------------------
 Account Name : nemi
 --------------------------------------------------------
-
+<pre>
 $ curl http://localhost:9985/v1/accounts/nemi
 {
    "adjustmentLineItems" : {},
@@ -60,11 +58,11 @@ $ curl http://localhost:9985/v1/accounts/nemi
    "spent" : {},
    "type" : "budget"
 }
-
+</pre>
 --------------------------------------------------------
 Account Name : nemi:saturno
 --------------------------------------------------------
-
+<pre>
 $ curl http://localhost:9985/v1/accounts/nemi:saturno
 {
    "adjustmentLineItems" : {},
@@ -94,11 +92,11 @@ $ curl http://localhost:9985/v1/accounts/nemi:saturno
    "spent" : {},
    "type" : "budget"
 }
-
+</pre>
 --------------------------------------------------------
 Account Name : nemi:jupiter
 --------------------------------------------------------
-
+<pre>
 $ curl http://localhost:9985/v1/accounts/nemi:jupiter
 {
    "adjustmentLineItems" : {},
@@ -124,11 +122,11 @@ $ curl http://localhost:9985/v1/accounts/nemi:jupiter
    "spent" : {},
    "type" : "budget"
 }
-
+</pre>
 --------------------------------------------------------
 Account Name : nemi:saturno:router.slaveBanker
 --------------------------------------------------------
-
+<pre>
 $ curl http://localhost:9985/v1/accounts/nemi:saturno:router.slaveBanker
 {
    "adjustmentLineItems" : {},
@@ -154,11 +152,11 @@ $ curl http://localhost:9985/v1/accounts/nemi:saturno:router.slaveBanker
    "spent" : {},
    "type" : "spend"
 }
-
+</pre>
 --------------------------------------------------------
 Account Name : nemi:saturno:postAuction.slaveBanker
 --------------------------------------------------------
-
+<pre>
 $ curl http://localhost:9985/v1/accounts/nemi:saturno:postAuction.slaveBanker
 {
    "adjustmentLineItems" : {},
@@ -186,11 +184,11 @@ $ curl http://localhost:9985/v1/accounts/nemi:saturno:postAuction.slaveBanker
    "spent" : {},
    "type" : "spend"
 }
-
+</pre>
 --------------------------------------------------------
 Account Name : nemi:jupiter:router.slaveBanker
 --------------------------------------------------------
-
+<pre>
 $ curl http://localhost:9985/v1/accounts/nemi:jupiter:router.slaveBanker
 {
    "adjustmentLineItems" : {},
@@ -218,7 +216,7 @@ $ curl http://localhost:9985/v1/accounts/nemi:jupiter:router.slaveBanker
    "spent" : {},
    "type" : "spend"
 }
-
+</pre>
 
 Steps for the cash flow
 -----------------------
