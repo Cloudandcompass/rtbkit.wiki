@@ -25,7 +25,7 @@ the bid request was processed and more than 15 second have gone by.
 Next to some of the money pools are the references to the steps, ie:
 === 3.1 === means step 3 sub-step 1.
 
-###Account Name : nemi
+###Budget Account - nemi
 
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi
@@ -57,7 +57,7 @@ $ curl http://localhost:9985/v1/accounts/nemi
 }
 </pre>
 
-###Account Name : nemi:saturno
+###Budget Account - nemi:saturno
 
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi:saturno
@@ -91,7 +91,7 @@ $ curl http://localhost:9985/v1/accounts/nemi:saturno
 }
 </pre>
 
-###Account Name : nemi:jupiter
+###Budget Account - nemi:jupiter
 
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi:jupiter
@@ -121,7 +121,7 @@ $ curl http://localhost:9985/v1/accounts/nemi:jupiter
 }
 </pre>
 
-###Account Name : nemi:saturno:router.slaveBanker
+###Spend Account - nemi:saturno:router.slaveBanker
 
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi:saturno:router.slaveBanker
@@ -151,7 +151,7 @@ $ curl http://localhost:9985/v1/accounts/nemi:saturno:router.slaveBanker
 }
 </pre>
 
-###Account Name : nemi:saturno:postAuction.slaveBanker
+###Spend Account - nemi:saturno:postAuction.slaveBanker
 
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi:saturno:postAuction.slaveBanker
@@ -183,7 +183,7 @@ $ curl http://localhost:9985/v1/accounts/nemi:saturno:postAuction.slaveBanker
 }
 </pre>
 
-###Account Name : nemi:jupiter:router.slaveBanker
+###Spend Account - : nemi:jupiter:router.slaveBanker
 
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi:jupiter:router.slaveBanker
