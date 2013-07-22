@@ -199,7 +199,7 @@ Generating bid request can be intensive. We'll use `st4` for that.
         {
             "name": "mock-exchange",
             "root": ".",
-            "path": "build/x86_64/bin/mock_exchange",
+            "path": "build/x86_64/bin/mock_exchange_runner",
             "arg": [
                 "-b", "st2.staging:12339",
                 "-b", "st3.staging:12339",
