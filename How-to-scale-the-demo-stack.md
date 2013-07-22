@@ -167,7 +167,7 @@ Also, make sure redis is properly configured on `st1` to be accessible by the ma
 
 # Router
 
-If the router uses one of the HTTP exchange connector, it can use multiple cores by spawning multiple worker threads. Thus, a single router can easily saturate a whole server. Adjust the number of workers depending on the incoming traffic and the network latency that you observe.
+If the router uses one of the HTTP exchange connectors, it can use multiple cores by spawning multiple worker threads. Thus, a single router can easily saturate a whole server. Adjust the number of workers depending on the incoming traffic and the network latency that you observe.
 
 For example, you can specify 8 threads for the mock exchange connector like so:
 
@@ -187,7 +187,7 @@ For example, you can specify 8 threads for the mock exchange connector like so:
 
 # Mock Exchange
 
-The last piece of the puzzle is the mock exchange. Unless you have an existing endpoint that produces bid requests, this is required to make the stack running. Note that the mock exchange has a built-in ad server that send an occasional win. If the stack doesn't receive wins for some time, it will enter slow mode and process less than 100 bid request per second. When using a bid request source other than the mock exchange, make sure there is a way to send win notifications.
+The last piece of the puzzle is the mock exchange. Unless you have an existing endpoint that produces bid requests, this is required to make the stack run. Note that the mock exchange has a built-in ad server that sends an occasional win. If the stack doesn't receive wins for some time, it will enter slow mode and process less than 100 bid request per second. When using a bid request source other than the mock exchange, make sure there is a way to send win notifications.
 
 Generating bid request can be intensive. We'll use `st4` for that.
 
@@ -221,7 +221,7 @@ The last parameter represents the number of worker thread that the mock exchange
 
 The only way to "see" that the stack is doing the right thing is to fire up Graphite and look at the metrics reported by the various processes. Of course, the logs are still a valuable source of information but they tend to be mostly useful when something fail to start to simply crash.
 
-I suggest reading how to do [[Monitor using Graphite]] and the list of [[Graphite Keys]]. Knowing how to navigate those metrics and learn what to expect from them takes a bit to time to get used to but it ends up being a precious debugging tool for developers and for operations.
+I suggest reading how to do [[Monitoring using Graphite]] and the list of [[Graphite Keys]]. Knowing how to navigate those metrics and learn what to expect from them takes a bit to time to get used to but it ends up being a precious debugging tool for developers and for operations.
 
 # Multiple Data Center
 
