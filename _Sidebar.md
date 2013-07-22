@@ -29,3 +29,4 @@
     * [[How to configure an Exchange Connector]]
     * [[Monitoring using graphite]]
         * [[Graphite Keys]]
+    * [[How to scale the demo stack]]
