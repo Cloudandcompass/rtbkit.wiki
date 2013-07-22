@@ -120,3 +120,7 @@ To stop the whole stack, simply hit Ctrl-C on pane 0 to close it. Note that all 
 #Notes
 
 Support for real exchanges is currently being added. Stay tuned.
+
+#Scaling
+
+When done, jump to [[How to scale the demo stack]] for more information about increasing the capacity of the demo stack.
