@@ -6,6 +6,7 @@
 * [[Bid Request Lifecycle]]
 * [[Roadmap]]
 * [[Demo Stack]]
+    * [[How to scale the demo stack]]
 * [[Integration Endpoints]]
     * [[Standard Ad Server Protocol]]
 * [[ZooKeeper Nodes]]
@@ -29,4 +30,3 @@
     * [[How to configure an Exchange Connector]]
     * [[Monitoring using graphite]]
         * [[Graphite Keys]]
-    * [[How to scale the demo stack]]
