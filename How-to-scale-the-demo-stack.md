@@ -1,6 +1,6 @@
 # Introduction
 
-Once the [demo stack](Demo Stack) is running, a common question is how can it be scaled? Here is a quick overview of how it can be achieved. Note that if you want to test the material presented here, you will need at least 4 machines with multiple cores to play with.
+Once the [[Demo Stack]] is running, a common question is how can it be scaled? Here is a quick overview of how it can be achieved. Note that if you want to test the material presented here, you will need at least 4 machines with multiple cores to play with.
 
 # Scaling
 
@@ -221,7 +221,7 @@ The last parameter represents the number of worker thread that the mock exchange
 
 The only way to "see" that the stack is doing the right thing is to fire up Graphite and look at the metrics reported by the various processes. Of course, the logs are still a valuable source of information but they tend to be mostly useful when something fail to start to simply crash.
 
-I suggest reading how to do [Monitor using Graphite](Monitoring using graphite) and the list of [Graphite Keys](Graphite Keys). Knowing how to navigate those metrics and learn what to expect from them takes a bit to time to get used to but it ends up being a precious debugging tool for developers and for operations.
+I suggest reading how to do [[Monitor using Graphite]] and the list of [[Graphite Keys]]. Knowing how to navigate those metrics and learn what to expect from them takes a bit to time to get used to but it ends up being a precious debugging tool for developers and for operations.
 
 # Multiple Data Center
 
