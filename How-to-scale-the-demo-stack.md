@@ -219,7 +219,7 @@ The last parameter represents the number of worker thread that the mock exchange
 
 # Does it works?
 
-The only way to "see" that the stack is doing the right thing is to fire up Graphite and look at the metrics reported by the various processes. Of course, the logs are still a valuable source of information but they tend to be mostly useful when something fail to start to simply crash.
+The only way to "see" that the stack is doing the right thing is to fire up Graphite and look at the metrics reported by the various processes. Of course, the logs are still a valuable source of information but they tend to be mostly useful when something fail to start or simply crash.
 
 I suggest reading how to do [[Monitoring using Graphite]] and the list of [[Graphite Keys]]. Knowing how to navigate those metrics and learn what to expect from them takes a bit to time to get used to but it ends up being a precious debugging tool for developers and for operations.
 
