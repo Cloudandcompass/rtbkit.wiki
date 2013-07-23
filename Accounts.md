@@ -37,13 +37,19 @@ From these, we can derive some Currency Pools *per Account tree* which have usef
     * total adjustments made to spent
 * **`tree.adjustedSpent`**
     * = `spent - adjustments`
-    * total recorded spent after adjustments
+    * total recorded spent after adjustments (adjustmentsOut count as additional spent, adjustmentsIn count as negative spent)
 * **`tree.budget`**
-    *  = `sum(budgetIncreases) - sum(budgetDecreases) - sum(allocatedOut)`
-    * maximum spendable amount
+    *  = `sum(budgetIncreases) - sum(budgetDecreases)`
+    * maximum spendable amount according to calls to setBudget()
+* **`tree.budget`**
+    *  = `budgetIncreases - budgetDecreases`
+    * maximum spendable amount according to calls to setBudget()
+* **`tree.effectiveBudget`**
+    *  = `sum(budgetIncreases) - sum(budgetDecreases) + sum(recycledIn) - sum(recycledOut) + sum(allocatedIn) - sum(allocatedOut)`
+    * maximum spendable amount according to internal sums. Should match tree.budget but may be very slightly out of sync (on the order of 0.01%) due to crashes etc
 * **`tree.available`**
-    * = `budget + adjustments - spent - inflight`
-    * remaining spendable amount
+    * = `effectiveBudget - adjustedSpent - inflight` = `sum(balance)`
+    * remaining spendable amount in tree
 
 ### Operations to move currency *within* an Account tree
 
