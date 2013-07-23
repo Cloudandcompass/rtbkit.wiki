@@ -24,7 +24,7 @@ Credit | Debit
 
 ### Derived Currency Pools per Account tree
 
-From these, we can derive some Currency Pools *per Account tree* which have useful external meaning, and are accessible via the [[REST API|Banker-JSON-API]] call **GET /v1/accounts/<accountName>/summary**: 
+From these, we can derive some Currency Pools *per Account tree* which have useful external meaning, and are accessible via the [[REST API|Banker-JSON-API]] call **GET /v1/accounts/<accountName>/summary**:
 
 * **`tree.inFlight`**
     * = `sum(commitmentsMade) - sum(commitmentsRetired)`
@@ -36,11 +36,8 @@ From these, we can derive some Currency Pools *per Account tree* which have usef
     * = `sum(adjustmentsIn) - sum(adjustmentsOut)`
     * total adjustments made to spent
 * **`tree.adjustedSpent`**
-    * = `spent - adjustments`
+    * = `tree.spent - tree.adjustments`
     * total recorded spent after adjustments (adjustmentsOut count as additional spent, adjustmentsIn count as negative spent)
-* **`tree.budget`**
-    *  = `sum(budgetIncreases) - sum(budgetDecreases)`
-    * maximum spendable amount according to calls to setBudget()
 * **`tree.budget`**
     *  = `budgetIncreases - budgetDecreases`
     * maximum spendable amount according to calls to setBudget()
@@ -48,7 +45,7 @@ From these, we can derive some Currency Pools *per Account tree* which have usef
     *  = `sum(budgetIncreases) - sum(budgetDecreases) + sum(recycledIn) - sum(recycledOut) + sum(allocatedIn) - sum(allocatedOut)`
     * maximum spendable amount according to internal sums. Should match tree.budget but may be very slightly out of sync (on the order of 0.01%) due to crashes etc
 * **`tree.available`**
-    * = `effectiveBudget - adjustedSpent - inflight` = `sum(balance)`
+    * = `tree.effectiveBudget - tree.adjustedSpent - tree.inflight` = `sum(balance)`
     * remaining spendable amount in tree
 
 ### Operations to move currency *within* an Account tree
