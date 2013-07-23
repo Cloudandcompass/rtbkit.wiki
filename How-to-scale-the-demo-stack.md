@@ -159,7 +159,7 @@ The launch sequence presented here contains 3 nodes. The node named `st1` is for
 
 This file is available in the RTBkit repository and is named `sample.launch.scale.json`.
 
-Notice that the process names where updated to contain the node name. This is not strictly required but processes need unique names to be able to work together in the same installation. Thus, instead of having something like `router1` and `router2` as router names, the launch sequence now has `st2.router` and `st3.router`. This has the nice side effect of grouping metrics reports in Graphite.
+Notice that the process names were updated to contain the node name. This is not strictly required but processes need unique names to be able to work together in the same installation. Thus, instead of having something like `router1` and `router2` as router names, the launch sequence now has `st2.router` and `st3.router`. This has the nice side effect of grouping metrics reports in Graphite.
 
 Note that launch sequence uses the sample bootstrap file that points to a local ZooKeeper. Unless your ZooKeeper is configured on each machine as an ensemble, the bootstrap needs to be updated to point to your instance of ZooKeeper.
 
@@ -187,7 +187,7 @@ For example, you can specify 8 threads for the mock exchange connector like so:
 
 # Mock Exchange
 
-The last piece of the puzzle is the mock exchange. Unless you have an existing endpoint that produces bid requests, this is required to make the stack run. Note that the mock exchange has a built-in ad server that sends an occasional win. If the stack doesn't receive wins for some time, it will enter slow mode and process less than 100 bid request per second. When using a bid request source other than the mock exchange, make sure there is a way to send win notifications.
+The last piece of the puzzle is the mock exchange. Unless you have an existing endpoint that produces bid requests, this is required to make the stack run. Note that the mock exchange has a built-in ad server that sends an occasional win. If the stack doesn't receive wins for some time, it will enter slow mode and process less than 100 bid requests per second. When using a bid request source other than the mock exchange, make sure there is a way to send win notifications.
 
 Generating bid request can be intensive. We'll use `st4` for that.
 
@@ -216,17 +216,17 @@ For convenience, this node is also present in the file `sample.launch.scale.json
 
 Note that here, the URLs of the routers and the ad server needs to be specified explicitly to the mock exchange. To avoid the need for a load balancer, the mock exchange supports the publication of bid requests to multiple endpoints. Those URLs should be edited to reflect your situation.
 
-The last parameter represents the number of worker thread that the mock exchange will use. Increasing this number will increase the maximum QPS.
+The last parameter represents the number of worker threads that the mock exchange will use. Increasing this number will increase the maximum QPS.
 
-# Does it works?
+# Does it work?
 
-The only way to "see" that the stack is doing the right thing is to fire up Graphite and look at the metrics reported by the various processes. Of course, the logs are still a valuable source of information but they tend to be mostly useful when something fail to start or simply crash.
+The only way to "see" that the stack is doing the right thing is to fire up Graphite and look at the metrics reported by the various processes. Of course, the logs are still a valuable source of information but they tend to be mostly useful when something fails to start or simply crashes.
 
 I suggest reading how to do [[Monitoring using Graphite]] and the list of [[Graphite Keys]]. Knowing how to navigate those metrics and learn what to expect from them takes a bit to time to get used to but it ends up being a precious debugging tool for developers and for operations.
 
-# Multiple Data Center
+# Multiple Data Centers
 
-At this point, one can ask how it can be taken a step further and scale with multiple instances of the stack. This is typical of multiple data center. In such a scenario, each data center is almost autonomous but needs to communicate some information globally at low volume and with tolerance to high latency.
+At this point, one can ask how it can be taken a step further and scale with multiple instances of the stack. This is typical of multiple data centers. In such a scenario, each data center is almost autonomous but needs to communicate some information globally at low volume and with tolerance to high latency.
 
 For example, the master banker holds a global budget for accounts and needs to be shared. Thus, the system is design such that each data center will be able to reach it.
 
@@ -242,7 +242,7 @@ The location of processes can be found in the bootstrap file using the `location
 
 Currently, the connection scope of each kind of component is hard coded.
 
-Only the router and the post auction loop will try to connect to the master banker regardless of it location. Every other component will only connect to other components that publish the same location. New components can select the desired behaviour by specifying the `local` parameter when connecting to a service class using the various `Zmq` classes.
+Only the router and the post auction loop will try to connect to the master banker regardless of its location. Every other component will only connect to other components that publish the same location. New components can select the desired behaviour by specifying the `local` parameter when connecting to a service class using the various `Zmq` classes.
 
 # ZooKeeper
 
