@@ -3,6 +3,8 @@ This page list the exchange connectors that are currently available with the RTB
 <table>
 <tr><th>Exchange</th><th>Status</th><th>Community Interest</th></tr>
 <tr><td>Rubicon</td><td>Available</td><td></td></tr>
+<tr><td>GumGum</td><td>Available</td><td></td></tr>
+
 <tr><td>Google AdX</td><td>In validation</td><td>modality@gmail.com </td></tr>
 <tr><td>AppNexus</td><td>In development</td><td>modality@gmail.com </td></tr>
 <tr><td>Zenovia Digital Exchange</td><td>In development</td><td>  dringdahl@zenoviaexchange.com </td></tr>
