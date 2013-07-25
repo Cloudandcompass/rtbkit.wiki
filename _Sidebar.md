@@ -5,6 +5,7 @@
 * [[Architecture]]
 * [[Bid Request Lifecycle]]
 * [[Roadmap]]
+* [[Exchange Connectors]]
 * [[Demo Stack]]
     * [[How to scale the demo stack]]
 * [[Integration Endpoints]]
