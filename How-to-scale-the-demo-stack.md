@@ -228,7 +228,7 @@ I suggest reading how to do [[Monitoring using Graphite]] and the list of [[Grap
 
 At this point, one can ask how it can be taken a step further and scale with multiple instances of the stack. This is typical of multiple data centers. In such a scenario, each data center is almost autonomous but needs to communicate some information globally at low volume and with tolerance to high latency.
 
-For example, the master banker holds a global budget for accounts and needs to be shared. Thus, the system is design such that each data center will be able to reach it.
+For example, the master banker holds a global budget for accounts and needs to be shared. Thus, the system is designed such that each data center will be able to reach it.
 
 The location of processes can be found in the bootstrap file using the `location` property. So, you'll need one bootstrap file per location and use it for all processes of that location.
 
