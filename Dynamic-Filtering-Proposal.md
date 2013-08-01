@@ -35,7 +35,7 @@ As an example, let's take our current include/exclude filter for segments (we'll
 value.contains-any(includes) && ~value.contains-any(excludes)
 ```
 
-\todo This example is kinda crummy. Make a more full fledge example with possible.
+`\todo This example is kinda crummy. Make a more full fledge example with possible.`
 
 This filter could be implemented as two sparse matrix: one for the includes and one for the excludes. These sparse matrix could then be combined using the boolean expression described above to determine whether a bid request passes the filter or not.
 
@@ -47,7 +47,7 @@ So far we've only addressed static filters which come directly from the bid requ
 
 For augmentors, the filters are already set up as segment filters so leap is pretty easy to take. Note that while we could apply the filter on the combined the sparse matrix of both the static filters and the augmentation filters, this is a bad idea because it would require sending every bid request to the augmentor which would be a scalability nightmare. Instead we'll create 2 sets of filters, one for the static filters which can be evaluated early and one for the augmentation filters which would be evaluated before sending the bid request to the agents.
 
-\todo The word boned did not pass the corporate cencorship filters (aka the anti-fun cabal). Replace it.
+`\todo The word boned did not pass the corporate cencorship filters (aka the anti-fun cabal). Replace it.`
 
 Regex filters and the other hand don't seem to fit at all with segment filtering. So we're boned right? Well not quite since most of our current regex filters were only place to emulate boolean logic. Take the language filter as example where they would usually take this form `^FR|EN$` and could easily be converted into an include filter for `FR` or `EN`. In other cases like urls, we could transform the url into several segments by applying various level of canonilization. As an example, `http://foo.bar.com/folder?arg=value` could generate the following segments:
 
@@ -59,7 +59,7 @@ Regex filters and the other hand don't seem to fit at all with segment filtering
 
 Unfortunately, the number of possible combination to generate could quickly grow out control for some filter types. This is where we need dynamic segments. The idea is that when we execute the dynamic filters for a set segments we would first execute a set of functions that would generate the various segments which would then be progressively be filtered using the same mechanism as the static filters. As an example, a complex url regex could generate a segment with the value `pass` or `fail`. Note that the the sparse matrices for dynamic filters would be kept seperate from the other sparse matrixes for the same reasons as stated for the augmentation filters.
 
-\todo More fleshed example of the url regex filter. Step by step sort of thing. The result is expressed as a segment so the categorization by that regex is to express the filter in a segment compatible fashion and so that the categorization is available to the bidding agents.
+`\todo More fleshed example of the url regex filter. Step by step sort of thing. The result is expressed as a segment so the categorization by that regex is to express the filter in a segment compatible fashion and so that the categorization is available to the bidding agents.`
 
 ## Unresolved Issues ##
 
