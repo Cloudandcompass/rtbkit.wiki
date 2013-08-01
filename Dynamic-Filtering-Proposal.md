@@ -164,3 +164,4 @@ What's left is to decide which piece of both proposals will make it into the fin
 
 While the dynamic nature of the filtering framework is no longer as appealing, it still allows a convenient mechanism for pre-processing agent configurations which is a requirement of the sparse matrix filter. The framework also provides a smoother transition to the new system since the old filters can all be implemented on top of the framework with minimal effort. The filtering framework also gives us a decent amount of future-proofing because it's flexible by nature. It will therefor always be possible to later allow for fully user controlled agent configuration if it's ever required.
 
+This also means that all existing filters will be deprecated except for the segment filters.
