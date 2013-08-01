@@ -4,10 +4,10 @@ This document is a work in progress and will probably undergo several radical ch
 
 The current filtering scheme is a monolithic function where we read a set of predefined filtering criteria specified in various formats (segment filters, include/exclude, regex, size filters, etc.) and apply them in a static order. This scheme has several problems:
 
-* *It's difficult to extend*: requires the modification of a monolithic function and modification to a predetermined interface.
-* *It's inflexible*: all filters have to be executed regardless of whether they are needed for the current set of agents or not.
-* *It doesn't scale with the number of agents*: requires that we iterate over every agent configuration for each bid request it receives.
-* *It's the biggest bottleneck*: filtering consistently occupies the top spot in perf metrics taken on production routers.
+* **It's difficult to extend**: requires the modification of a monolithic function and modification to a predetermined interface.
+* **It's inflexible**: all filters have to be executed regardless of whether they are needed for the current set of agents or not.
+* **It doesn't scale with the number of agents**: requires that we iterate over every agent configuration for each bid request it receives.
+* **It's the biggest bottleneck**: filtering consistently occupies the top spot in perf metrics taken on production routers.
 
 There are two major directions we can take which revolve around how the agent configuration is specified and influences the format of the internal bid request object and the filtering algorithms involved. We will propose each solutions in turn along with an analysis of their impacts.
 
@@ -66,16 +66,16 @@ Unfortunately, the number of possible combination to generate could quickly grow
 How would you express segments for multiple ad spots? My guess is that you'd have segements per adspots.
 The same applies to any nested structures within the bid request object that contains an array of things. For example, userIds restrictions, bidCurrencies, etc.
 
-## Round-up ##
+## Conclusions ##
 
-Advantages:
+**Advantages**:
 
 * Single point of optimization for all RTBKit filters. In other words there's a single filter we need to optimize to ensure that all RTBKit filtering is fast.
 * Normalizes the bid request for downstream users. As an example, machine learning can be efficiently implemented on top of the sparse matrix.
 * Exchange connectors can now easily extend the internal bid request representation to support exchange specific fields that can in turn be used to filter.
 * Agent configurations are uniform and the interface is stable across all RTBKit users. This enables third-party tools to be developped for RTBKit which will be compatible across the entire RTBKit user base.
 
-Disadvantages:
+**Disadvantages**:
 
 * Filters that would otherwise be simple, become difficult to express as segment filters. HourOfTheWeek is a good example.
 * Breaks backwards compatibility for the agent configuration.
@@ -86,7 +86,7 @@ Disadvantages:
 
 This filtering comes from the idea that we should give full control to the user's of RTBKit over the format of the agent configuration. To do this, we need to develop a filtering framework capable of handling a wide range of filter types while still allowing for efficient filtering.
 
-Note that an ongoing proof of concept can be found in the [dynamic-filters branch](https://github.com/rtbkit/rtbkit/tree/dynamic-filters).
+Note that an ongoing proof of concept can be found in the [dynamic-filters](https://github.com/rtbkit/rtbkit/tree/dynamic-filters) branch.
 
 ## Framework Overview ##
 
@@ -143,25 +143,24 @@ This does have major downsides:
 * We can't assume that any RTBKit installation will have a uniform agent configuration which makes it difficult to create third-party utilities that produces agent configuration.
 * Give your users a gun and they're guaranteed to shoot themselves in the foot. In other words, creating efficient filters is not trivial and this opens the door for lots of support headaches. This is even more of an issue since we've established in the sparse matrix section that it's possible to support most types of filtering that users care about using predefined filters.
 
-## Round Up ##
+## Conclusions ##
 
-*Advantages*
+**Advantages**
 * Self-contained filters allows for a more configurable, malleable and extensible filter setup.
 * Dynamic set of filters allows for runtime adaptation of the filter pool.
 * Agent configuration pre-processing allows filtering to scale independently of the number of agents.
 * Can express any type of filters.
 
-*Disadvantages*
+**Disadvantages**
 * Uncontrolled agent configuration API can be a support nightmare.
 * Maitaining a dynamic filter pool introduces overhead in the filtering due to indirections and synchronization.
 * Additional pre-processing of agent configuration could overload the main router loop.
 
 # Recommendation #
 
-First off, pieces of both filtering schemes is likely to end up in the final solution. What we really need to decide on is whether we want a uniform or user defined agent configuration. The decision will heavily influence the direction of RTBKit so careful consideration is required.
+First off, pieces of both filtering schemes is likely to end up in the final solution. What we really need to decide on is whether we want a uniform or user defined agent configuration. The decision will heavily influence the direction of RTBKit so careful consideration is required. Datacratic's recommendation is to use a set of predefined filters to avoid the support nightmares that a free-form interface would present while also allowing for third-party utilities to easily injest agent configurations.
 
-\todo Mention that segment filter can efficiently be implemented as bitops and cache lookups (an early proof of concept is available [here](https://github.com/rtbkit/rtbkit/blob/ef8d34d54c7f4220c48c8a6791113be73481a4cb/plugins/filters/basic_filters.cc)) which means that sparse matrix filtering can be implemented efficiently on top of this framework and will therefor scale with the number of agents.
+What's left is to decide which piece of both proposals will make it into the final solution. First off, segment filtering can be efficiently implemented as bitops and cache lookups (an early proof of concept is available [here](https://github.com/rtbkit/rtbkit/blob/ef8d34d54c7f4220c48c8a6791113be73481a4cb/plugins/filters/basic_filters.cc)). This implies that sparse matrix filtering can be implemented efficiently on top of this framework and will therefor scale independently with the number of agents. We will therefor use the sparse matrix proposal in its entirety and build it on top of the filtering framework.
 
-\todo Mention the implicit assumption that sparse matrix requires config preprocessing which is solved by the filtering framework.
+While the dynamic nature of the filtering framework is no longer as appealing, it still allows a convenient mechanism for pre-processing agent configurations which is a requirement of the sparse matrix filter. The framework also provides a smoother transition to the new system since the old filters can all be implemented on top of the framework with minimal effort. The filtering framework also gives us a decent amount of future-proofing because it's flexible by nature. It will therefor always be possible to later allow for fully user controlled agent configuration if it's ever required.
 
-\todo Recap on the initial problem and how we solve each and everyone of them.
