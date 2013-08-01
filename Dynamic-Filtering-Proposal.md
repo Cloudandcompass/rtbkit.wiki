@@ -1,5 +1,11 @@
 This document is a work in progress and will probably undergo several radical changes before it is considered worthy. You have been warned.
 
+Since not everyone might make it to the recomandation section, there's a rather important aspect to this proposal that needs to be pointed out:
+
+    We recommand that all existing filters will be deprecated except for the segment filters.
+
+Read on to know our rational behind this decision.
+
 # Problem Statement #
 
 The current filtering scheme is a monolithic function where we read a set of predefined filtering criteria specified in various formats (segment filters, include/exclude, regex, size filters, etc.) and apply them in a static order. This scheme has several problems:
