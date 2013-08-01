@@ -4,7 +4,7 @@ The current filtering scheme is a monolithic function where we read a set of pre
 
 * It's error prone: the agent configuration contains various
 * It's difficult to extend: requires the modification of a monolithic function and modification to a predetermined interface.
-* It's unflexible: all filters have to be executed regardless of whether they are needed for the current set of agents or not.
+* It's inflexible: all filters have to be executed regardless of whether they are needed for the current set of agents or not.
 * It doesn't scale with the number of agents: requires that we iterate over every agent configuration for each bid requests it receives.
 * It's the biggest bottleneck: filtering consistently occupies the top spot in perf metrics taken on production routers.
 
