@@ -81,7 +81,7 @@ The picture below gives an overview of how the main filtering loop would work.
 ![Filtering framework](images/dynamic-filter-proposal.png)
 
 
-# Recomendation #
+# Recommendation #
 
 First off, pieces of both filtering schemes is likely to end up in the final solution. What we really need to decide on is whether we want a uniform or user defined agent configuration. The decision will heavily influence the direction of RTBKit so we do require a
 
