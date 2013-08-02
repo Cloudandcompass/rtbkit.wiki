@@ -1,6 +1,6 @@
 This document is a work in progress and will probably undergo several radical changes before it is considered worthy. You have been warned.
 
-This proposal is one of two aimed at improving the filtering mechanism within RTBKit. This proposal is focused on laying some ground work which will eventually be useful to implement the [sparse matrix filtering proposal]().
+This proposal is one of two aimed at improving the filtering mechanism within RTBKit. This proposal is focused on laying some ground work which will eventually be useful to implement the [sparse matrix filtering proposal](https://github.com/rtbkit/rtbkit/wiki/Sparse-Matrix-Filtering).
 
 # Problem Statement #
 
@@ -74,7 +74,7 @@ This does have major downsides:
 * We can't assume that any RTBKit installation will have a uniform agent configuration which makes it difficult to create third-party utilities that produces agent configuration.
 * Give your users a gun and they're guaranteed to shoot themselves in the foot. In other words, creating efficient filters is not trivial and this opens the door for lots of support headaches. This is even more of an issue since we've established in the sparse matrix section that it's possible to support most types of filtering that users care about using predefined filters.
 
-As a first iteration, I'd recommend not implementing this feature just yet because it's much easier to relax a strict interface then it is to do the inverse. Additionally, the [sparse matrix filtering proposal]() makes a case for a uniform filter which removes the need for a dynamic filter pool.
+As a first iteration, I'd recommend not implementing this feature just yet because it's much easier to relax a strict interface then it is to do the inverse. Additionally, the [sparse matrix filtering proposal](https://github.com/rtbkit/rtbkit/wiki/Sparse-Matrix-Filtering) makes a case for a uniform filter which removes the need for a dynamic filter pool.
 
 # Conclusions #
 

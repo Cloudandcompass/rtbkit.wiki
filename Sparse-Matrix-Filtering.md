@@ -1,6 +1,6 @@
 This document is a work in progress and will probably undergo several radical changes before it is considered worthy. You have been warned.
 
-This proposal is one of two aimed at improving the filtering mechanism within RTBKit. The [filtering framework proposal]() is focused on laying some ground work which will eventually be usefull to implement this proposal.
+This proposal is one of two aimed at improving the filtering mechanism within RTBKit. The [filtering framework proposal](https://github.com/rtbkit/rtbkit/wiki/Filtering-Framework-Proposal) is focused on laying some ground work which will eventually be usefull to implement this proposal.
 
 In this proposal we make a rather bold recomendation which is worth noting from the get go:
 
