@@ -31,25 +31,23 @@ The idea is to hash the keys and values into 64bit integers as shown in the pict
 
 Converting bid requests to this sparse matrix is relatively straight forward. For agent configurations, there's several directions we could take to describe the filters but they all boil down to defining a boolean expression of values for each segments.
 
-As an example, let's take our current include/exclude filter for segments (we'll ignore `excludeIfNotPresent` for now) which boils down to the following boolean expression:
+As an example, let's take our current include/exclude filter for segments which boils down to the following boolean expression (we'll ignore `excludeIfNotPresent` for now):
 
 ```c++
-value.contains-any(includes) && ~value.contains-any(excludes)
+segment.contains-any(includes) && ~segment.contains-any(excludes)
 ```
-
-`\todo This example is kinda crummy. Make a more fullfledge example with possible.`
 
 This filter could be implemented as two sparse matrix: one for the includes and one for the excludes. These sparse matrix could then be combined using the boolean expression described above to determine whether a bid request passes the filter or not.
 
-Note that there's a bit of an ongoing debate as to whether this a good filter to use everywhere as it does contain quite a few edge cases (see the [segment filtering test](https://github.com/rtbkit/rtbkit/blob/master/testing/static_filtering_test.cc#L141))  which can be difficult to get right.
+Note that there's an ongoing debate as to whether it's a good idea to use include/exclude as our primary filter. The issue is that it contains quite a few edge cases (see the [segment filtering test](https://github.com/rtbkit/rtbkit/blob/master/testing/static_filtering_test.cc#L141)) and in our experience it's notoriously difficult to get right. Note that if this is the case then we could eventually switch to a more generic and straight forward boolean expression mechanism (eg. `A or (B and !C)`).
 
 ## Dynamic Filters ##
 
 So far we've only addressed static filters which come directly from the bid request. What about augmentors or more complex regex filters?
 
-For augmentors, the filters are already set up as segment filters so leap is pretty easy to take. Note that while we could apply the filter on the combined the sparse matrix of both the static filters and the augmentation filters, this is a bad idea because it would require sending every bid request to the augmenter which would be a scalability nightmare. Instead we'll create 2 sets of filters, one for the static filters which can be evaluated early and one for the augmentation filters which would be evaluated before sending the bid request to the agents.
+For augmentors, the filters are already set up as segment filters so the leap is pretty easy to make. Note that while we could apply the filter on the combined the sparse matrix of both the static filters and the augmentation filters, this is a bad idea because it would require sending every bid request to the augmenter which would be a scalability nightmare. Instead we'll create 2 sets of filters, one for the static filters which can be evaluated early and one for the augmentation filters which would be evaluated before sending the bid request to the agents.
 
-Regex filters and the other hand don't seem to fit at all with segment filtering. So how do we fix this? Most of our current regex filters were only place to emulate boolean logic. Take the language filter as example where they would usually take this form `^FR|EN$` and could easily be converted into an include filter for `FR` or `EN`. In other cases like urls, we could transform the url into several segments by applying various level of canonization. As an example, `http://foo.bar.com/folder?arg=value` could generate the following segments:
+Regex filters and the other hand don't seem to fit at all with segment filtering so how will this work out? Since most of our current regex filters were only added to emulate boolean logic, most of them are pretty easy to convert into segment filters. Take the language filter as example where they would usually take this form `^FR|EN$` and could easily be converted into an include filter for `FR` or `EN`. In other cases, like urls, we could transform the url into several segments by applying various level of canonization. As an example, `http://foo.bar.com/folder?arg=value` could generate the following segments:
 
     http://foo.bar.com/folder?arg=value
     foo.bar.com/folder?arg=value
@@ -57,14 +55,11 @@ Regex filters and the other hand don't seem to fit at all with segment filtering
     foo.bar.com
     bar.com
 
-Unfortunately, the number of possible combination to generate could quickly grow out control for some filter types. This is where we need dynamic segments. The idea is that when we execute the dynamic filters for a set segments we would first execute a set of functions that would generate the various segments which would then be progressively be filtered using the same mechanism as the static filters. As an example, a complex url regex could generate a segment with the value `pass` or `fail`. Note that the the sparse matrices for dynamic filters would be kept separate from the other sparse matrices for the same reasons as stated for the augmentation filters.
+Unfortunately, the number of possible combination to generate could quickly grow out control for some filter types. This is where we need dynamic segments. The idea is that when we execute the dynamic filters for a set segments we would first execute a set of functions that would generate the various segments which would then be progressively be filtered using the same mechanism as the static filters.
 
-`\todo More fleshed example of the url regex filter. Step by step sort of thing. The result is expressed as a segment so the categorization by that regex is to express the filter in a segment compatible fashion and so that the categorization is available to the bidding agents.`
+Let's take url filtering as example where the regex is too complicate to be constrained by canonization. In this case, once the static filters are processed, the router would call our dynamic filter with the bid request. We can then iterate over the various agent configurations and apply the associated regex filters which will yield a set of `pass` or `fail` outputs. These outputs can then be hashed and stored the segment named `is-good-url`. Now that we have an ordinary segment, we can go ahead and apply our regular segment filter.
 
-## Unresolved Issues ##
-
-How would you express segments for multiple ad spots? My guess is that you'd have segments per adspots.
-The same applies to any nested structures within the bid request object that contains an array of things. For example, userIds restrictions, bidCurrencies, etc.
+Note that the whole process seems a bit convoluted: why not just take the output of the regex and do the filtering with just that? By turning the output into a segment, we can deliver it to the agent along with the bid request which can then use it to make bid decisions. The whole process is very similar to augmenters except that it's done entirely within the router.
 
 # Integration #
 
