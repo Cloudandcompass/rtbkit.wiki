@@ -34,5 +34,5 @@
     * [[Graphite Keys]]
 
 ###Design Proposals
-* [[Filtering Framework Proposal]]
-* [[Sparse Matrix Proposal]]
+* [[Filtering Framework]]
+* [[Sparse Matrix Filtering]]
