@@ -1,8 +1,8 @@
 This document is a work in progress and will probably undergo several radical changes before it is considered worthy. You have been warned.
 
-This proposal is one of two aimed at improving the filtering mechanism within RTBKit. The [filtering framework proposal](https://github.com/rtbkit/rtbkit/wiki/Filtering-Framework-Proposal) is focused on laying some ground work which will eventually be usefull to implement this proposal.
+This proposal is one of two aimed at improving the filtering mechanism within RTBKit. The [filtering framework proposal](https://github.com/rtbkit/rtbkit/wiki/Filtering-Framework-Proposal) is focused on laying some ground work which will eventually be useful to implement this proposal.
 
-In this proposal we make a rather bold recomendation which is worth noting from the get go:
+In this proposal, we make a rather bold recommendation which is worth noting from the get go:
 
     We recommend that all existing filters except the segment filter be deprecated.
 
@@ -49,9 +49,7 @@ So far we've only addressed static filters which come directly from the bid requ
 
 For augmentors, the filters are already set up as segment filters so leap is pretty easy to take. Note that while we could apply the filter on the combined the sparse matrix of both the static filters and the augmentation filters, this is a bad idea because it would require sending every bid request to the augmenter which would be a scalability nightmare. Instead we'll create 2 sets of filters, one for the static filters which can be evaluated early and one for the augmentation filters which would be evaluated before sending the bid request to the agents.
 
-`\todo The word boned did not pass the corporate censorship filters (aka the anti-fun cabal). Replace it.`
-
-Regex filters and the other hand don't seem to fit at all with segment filtering. So we're boned right? Well not quite since most of our current regex filters were only place to emulate boolean logic. Take the language filter as example where they would usually take this form `^FR|EN$` and could easily be converted into an include filter for `FR` or `EN`. In other cases like urls, we could transform the url into several segments by applying various level of canonization. As an example, `http://foo.bar.com/folder?arg=value` could generate the following segments:
+Regex filters and the other hand don't seem to fit at all with segment filtering. So how do we fix this? Most of our current regex filters were only place to emulate boolean logic. Take the language filter as example where they would usually take this form `^FR|EN$` and could easily be converted into an include filter for `FR` or `EN`. In other cases like urls, we could transform the url into several segments by applying various level of canonization. As an example, `http://foo.bar.com/folder?arg=value` could generate the following segments:
 
     http://foo.bar.com/folder?arg=value
     foo.bar.com/folder?arg=value
