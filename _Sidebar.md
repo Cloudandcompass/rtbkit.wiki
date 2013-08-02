@@ -18,7 +18,8 @@
     * [[REST API|Banker-JSON-API]]
     * [[Banker Database|Banker-Database]]
     * [[Pacing]]
-* Tutorials
+
+###Tutorials
     * [[How to write a bidding agent]]
         * [[NodeJS Bidding Agents]]
         * [[Agent Configuration and Filtering]]
@@ -31,3 +32,7 @@
     * [[How to configure an Exchange Connector]]
     * [[Monitoring using graphite]]
         * [[Graphite Keys]]
+
+###Design Proposals
+* [[Filtering Framework Proposal]]
+* [[Sparse Matrix Proposal]]
