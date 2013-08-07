@@ -28,8 +28,14 @@ python-numpy python-numpy-dev python-matplotlib libcppunit-dev \
 python-setuptools ant openjdk-7-jdk libcppunit-dev doxygen \
 libfreetype6-dev libpng-dev python-tk tk-dev python-virtualenv \
 liblzma-dev sshfs rake ipmitool mm-common libsigc++-2.0-dev \
-libcairo2-dev libcairomm-1.0-dev libcurl4-openssl-dev
+libcairo2-dev libcairomm-1.0-dev
 
+</pre>
+
+Followed by this command to remove system packages that are known to cause problems with platform-deps:
+
+<pre>
+$ sudo apt-get purge libcurl4-openssl-dev
 </pre>
 
 ## 2) User-level Setup
