@@ -1,4 +1,3 @@
-# Introduction #
 In this document we'll write a simple data logger which will be used to log various events emitted by the RTBKit stack to rotating file. While we'll be using files in this example, the interface we'll be using to build our logger is pretty flexible and can be used to store the events into your datastore of choice.
 
 The complete code for the example can be found in the rtbkit repository under [rtbkit/examples/data_logger_ex.cc](https://github.com/rtbkit/rtbkit/blob/master/examples/data_logger_ex.cc).
