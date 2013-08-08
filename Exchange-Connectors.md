@@ -2,7 +2,7 @@ This page list the exchange connectors that are currently available with the RTB
 
 <table>
 <tr><th>Exchange</th><th>Status</th><th>Community Interest</th><th>Id</th></tr>
-<tr><td>OpenRTB</td><td>Available</td><td></td><td>openrtb</td></tr>
+<tr><td>Generic OpenRTB</td><td>Available</td><td></td><td>openrtb</td></tr>
 <tr><td>Rubicon</td><td>Available</td><td></td><td>rubicon</td></tr>
 <tr><td>GumGum</td><td>Available</td><td></td><td>gumgum</td></tr>
 
