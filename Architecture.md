@@ -1,4 +1,3 @@
-# Overview
 The following page describes the architecture of RTBKit. The following diagram shows the components that are involved in the implementation of a fully-functional bidder. The core components are supplied by RTBKit whereas the others are either off-the-shelf components or must be implemented by users of RTBKit
 
 ![Architecture](images/rtbkit_architecture2.jpg)
