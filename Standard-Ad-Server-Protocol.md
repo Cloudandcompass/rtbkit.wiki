@@ -1,5 +1,3 @@
-#Introduction
-
 This document describes the JSON protocol used by the standard ad server connector.
 
 ##Impression Win Integration
