@@ -1,5 +1,3 @@
-#Introduction
-
 This page will walk you through the steps needed to launch an RTB stack. Of course, this is not meant to be a full production deployment of any kind but a presentation to showcase how the different components interact with each other.
 
 One word before we begin: Depending on your setup, this could be spending real money. So, beware and use wisely.
