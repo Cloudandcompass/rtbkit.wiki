@@ -1,5 +1,3 @@
-# Introduction
-
 Once the [[Demo Stack]] is running, a common question is how can it be scaled? Here is a quick overview of how it can be achieved. Note that if you want to test the material presented here, you will need at least 4 machines with multiple cores to play with.
 
 # Scaling
