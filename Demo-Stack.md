@@ -117,9 +117,17 @@ When budget gets added, you should start to see wins coming back to the exchange
 
 To stop the whole stack, simply hit Ctrl-C on pane 0 to close it. Note that all the other panes are simply showing logs. Those can be found in `./logs`
 
-#Notes
+#Live Exchange
 
-Support for real exchanges is currently being added. Stay tuned.
+Connecting to a real live exchange is possible with a setup like this. To do so, there is at least 2 things that needs to be done.
+
+First, specify what kind of exchange connector will be used to connect to the exchange. By default, the launch sequence starts the `router_runner` with the configuration file located at `examples/router-config.json`. Thus, either edit that configuration file or supply another. You'll notice that it currently uses the mock exchange.
+
+So, set the name of the exchange connector based on the [[Exchange-Connectors]] page. Note that the parameters are specific for each type of exchange connector.
+
+The second thing that needs to be done is setup win notifications. Just like the exchange connector, it needs to match the protocol used by your ad server. If this is not done, the stack monitor will detect that no wins are getting in and will simply raise a flag saying that this is an abnormal situation. The router will then enter what we call slow mode and will only accept a very small amount of auctions. This is a protection mechanism to avoid losing track of how much money was actually spend.
+
+So, either supply your own ad server and add it to the launch sequence or use the one supplied with RTBkit documented here: [[Standard-Ad-Server-Protocol]].
 
 #Scaling
 
