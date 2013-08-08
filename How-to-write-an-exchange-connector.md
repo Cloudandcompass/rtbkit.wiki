@@ -1,5 +1,3 @@
-# How to write an exchange connector
-
 In this document, we'll write a basic exchange connector that connects to a mock exchange. The main use of the exchange connector is to provide an interface between the exchange and the router.
 
 This code is used in the demo stack to provide support to the mock exchange.
