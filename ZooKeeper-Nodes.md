@@ -1,5 +1,3 @@
-# ZooKeeper Nodes
-
 RTBkit uses [Apache's ZooKeeper](http://zookeeper.apache.org/) to publish available services so that components can connect to them and be notified when their availability status changes. This a foundation block of the high availability feature of RTBkit.
 
 In fact, a given service will publish its service class and all available network endpoints.
