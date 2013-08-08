@@ -1,5 +1,3 @@
-# How to write an ad server connector
-
 In this document, we'll write a basic ad server connector that sits between the stream of wins and rest of the stack. This component can be extended to support other kind of events. Those events are normally associated with a bid on an impression that resulted in a win. For example:
 
 * WIN
