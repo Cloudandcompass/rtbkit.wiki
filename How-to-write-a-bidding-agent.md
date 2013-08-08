@@ -1,4 +1,3 @@
-# Introduction #
 In this document we'll write a simple fixed price bidding agent. This will be made up of three major components:
 * The agent's configuration which controls the type of bid requests that the router will forward to the agent.
 * The bidding logic which decides how much we want to bid on each spot.
