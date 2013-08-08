@@ -1,5 +1,3 @@
-# Introduction #
-
 Here we'll give an overview of how RTBKit copes in high load scenario. We'll start describing how RTBKit is capable of detecting high loads within its various components and how it uses that information to shed messages in order to remain responsive.
 
 # Loop Monitor #
