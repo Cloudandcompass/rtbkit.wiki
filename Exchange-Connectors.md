@@ -1,11 +1,23 @@
 This page list the exchange connectors that are currently available with the RTBKit distribution. Its goal is also to help RTBKit users to coordinate their efforts by registering their interest in a particular exchange. Users interested in developing a connector for a particular exchange should update this table with the appropriate information. Once a connector has been accepted for inclusion in the RTBKit distribution, its status will be updated accordingly.
 
 <table>
-<tr><th>Exchange</th><th>Status</th><th>Community Interest</th></tr>
-<tr><td>Rubicon</td><td>Available</td><td></td></tr>
-<tr><td>GumGum</td><td>Available</td><td></td></tr>
+<tr><th>Exchange</th><th>Status</th><th>Community Interest</th><th>Id</th></tr>
+<tr><td>OpenRTB</td><td>Available</td><td></td><td>openrtb</td></tr>
+<tr><td>Rubicon</td><td>Available</td><td></td><td>rubicon</td></tr>
+<tr><td>GumGum</td><td>Available</td><td></td><td>gumgum</td></tr>
 
-<tr><td>Google AdX</td><td>In validation</td><td>modality@gmail.com </td></tr>
-<tr><td>AppNexus</td><td>In development</td><td>modality@gmail.com </td></tr>
-<tr><td>Zenovia Digital Exchange</td><td>In development</td><td>  dringdahl@zenoviaexchange.com </td></tr>
+<tr><td>Google AdX</td><td>In validation</td><td>modality@gmail.com </td><td>adx</td></tr>
+<tr><td>AppNexus</td><td>In development</td><td>modality@gmail.com </td><td>appnexus</td></tr>
+<tr><td>Zenovia Digital Exchange</td><td>In development</td><td>  dringdahl@zenoviaexchange.com </td><td></td></tr>
+<tr><td>Facebook</td><td>In development</td><td></td><td>fbx</td></tr>
 </table>
+
+#Naming
+
+Note that the exchange connector identifier (Id) is used by the router to locate the library and load it when needed. Thus, it needs to follow this pattern:
+
+```
+"lib" + id + "_exchange.so".
+```
+
+For example, the OpenRTB exchange connector lives in `libopenrtb_exchange.so`.
