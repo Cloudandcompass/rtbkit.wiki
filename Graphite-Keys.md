@@ -1,5 +1,3 @@
-# Summary
-
 Most RTBkit components log real-time information and metrics in [Graphite](http://graphite.wikidot.com/). This has proven invaluable for monitoring the current state of the RTB stack.
 
 This page gives some information about what those keys mean.
