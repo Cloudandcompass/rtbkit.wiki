@@ -120,43 +120,22 @@ Datacratic::HttpResponse getResponse(HttpAuctionHandler const & handler,
 
 And that's it. We now have a fully functional exchange connector.
 
-What's left is to integrate in to an actual router. One way is to use the `RouterRunner` and simply supply a configuration file. First, we need to register our `ExchangeConnector` like so:
+What's left is to integrate in to an actual router. One way is to use the default `router_runner` and simply supply a configuration file. Make sure your exchange connector lives in a shared library based on its actual name:
 
-```c++
-namespace {
-    ExchangeConnector * createMockExchange(ServiceBase * owner, std::string const & name) {
-        return new MockExchangeConnector(*owner, name);
-    }
-}
-
-int main(int argc, char ** argv)
-{
-    // register our exchange connector
-    ExchangeConnector::registerFactory("mock", createMockExchange);
 ```
+"lib" + name + "_exchange.so"
+```
+
+For example, the OpenRTB exchange connector lives in `libopenrtb_exchange.so`.
 
 Then, simply start the whole thing and specify a JSON configuration file. The actual configuration parameters are specific to the type of exchange and handled in the `configure` function of the `ExchangeConnector`. Here, we're simply relying on the existing configuration handling of the `HttpExchangeConnector` where those parameters are defined and documented. For example, this is where the number of worker threads is defined.
 
-```c++
-    // create the router runner from a configuration file
-    RouterRunner runner;
-    exchangeConfigurationFile = "examples/mock-config.json";
- 	
-    // launch it
-    runner.doOptions(argc, argv);
-    runner.init();
-    runner.start();
-
-    // enable all exchanges forever
-    runner.router->forAllExchanges([](std::shared_ptr<ExchangeConnector> const & item) {
-        item->enableUntil(Date::positiveInfinity());
-    });
-
-    // and also
-    for (;;) {
-        ML::sleep(10.0);
-    }
-}
+```
+./build/x86_64/bin/router_runner --exchange-configuration ./examples/router-config.json
 ```
 
 And you're done.
+
+# Contribute!
+
+Add the name of your exchange here: [[Exchange Connectors]]
