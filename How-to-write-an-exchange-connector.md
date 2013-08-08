@@ -138,4 +138,4 @@ And you're done.
 
 # Contribute!
 
-Add the name of your exchange here: [[Exchange Connectors]]
+Be famous and add the name of your exchange here: [[Exchange Connectors]]
