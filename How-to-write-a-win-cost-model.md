@@ -1,5 +1,3 @@
-# How to write a win cost model
-
 In this document, we'll write a win cost model to account for expenses associated with an actual bid. This is needed in at least 3 situations:
 
 - Reserve a realistic amount of money when a bid is performed
