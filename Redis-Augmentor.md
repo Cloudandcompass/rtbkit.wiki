@@ -43,7 +43,7 @@ typedef std::function<void (const AugmentationList &)> SendResponseCB;
 ```
 
 
-[Redis::AsyncConnection](https://github.com/datacratic/soa/blob/master/service/redis.h) is a thin layer around [hiredis](https://github.com/redis/hiredis), which as far as we are concerned, provides an asynchronous, object oriented API around a physical connection to a Redis instance, with convenient timeout managements, as well as commands pipelining (which are both used in our case). `Redis::AsyncConnection`  has it's own events loop, on which augmentation callbacks are serviced. 
+[Redis::AsyncConnection](https://github.com/datacratic/soa/blob/master/service/redis.h) is a thin layer around [hiredis](https://github.com/redis/hiredis), which as far as we are concerned, provides an asynchronous, object oriented API around a physical connection to a Redis instance, with convenient timeout managements, as well as commands pipelining (which are both used in our case). `Redis::AsyncConnection`  has its own events loop, on which it services augmentation callbacks. 
 
 It is also important to realise that the inherited [AsyncAugmentor](https://github.com/rtbkit/rtbkit/blob/master/plugins/augmentor/augmentor_base.h), is composed of (amongst other things) a thread pool, which it uses in order to service inbound augmentation requests. The size of this servicing thread poll is a parameter of our base `Redis::AsyncConnection`; and also as that the [life cycle of a bid request](https://github.com/rtbkit/rtbkit/wiki/Bid-Request-Lifecycle) consists in sequence of the following events:
 
@@ -56,7 +56,7 @@ In the case of our RedisAugmentor, the sequence between 2 and 3 above, can be fu
 
 1. The router relays the bid request to the `RedisAugmentor`
 1. For each agent associated with this bid request, the `RedisAugmentor` tries to fetch an `<augmentations>.<redis>.<config>.<aug-list>` `JSON::ArrayValue` from each associated `AgentConfigEntry`, eventuelly upserting an ordered map `jobs` indexed by Redis keys, mapping to a set of `AccountKey` (`<campaign>.<strategy>`).
-1. Out of the keys indexing `jobs`, the `RedisAugmentor` then builds a batch of Redis commands, and submits it as a batch to it's `Redis::AsyncConnection` member, along with a redis callback defined as a C++11 lambda capturing our `job` map *by value*, as well as the `SendResponseCB` passed as a parameter to the call. Note that these pipelined redis commands are submited with a 4 milliseconds timeout. 
+1. Out of the keys indexing `jobs`, the `RedisAugmentor` then builds a batch of Redis commands, and submits it as a batch to its `Redis::AsyncConnection` member, along with a redis callback defined as a C++11 lambda capturing our `job` map *by value*, as well as the `SendResponseCB` passed as a parameter to the call. Note that these pipelined redis commands are submited with a 4 milliseconds timeout. 
 1. Upon being called by by our on our redis thread, our call back submitted above, then constructs an [AugmentationList](https://github.com/rtbkit/rtbkit/blob/master/common/augmentation.h) according to both `job` and the [Redis::Results](https://github.com/datacratic/soa/blob/master/service/redis.h) passed as a callback argument by our `Redis::AsyncConnection` and calls `SendResponseCB` to pass it back to the calling `AugmentorLoop` run by our router. 
 
 Voilà.
