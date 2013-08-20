@@ -67,7 +67,7 @@ The Exchange Connector is also responsible for matching creatives to supply sour
 		{
 			"id": 1, "width": 300, "height": 250,
 			"providerConfig": {
-				"supplySourceX": {
+				"supplySourceX: {
 					"markup": "markup goes here",
 					"attributes": ["alcohol"],
 					...
