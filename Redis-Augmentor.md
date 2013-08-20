@@ -98,7 +98,7 @@ and the following commands issued on our Redis instance:
  
  and two agents configured as following:
 
-   
+ ```c++  
     TestAgent agent1(proxies, "bob-the-agent");
     agent1.init();
     agent1.start();
@@ -118,8 +118,9 @@ and the following commands issued on our Redis instance:
         agent1.config.addAugmentation(aug_conf);
     }
     agent1.doConfig (agent1.config);
+```
 
-
+```c++
     TestAgent agent2(proxies, "alice-the-agent");
     agent2.config.account = {"aliceCampaign", "aliceStrategy"};
     agent2.init();
@@ -138,7 +139,7 @@ and the following commands issued on our Redis instance:
         agent2.config.addAugmentation(aug_conf);
     }
     agent2.doConfig (agent2.config);
-
+```
 then our RedisAugmentor should produce the following `AugmentationList`:
 
     [{"account":["aliceCampaign","aliceStrategy"],"augmentation":{"data":{"RTBkit:aug:id:85885bb0-b91b-11e2-c4cf-7fba90171555":"9876","RTBkit:aug:url:http://myonlinearcade.com/":"JSCRIPT"}}},{"account":["testCampaign","testStrategy"], "augmentation":{"data":{"RTBkit:aug:id:85885bb0-b91b-11e2-c4cf-7fba90171555":"9876","RTBkit:aug:winSurcharges.surcharge.USD/1M:50":"123"}}}]
