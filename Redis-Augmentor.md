@@ -47,6 +47,8 @@ typedef std::function<void (const AugmentationList &)> SendResponseCB;
 
 It is also important to realise that:
 * the inherited [AsyncAugmentor]https://github.com/rtbkit/rtbkit/blob/master/plugins/augmentor/augmentor_base.h), is composed (amongst other things) of a thread pool, which it will use to service inbound augmentation requests. The size of our servicing thread poll is a parameter of our base `Redis::AsyncConnection`.
+
+
 * the [life cycle of a bid request](https://github.com/rtbkit/rtbkit/wiki/Bid-Request-Lifecycle), as far as we are concerned, results in the following events:
 1. The exchange sends a bid request to the router where it is parsed by the exchange connector
 1. The router relays the bid request to the Augmenter
