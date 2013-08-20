@@ -45,10 +45,9 @@ typedef std::function<void (const AugmentationList &)> SendResponseCB;
 
 [Redis::AsyncConnection](https://github.com/datacratic/soa/blob/master/service/redis.h) is a thin layer around [hiredis](https://github.com/redis/hiredis), which as far as we are concerned, provides an asynchronous, object oriented API around a physical connection to a Redis instance, with convenient timeout managements, as well as commands pipelining (which are both used in our case). `Redis::AsyncConnection`  as it's own even loop, and on which augmentation callbacks will be called.  
 
-It is also important to realise that the inherited [AsyncAugmentor](https://github.com/rtbkit/rtbkit/blob/master/plugins/augmentor/augmentor_base.h), is composed (amongst other things) of a thread pool, which it will use to service inbound augmentation requests. The size of our servicing thread poll is a parameter of our base `Redis::AsyncConnection`.
-
-It is important to understand the [life cycle of a bid request](https://github.com/rtbkit/rtbkit/wiki/Bid-Request-Lifecycle); that is, as far as the augmentation  process is concerned:
-
+It is also important to realise that:
+* the inherited [AsyncAugmentor]https://github.com/rtbkit/rtbkit/blob/master/plugins/augmentor/augmentor_base.h), is composed (amongst other things) of a thread pool, which it will use to service inbound augmentation requests. The size of our servicing thread poll is a parameter of our base `Redis::AsyncConnection`.
+* the [life cycle of a bid request](https://github.com/rtbkit/rtbkit/wiki/Bid-Request-Lifecycle), as far as we are concerned, results in the following events:
 1. The exchange sends a bid request to the router where it is parsed by the exchange connector
 1. The router relays the bid request to the Augmenter
 1. The augmenter returns augmentations("+") to the router
