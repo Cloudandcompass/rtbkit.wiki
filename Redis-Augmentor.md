@@ -20,7 +20,7 @@ The complete source code for the example is available in the rtbkit repository u
 ## Architecture
 
 
-RTBkit's Redis Augmentor *is an* [AsyncAugmentor](https://github.com/rtbkit/rtbkit/blob/master/plugins/augmentor/augmentor_base.h), which overrides its
+RTBkit's Redis Augmentor *is a* [AsyncAugmentor](https://github.com/rtbkit/rtbkit/blob/master/plugins/augmentor/augmentor_base.h), which overrides its
 
 ```c++
 void
@@ -28,11 +28,11 @@ RedisAugmentor::
 onRequest(const AugmentationRequest & request, SendResponseCB sendResponse) /* override */;
 ```
 
-, *is composed*  of a:
+*is composed*  of a:
 ```c++
 RTBKIT::AgentConfigurationListener agent_config_;
 ```
-and *aggregates* or *compose of* a
+and *aggregates* or *is composed of* a
 ```c++
 std::shared_ptr<Redis::AsyncConnection> redis_ ;
 ```
