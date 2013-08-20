@@ -2,7 +2,7 @@ The following page introduces the RTBkit Redis Augmentor, and how to use it.
 
 ## Introduction
 
-As described in [this page](https://github.com/rtbkit/rtbkit/wiki/Architecture), the Augmenter:
+As described in [this page](https://github.com/rtbkit/rtbkit/wiki/Architecture), the `RTBKIT::Augmentor`:
 
 * Receives a series of bid requests and will add information to them in the form of tags or data. This information can be either per account or global to all accounts.
 * Subscribes to the Agent Configuration Service to know the augmentation for each client(bidding agent)
