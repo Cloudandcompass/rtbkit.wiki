@@ -120,6 +120,8 @@ and the following commands issued on our Redis instance:
     agent1.doConfig (agent1.config);
 ```
 
+and: 
+
 ```c++
     TestAgent agent2(proxies, "alice-the-agent");
     agent2.config.account = {"aliceCampaign", "aliceStrategy"};
@@ -140,6 +142,7 @@ and the following commands issued on our Redis instance:
     }
     agent2.doConfig (agent2.config);
 ```
+
 then our RedisAugmentor should produce the following `AugmentationList`:
 
     [{"account":["aliceCampaign","aliceStrategy"],"augmentation":{"data":{"RTBkit:aug:id:85885bb0-b91b-11e2-c4cf-7fba90171555":"9876","RTBkit:aug:url:http://myonlinearcade.com/":"JSCRIPT"}}},{"account":["testCampaign","testStrategy"], "augmentation":{"data":{"RTBkit:aug:id:85885bb0-b91b-11e2-c4cf-7fba90171555":"9876","RTBkit:aug:winSurcharges.surcharge.USD/1M:50":"123"}}}]
