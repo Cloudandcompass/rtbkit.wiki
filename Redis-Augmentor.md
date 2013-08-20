@@ -68,7 +68,7 @@ The general structure of keys which our `RedisAugmentor` loooks for, is
 
      prefix:path:value
 
-where `prefix` to be the arbitrary string "RTBkit:aug", and `value` is the value of the attribute of a bid request json object, as described by a `path` using the following syntax:
+where `prefix` is the arbitrary string "RTBkit:aug", and `value` the value of the attribute of a bid request Json object, as described by a `path`, using the following syntax:
 
      - "." => root node
      - ".[n]" => elements at index 'n' of root node (an array value)
@@ -78,7 +78,7 @@ where `prefix` to be the arbitrary string "RTBkit:aug", and `value` is the value
      - ".%" => member name is provided as parameter
      - ".[%]" => index is provied as parameter
 
-In our case, the root node needs not to be provided in the key, as it is obviously the bid request in question.  For a given agent, the keys are fetched from its associated  `AugmentationConfig` configuration object, as `path` into the bid request passed along with the `AugmentationRequest`. 
+In our case, the root node needs not to be provided in the key, as it obviously is the bid request in question.  For a given agent, the keys are fetched from its associated  `AugmentationConfig` configuration object, as `path` into the bid request passed along with the `AugmentationRequest`. 
 
 
 ## Example
