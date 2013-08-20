@@ -43,7 +43,7 @@ typedef std::function<void (const AugmentationList &)> SendResponseCB;
 ```
 
 
-[Redis::AsyncConnection](https://github.com/datacratic/soa/blob/master/service/redis.h) is a thin layer around [hiredis](https://github.com/redis/hiredis), which as far as we are concerned, provides an asynchronous, object oriented API around a physical connection to a Redis instance, with convenient timeout managements, as well as commands pipelining (which are both used in our case). `Redis::AsyncConnection`  as it's own even loop, and on which augmentation callbacks will be called.  
+[Redis::AsyncConnection](https://github.com/datacratic/soa/blob/master/service/redis.h) is a thin layer around [hiredis](https://github.com/redis/hiredis), which as far as we are concerned, provides an asynchronous, object oriented API around a physical connection to a Redis instance, with convenient timeout managements, as well as commands pipelining (which are both used in our case). `Redis::AsyncConnection`  has it's own events loop, on which augmentation callbacks are serviced. 
 
 It is also important to realise that the inherited [AsyncAugmentor](https://github.com/rtbkit/rtbkit/blob/master/plugins/augmentor/augmentor_base.h), is composed of (amongst other things) a thread pool, which it uses in order to service inbound augmentation requests. The size of this servicing thread poll is a parameter of our base `Redis::AsyncConnection`; and also as that far as we are concerned, the [life cycle of a bid request](https://github.com/rtbkit/rtbkit/wiki/Bid-Request-Lifecycle) consists in sequence of the following events:
 
