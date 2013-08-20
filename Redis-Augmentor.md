@@ -88,15 +88,16 @@ The following bid request:
 
      {"id":"85885bb0-b91b-11e2-c4cf-7fba90171555","timestamp":1368153863.008756,"isTest":false,"url":"http://myonlinearcade.com/","ipAddress":"166.13.20.21","userAgent":"Mozilla/5.0 (Windows NT 6.1; WOW64; rv:19.0) Gecko/20100101       Firefox/20.0","language":"fr","protocolVersion":"0.3","exchange":"appnexus","provider":"appnexus","winSurcharges":{"surcharge":{"USD/1M":50}},"winSurchageMicros":{"surcharge":{"USD/1M":50}},"location":{"countryCode":"CA",          "regionCode":"QC","cityName":"Laval","postalCode":"0","dma":0,"timezoneOffsetMinutes":-1},"segments":{"appnexus":["memberId1357"],"browser":["Mozilla Firefox"],"device_type":["Computer"],"os":["Microsoft Windows 7"]},"userIds":    {"an":"5273283952213481305","xchg":"5273283952213481305"},"imp":[{"id":"156331815539876686","banner":{"w":728,"h":90},"formats":["728x90"]}],"spots":[{"id":"156331815539876686","banner":{"w":728,"h":90},"formats":["728x90"]}]};
      
-and the following commands issued on our Redis instance:
+the following commands issued on our Redis instance:
 
      set  "RTBkit:aug:winSurcharges.surcharge.USD/1M:50"  123.45
      set  "RTBkit:aug:id:85885bb0-b91b-11e2-c4cf-7fba90171555" 9876
      set  "RTBkit:aug:url:http://myonlinearcade.com/" "JSCRIPT"
  
- and two agents configured as following:
+and two agents configured as following:
 
- ```c++  
+
+```c++  
     TestAgent agent1(proxies, "bob-the-agent");
     agent1.init();
     agent1.start();
@@ -117,6 +118,8 @@ and the following commands issued on our Redis instance:
     }
     agent1.doConfig (agent1.config);
 ```
+
+
 
 and: 
 
@@ -140,6 +143,7 @@ and:
     }
     agent2.doConfig (agent2.config);
 ```
+
 
 then our RedisAugmentor should produce the following `AugmentationList`:
 
