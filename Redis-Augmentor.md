@@ -1,4 +1,4 @@
-The following page introduces the RTBkit Redis Augmentor, and how to use it.
+The following page introduces RTBkit' Redis Augmentor, its architecture and how to use it.
 
 ## Introduction
 
