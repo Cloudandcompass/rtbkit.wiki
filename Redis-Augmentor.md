@@ -2,7 +2,7 @@ The following page introduces RTBkit' Redis Augmentor, its architecture and how 
 
 ## Introduction
 
-As described in [this page](https://github.com/rtbkit/rtbkit/wiki/Architecture), the `RTBKIT::Augmentor`:
+As described in [this page](https://github.com/rtbkit/rtbkit/wiki/Architecture), an `RTBKIT::Augmentor`:
 
 * Receives a series of bid requests and will add information to them in the form of tags or data. This information can be either per account or global to all accounts.
 * Subscribes to the Agent Configuration Service to know the augmentation for each client(bidding agent)
@@ -20,7 +20,7 @@ The complete source code for the example is available in the rtbkit repository u
 ## Architecture
 
 
-RTBkit's Redis Augmentor *is a* [AsyncAugmentor](https://github.com/rtbkit/rtbkit/blob/master/plugins/augmentor/augmentor_base.h), which overrides its
+RTBkit's Redis Augmentor **_*is a*_** [AsyncAugmentor](https://github.com/rtbkit/rtbkit/blob/master/plugins/augmentor/augmentor_base.h), which overrides its
 
 ```c++
 void
