@@ -28,11 +28,11 @@ RedisAugmentor::
 onRequest(const AugmentationRequest & request, SendResponseCB sendResponse) /* override */;
 ```
 
-*is composed*  of a:
+_***is composed***_  of a:
 ```c++
 RTBKIT::AgentConfigurationListener agent_config_;
 ```
-and *aggregates* or *is composed of* a
+and **_*aggregates*_** or **_*is composed of*_** a
 ```c++
 std::shared_ptr<Redis::AsyncConnection> redis_ ;
 ```
