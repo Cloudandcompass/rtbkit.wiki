@@ -25,7 +25,7 @@ RTBkit's Redis Augmentor **_*is a*_** [AsyncAugmentor](https://github.com/rtbkit
 ```c++
 void
 RedisAugmentor::
-onRequest(const AugmentationRequest & request, SendResponseCB sendResponse) /* override */;
+onRequest(const AugmentationRequest & request, SendResponseCB sendResponse) ;/* override */;
 ```
 
 _***is composed***_  of a:
