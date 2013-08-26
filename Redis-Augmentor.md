@@ -8,7 +8,7 @@ As described in [this page](https://github.com/rtbkit/rtbkit/wiki/Architecture),
 * Subscribes to the Agent Configuration Service to know the augmentation for each client(bidding agent)
 
 
-The complete source code for the example is available in the rtbkit repository under the following 3 files:
+The complete source code for our RedisAugmentor, is available in the rtbkit repository under the following 3 files:
 
 * [rtbkit/plugins/augmentor/redis_augmentor.h](https://github.com/rtbkit/rtbkit/blob/master/plugin/augmentor/redis_augmentor.h)
 * [rtbkit/plugins/augmentor/redis_augmentor.cc](hhttps://github.com/rtbkit/rtbkit/blob/master/plugin/augmentor/redis_augmentor.cc)
