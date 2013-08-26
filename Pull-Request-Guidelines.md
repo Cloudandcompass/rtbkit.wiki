@@ -1,4 +1,4 @@
-This document will describe a few guidelines to improves the chances that a pull requests will be promptly reviewed and merged into RTBKit. 
+This document will describe a few guidelines to improves the chances that a pull request will be promptly reviewed and merged into RTBKit. 
 
 ## Discuss ##
 
@@ -23,6 +23,9 @@ Your primary goal when documenting a pull request is to convince the reviewer th
 
 While all these elements should be present, the size of each will heavily depend on the size of the proposed changes. A few lines is enough for a minor bug fix but a major new feature or refactoring will probably require several paragraphs.
 
+To streamline any [http://rtbkit.org/site/cla](CLA) related issues, it's useful if the reviewer can easily link your Github account to the name on the CLA. This can either be done by including your name within the pull request or sending an email directly to the reviewer. This should only be necessary for your first few accepted pull requests.
+
 ## Follow up ##
 
 While not ideal, pull requests do occasionally get forgotten. When this happens, a gentle reminder is usually needed to move the process along.
+
