@@ -141,7 +141,7 @@ It is also important to realise that the inherited [AsyncAugmentor](https://gith
 1.  The augmenter returns augmentations("+") to the router
 1.  The router sends augmented bid request("BR+") to the bidding agent
 
-In the case of our RedisAugmentor, the sequence between 2 and 3 above, can be further specified:
+In the case of our RedisAugmentor, the sequence 2-3 above, can be further magnified as following:
 
 1. The router relays the bid request to the `RedisAugmentor`
 1. For each agent associated with this bid request, the `RedisAugmentor` tries to fetch an `<augmentations>.<redis>.<config>.<aug-list>` `JSON::ArrayValue` from each associated `AgentConfigEntry`, eventuelly upserting an ordered map `jobs` indexed by Redis keys, mapping to a set of `AccountKey` (`<campaign>.<strategy>`).
