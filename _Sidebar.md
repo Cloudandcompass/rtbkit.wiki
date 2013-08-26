@@ -1,15 +1,20 @@
 ##Table of Contents
 
 * [[What is RTBkit?]]
-* [[Getting Started]]
-* [[Architecture]]
-* [[Bid Request Lifecycle]]
 * [[Roadmap]]
-* [[Exchange Connectors]]
+
+###Developer Documentation
+* [[Getting Started]]
+* [[Pull Request Guidelines]]
 * [[Demo Stack]]
     * [[How to scale the demo stack]]
 * [[Integration Endpoints]]
     * [[Standard Ad Server Protocol]]
+
+###System Description
+* [[Architecture]]
+* [[Bid Request Lifecycle]]
+* [[Exchange Connectors]]
 * [[ZooKeeper Nodes]]
 * [[Load Shedding]]
 * [[Banker]]
