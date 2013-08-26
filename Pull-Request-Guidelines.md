@@ -14,7 +14,7 @@ A good rule of thumb is to create a separate branch in git whenever you make cha
 
 ## Document ##
 
-Your primary goal when documenting a pull request is to convince the reviewer that your changes are needed and significantly improves RTBKit. A good description will contain the following elements:
+Your primary goal when documenting a pull request is to convince the reviewer that your changes are significantly improve RTBKit. A good description will contain the following elements:
 
 * A description of the problem. This is particularly important because it will determine how critical your pull request is.
 * An overview of the proposed solution.
