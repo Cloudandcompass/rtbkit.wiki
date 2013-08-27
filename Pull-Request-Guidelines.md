@@ -8,7 +8,7 @@ This is all relative the size and scope of your changes. A good rule of thumb is
 
 ## Scope ##
 
-A pull request should contain a single change. This makes it much easier to review a pull request because it will usually reduce the amount of code that needs to be reviewed and each change can be evaluated independently. Packaging multiple changes in a single pull request is usually a bad idea because if any of the changes can't be merged then the reviewer is unlikely to cherry-pick individual changes and the whole pull request will be rejected.
+A pull request should contain a single logical change. This makes it much easier to review a pull request because it will usually reduce the amount of code that needs to be reviewed and each change can be evaluated independently. Packaging multiple changes in a single pull request is usually a bad idea because if any of the changes can't be merged then the reviewer is unlikely to cherry-pick individual changes and the whole pull request will be rejected.
 
 A good rule of thumb is to create a separate branch in git whenever you make changes that you want to merge upstream which is easy to do in git. If a set of changes depend on another set of changes then you should create your new branch by forking off of the dependent branch which will cause Github to create a dependency between your pull requests.
 
