@@ -6,7 +6,7 @@ Currently, only plain ascii strings are stored in the `std::string` class while 
 
 The overhead is mostly in:
 
-- constructors & assignation (where the input string is validated)
+- constructors & assigment (where the input string is validated)
 - iterator (where the bidirectional iterator moves to the next or the previous utf8 character)
 - encoding & decoding
 
@@ -23,9 +23,11 @@ Deducing the encoding of the `std::string` from the context is generally a bad d
 
 # Proposal
 
-The proposed solution is simple but adds a level of abstraction. Simply create a new class `String` that will detect and keep the encoding as part of its structure so that operations can be optimally selected based on the actual internal encoding.
+The proposed solution is simple but adds a level of abstraction. Simply keep the `Utf8String` class that will detect and keep the encoding as part of its structure so that operations can be optimally selected based on the actual internal encoding.
 
-This class should replace all `Utf8String` instances. It should also be used for every field that can possibly contain utf8 e.g. bid request fields and ad server event fields.
+It should also be used for every field that can possibly contain utf8 e.g. bid request fields and ad server event fields.
+
+Use of `std::string` will be exclusively ascii by convention.
 
 # Discussion
 
