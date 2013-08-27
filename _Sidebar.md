@@ -41,3 +41,4 @@
 ###Design Proposals
 * [[Filtering Framework Proposal]]
 * [[Sparse Matrix Filtering]]
+* [[Improve support for UTF-8]]
