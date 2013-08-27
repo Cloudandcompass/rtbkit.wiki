@@ -6,7 +6,7 @@ Currently, only plain ascii strings are stored in the `std::string` class while 
 
 The overhead is mostly in:
 
-- constructors & assigment (where the input string is validated)
+- constructors & assignment (where the input string is validated)
 - iterator (where the bidirectional iterator moves to the next or the previous utf8 character)
 - encoding & decoding
 
