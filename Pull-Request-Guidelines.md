@@ -12,6 +12,10 @@ A pull request should contain a single logical change. This makes it much easier
 
 A good rule of thumb is to create a separate branch in git whenever you make changes that you want to merge upstream which is easy to do in git. If a set of changes depend on another set of changes then you should create your new branch by forking off of the dependent branch which will cause Github to create a dependency between your pull requests.
 
+## Commits ##
+
+Every commit associated with a pull request should have a descriptive title, build and pass all the tests. Beyond that, we currently put an emphasis on developer productivity so it's acceptable for development commits (eg. Fixed bug X in commit Y) to leak into the final pull request. As much as possible, try to rebase your branch on master instead of merging but we recognize that this is not always practical (eg. shared development branch) and pull requests will not be rejected because they contain merge commits.
+
 ## Document ##
 
 Your primary goal when documenting a pull request is to convince the reviewer that your changes significantly improves RTBKit. A good description will contain the following elements:
