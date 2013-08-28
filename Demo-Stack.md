@@ -46,6 +46,8 @@ and run :
 
 Now, to setup Graphite itself, follow the installation instructions on the web site and configure your web server accordingly.
 
+Then, don't forget to edit the file `sample.bootstrap.json` and add the location of your carbon service accordingly e.g. `localhost:2003`. This will enable all services to start logging metrics to the Carbon database. More information about this can be found [here](Monitoring-using-graphite).
+
 #Mock Exchange
 
 In RTBkit, we have added a simple mock exchange to validate the stack before going into production. We'll be using that to begin with and we will make sure that the whole thing works before pointing to a real exchange. The mock exchange simply generates a number of synthetic bid requests and randomly returns wins.
@@ -78,11 +80,11 @@ Simply run:
 
 	./build/x86_64/bin/launcher --node localhost --script ./launch.sh sample.launch.json
 
-This should start a tmux session that looks like the following:
+This should start a `tmux` session that looks like the following:
 
 ![launcher](images/launcher-small.png "launcher")
 
-By pressing Ctrl-B and 7, you can see the router processing bids. Right now, all bids are performed by the agent but they get rejected because there's no budget. Thus, with Ctrl-B and 8, you can't win any bids so nothing is happening in the post auction loop.
+By pressing `Ctrl-B and 7`, you can see the router processing bids. Right now, all bids are performed by the agent but they get rejected because there's no budget. Thus, with `Ctrl-B and 8`, you can't win any bids so nothing is happening in the post auction loop.
 
 So let's add some budget.
 
@@ -94,26 +96,37 @@ To add budget, simply do a POST request like so:
 
 	curl http://localhost:9985/v1/accounts/hello/budget -d '{ "USD/1M": 123456789000 }'
 
-Note that this notation specify that the amount is in micro dollars. Thus, this is about 125$.
+Note that this notation specify that the amount is in micro dollars. Thus, this is about 125$. When the budget gets added, you should start to see wins coming back to the exchange if you installed graphite and carbon:
 
-When budget gets added, you should start to see wins coming back to the exchange:
+![launcher](images/demo-stack-wins.png "wins")
 
-	$ ./build/x86_64/bin/mock_exchange_runner
-	publishing on port 12339
-	publishing on port 12340
-	win sent payload={"account":["hello","world"],"adSpotId":"1","auctionId":"18238","bidTimestamp":0.0,"channels":null,"timestamp":1365793563.009584,"type":1,"uids":{"prov":"bar","xchg":"foo"},"winPrice":[1838083,"USD/1M"]}
-	
-	win sent payload={"account":["hello","world"],"adSpotId":"1","auctionId":"18243","bidTimestamp":0.0,"channels":null,"timestamp":1365793563.034394,"type":1,"uids":{"prov":"bar","xchg":"foo"},"winPrice":[910538,"USD/1M"]}
-	
-	win sent payload={"account":["hello","world"],"adSpotId":"2","auctionId":"18249","bidTimestamp":0.0,"channels":null,"timestamp":1365793563.062883,"type":1,"uids":{"prov":"bar","xchg":"foo"},"winPrice":[78770,"USD/1M"]}
-	
-	win sent payload={"account":["hello","world"],"adSpotId":"2","auctionId":"18641","bidTimestamp":0.0,"channels":null,"timestamp":1365793564.020001,"type":1,"uids":{"prov":"bar","xchg":"foo"},"winPrice":[112679,"USD/1M"]}
-	
-	win sent payload={"account":["hello","world"],"adSpotId":"1","auctionId":"18643","bidTimestamp":0.0,"channels":null,"timestamp":1365793564.031263,"type":1,"uids":{"prov":"bar","xchg":"foo"},"winPrice":[1029505,"USD/1M"]}
-	
-	win sent payload={"account":["hello","world"],"adSpotId":"1","auctionId":"18652","bidTimestamp":0.0,"channels":null,"timestamp":1365793564.086975,"type":1,"uids":{"prov":"bar","xchg":"foo"},"winPrice":[396665,"USD/1M"]}
+And hit `Ctrl-B and 2` for the monitor that should now report that everything is OK:
 
-To stop the whole stack, simply hit Ctrl-C on pane 0 to close it. Note that all the other panes are simply showing logs. Those can be found in `./logs`
+	rtbAgentConfiguration:
+	    agentConfigurationService OK  2013-08-28 22:01:36  Alive
+	rtbBanker:
+	    masterBanker         OK  2013-08-28 22:01:36  Banker persistence: OK
+	rtbDataLogger:
+	    data_logger          OK  2013-08-28 22:01:37  Alive
+	rtbPostAuctionService:
+	    postAuction          ERR 2013-08-28 22:01:36  WinLoss pipe: ERROR, CampaignEvent pipe: ERROR
+	rtbRequestRouter:
+	    router               OK  2013-08-28 22:01:36  Connection to PAL: OK
+
+
+	rtbAgentConfiguration:
+	    agentConfigurationService OK  2013-08-28 22:01:46  Alive
+	rtbBanker:
+	    masterBanker         OK  2013-08-28 22:01:46  Banker persistence: OK
+	rtbDataLogger:
+	    data_logger          OK  2013-08-28 22:01:47  Alive
+	rtbPostAuctionService:
+	    postAuction          OK  2013-08-28 22:01:46  WinLoss pipe: OK, CampaignEvent pipe: OK
+	rtbRequestRouter:
+	    router               OK  2013-08-28 22:01:46  Connection to PAL: OK
+
+
+To stop the whole stack, simply hit `Ctrl-C` on pane 0 to close it. Note that all the other panes are simply showing logs. Those can be found in `./logs`
 
 #Live Exchange
 
