@@ -79,6 +79,7 @@ To make things simpler, we have created a launcher application that starts those
 Simply run:
 
 	./build/x86_64/bin/launcher --node localhost --script ./launch.sh sample.launch.json
+	tmux attach -t rtb
 
 This should start a `tmux` session that looks like the following:
 
