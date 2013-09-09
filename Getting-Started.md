@@ -40,7 +40,7 @@ $ sudo apt-get purge libcurl4-openssl-dev
 
 ## 2) User-level Setup
 
-This setup needs to be done for the user which will be used to compile/run RTBkit.
+This setup needs to be done for the user which will be used to compile/run RTBkit. You should *not* use the root user to run RTBkit.
 
 ### Environment Variables
 
