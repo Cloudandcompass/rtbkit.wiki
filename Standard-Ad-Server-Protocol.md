@@ -159,28 +159,4 @@ An example:
 }
 ```
 
-##External Wins Integration (Optional)
 
-External Wins are impressions won outside the RTBkit stack. This is useful in some situation where the knowledge of those events can be used to optimize the bidding process. For example, a system could replay logs of past won auctions to learn from them, before being turned on for optimization on live campaigns. Another scenario is while online, there may be certain campaigns you need to run or wish to run without optimization, perhaps to test the impact of optimization. Such a system can learn online from a data source reporting such winning bids, and more effectively optimize a campaign should your bidder begin passing the campaign's bid requests to it.
-
-The format for the External Win data source is:
-
-```
-{
-    "auctionId":STRING,
-    "winPrice":NUMBER, // Floating point
-    "dataCost":NUMBER, // Floating point, optional, default: 0.0
-    "bidRequest:OBJECT // The winning Bid Request JSON
-}
-```
-
-An example:
-
-```
-{
-    "auctionId":"4BZkWjMDeAWZ",
-    "winPrice":0.8493150684931507,
-    "dataCost":0.0,
-    "bidRequest":{...}
-}
-```
