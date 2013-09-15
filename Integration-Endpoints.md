@@ -51,14 +51,6 @@ By default, this endpoint is on port `18144` and will accept only `POST` request
 curl -d '{"timestamp":1365517883.9742889404,"bidTimestamp":1365517882.6742439502,"auctionId":"4BZkWjMDeAWZ","adSpotId":"604356","userIds":["27978154­a122­11e2­74b7­6cea00000002"],"event":"click"}' http://localhost:18144 -vv -H "Content-Type:application/json"
 ```
 
-##External win
-
-By default, this endpoint is on port `18145` and will accept only `POST` requests. Here is an example of a conversion message accepted by the endpoint:
-
-```
-curl -d '{"timestamp":1365517883.9742889404,"bidTimestamp":1365517882.6742439502,"payout":0.12345,"auctionId":"4BZkWjMDeAWZ","adSpotId":"604356","event":"conversion"}' http://localhost:18145 -vv -H "Content-Type:application/json"
-```
-
 #Preparation
 
 First, make sure that you have a working build of RTBkit and that all tests are passing. The process is described [here](https://github.com/rtbkit/rtbkit/wiki/Getting%20Started).
