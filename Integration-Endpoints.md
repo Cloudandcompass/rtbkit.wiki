@@ -17,7 +17,6 @@ The tool provides 4 endpoints.
 1. An endpoint for bid requests
 2. An endpoint for wins
 3. An endpoint for campaign events
-4. An endpoint for external wins
 
 By default, they are configured to run on ports 18142 to 18145.
 
