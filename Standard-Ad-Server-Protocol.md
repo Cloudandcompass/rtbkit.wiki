@@ -34,26 +34,7 @@ An example:
 }
 ```
 
-With the exception of `bidTimestamp`, the above fields are required. You can include additional fields if they are available, by making them the key/value pairs in the nested JSON value for the `winMetakey`. A `bidTimestamp` is shown here because it is desirable to include if available. This way, the RTBkit stack can uses it to de­dupe event data and as an additional attribute to assist with matching wins, clicks and conversions to bid requests. It is more important for wins than for clicks and conversions. In addition, you can include any other fields for added context.
-
-Some commonly available fields include:
-
-- "bidderId"
-- "flightId"
-- "tagId"
-- "url"
-- "position"
-- "ip"
-- "country"
-- "region"
-- "city"
-- "user_agent"
-- "deviceType"
-- "operatingSystem"
-- "browser"
-- "referer"
-- "protocol"
-
+With the exception of `bidTimestamp`, the above fields are required. You can include additional fields if they are available, by making them the key/value pairs in the nested JSON value for the `winMetakey`. A `bidTimestamp` is shown here because it is desirable to include if available. This way, the RTBkit stack can uses it to de­dupe event data and as an additional attribute to assist with matching wins, clicks and conversions to bid requests. It is more important for wins than for clicks and conversions.
 ##Click Integration
 
 The format for the Click data source is:
@@ -61,7 +42,8 @@ The format for the Click data source is:
 ```
 {
     "timestamp":NUMBER,    // Floating pt, secs since epoch GMT, event ts
-    "bidTimestamp":NUMBER, // Floating pt, optional, ts of the bid"auctionId":STRING,
+    "bidTimestamp":NUMBER, // Floating pt, optional, ts of the bid
+    "auctionId":STRING,
     "adSpotId":STRING,
     "userIds":[STRING],
     "event":STRING         // Value is always "click"
@@ -83,33 +65,11 @@ An example:
 
 ##Conversion Integration (Optional)
 
-Conversions should be collected for campaigns that have conversion ­related goals, typically CPA. There are two types of optimization possible from conversions, matched and unmatched.
+Conversions should be collected for campaigns that have conversion ­related goals, typically CPA. There are two types of optimization possible from conversions, auction-matched and user-matched.
 
-The format for an unmatched Conversion data source is:
+For auction-matched conversions, RTBkit will attempt to resolve attribution of the conversion, associating the conversion with a particular auction and ad impression win. Alternatively, if you cannot correlate `auctionId` and `spotId` to conversions but can provide a `userId`, RTBkit can use that to resolve conversion attribution.
 
-```
-{
-    "timestamp":NUMBER,    // Floating pt, secs since epoch GMT, event ts
-    "bidTimestamp":NUMBER, // Floating pt, optional, ts of the bid
-    "payout":FLOAT,        // Value of the conversion
-    "event":STRING         // Value is always "conversion"
-}
-```
-
-An example:
-
-```
-{
-    "timestamp":1365517883.9742889404,
-    "bidTimestamp":1365517882.6742439502,
-    "payout":0.12345,
-    "event":"conversion"
-}
-```
-
-For matched conversions, RTBkit will attempt to resolve attribution of the conversion, associating the conversion with a particular auction and ad impression win. Alternatively, if you cannot correlate `auctionId` and `spotId` to conversions but can provide a `userId`, RTBkit can use that to resolve conversion attribution.
-
-The format for a matched Conversion data source, using `auctionId` and `spotId` for attribution, is:
+The format for an auction-matched Conversion data source, using `auctionId` and `spotId` for attribution, is:
 
 ```
 {
@@ -135,12 +95,11 @@ An example:
 }
 ```
 
-The format for a matched Conversion data source, using `userId` for attribution, is:
+The format for a user-matched Conversion data source, using `userId` for attribution, is:
 
 ```
 {
     "timestamp":NUMBER,    // Floating pt, secs since epoch GMT, event ts
-    "bidTimestamp":NUMBER, // Floating pt, optional, ts of the bid
     "payout":FLOAT,        // Value of the conversion
     "userId":STRING,
     "event":STRING         // Value is always "conversion"
@@ -152,11 +111,9 @@ An example:
 ```
 {
     "timestamp":1365517883.9742889404,
-    "bidTimestamp":1365517882.6742439502,
     "payout":0.12345,
     "userId":"4BZkWjMDeAWZ",
     "event":"conversion"
 }
 ```
-
 
