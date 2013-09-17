@@ -81,17 +81,17 @@ default_probe_sink(const RTBKIT::ProbeCtx& ctx,
     auto format = [&] (RTBKIT::Span const& s) {
         std::ostringstream oss;
         oss << "{"
-        << "\"tid\":\"" << std::this_thread::get_id() << "\""
-        << ",\"host\":\"" << hostname << "\""
-        << ",\"kpid\":" << pid
-        << ",\"kind\":\"" << get<0>(ctx) << "\""
-        << ",\"uniq\":\"" << get<1>(ctx) << "\""
-        << ",\"freq\":" << get<2>(ctx)
-        << ",\"pid\":" << s.pid_
-        << ",\"id\":" << s.id_
-        << ",\"tag\":\"" << s.tag_ << "\""
-        << ",\"t1\":" << duration_cast<nanoseconds>(s.start_.time_since_epoch()).count()
-        << ",\"t2\":" << duration_cast<nanoseconds>(s.end_.time_since_epoch()).count()
+        << "'tid':'" << std::this_thread::get_id() << "'"
+        << ",'host':'" << hostname << "'"
+        << ",'kpid':" << pid
+        << ",'kind':'" << get<0>(ctx) << "'"
+        << ",'uniq':'" << get<1>(ctx) << "'"
+        << ",'freq':" << get<2>(ctx)
+        << ",'pid':" << s.pid_
+        << ",'id':" << s.id_
+        << ",'tag':'" << s.tag_ << "'"
+        << ",'t1':" << duration_cast<nanoseconds>(s.start_.time_since_epoch()).count()
+        << ",'t2':" << duration_cast<nanoseconds>(s.end_.time_since_epoch()).count()
         << "}";
         return oss.str();
     };
@@ -102,7 +102,6 @@ default_probe_sink(const RTBKIT::ProbeCtx& ctx,
     }
 }
 ```
-
 
 
 
