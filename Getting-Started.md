@@ -100,6 +100,6 @@ For the test suite to pass it is currently required that you do not have a `boot
 
 ## Now what?
 
-The best entry-points into the RTBkit source are in the /examples directory, especially the rtbkit_integration_test, which can be run with `make run_rtbkit_integration_test`
+The best entry-points into the RTBkit source are in the /examples directory, especially the rtbkit_integration_test, which can be run with `make rtbkit_integration_test`
 
 Also, some of those example components are used by the [[Demo Stack]] that provides a simple runnable RTB stack using a synthetic exchange.
