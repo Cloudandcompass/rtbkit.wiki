@@ -10,9 +10,9 @@ This page lists the exchange connectors that are currently available with the RT
 <tr><td>AppNexus</td><td>In development by modality@gmail.com </td><td></td><td>appnexus</td></tr>
 <tr><td>Zenovia Digital Exchange</td><td>In development by dringdahl@zenoviaexchange.com</td><td>   </td><td></td></tr>
 <tr><td>Facebook</td><td>In development</td><td></td><td>fbx</td></tr>
-<tr><td>SpotExchange</td><td>Requested</td><td>2</td><td></td></tr>
-<tr><td>Nexage</td><td>Requested</td><td>2</td><td></td></tr>
-<tr><td>Mopub</td><td>Requested</td><td>2</td><td></td></tr>
+<tr><td>SpotExchange</td><td>In demand</td><td>2</td><td></td></tr>
+<tr><td>Nexage</td><td>In demand</td><td>2</td><td></td></tr>
+<tr><td>Mopub</td><td>In demand</td><td>2</td><td></td></tr>
 </table>
 
 #Naming
