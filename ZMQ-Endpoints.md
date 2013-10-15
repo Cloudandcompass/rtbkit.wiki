@@ -21,7 +21,7 @@ There's this concept of a bus (not the wheeled kind) which doesn't act like a bu
 * On the server side, zmq will augment any received message to identify which client sent the message. This will happen to be the service name.
 * On the client side, `ZmqMultipleNamedClientBusProxy` will augment any received message with the service name of the server which sent the message.
 
-## Bus Clients ##
+## Bus Servers ##
 
 To connect a server to a bus, you use `ZmqNamedClientBus`.
 * Derives from `ZmqNamedEndpoint` which means that zmq takes care of all the multiplexing fanciness.
@@ -31,7 +31,7 @@ To connect a server to a bus, you use `ZmqNamedClientBus`.
   * Connections are detected through an `HELLO` message and disconnections are detected through zookeeper (heartbeats didn't work out).
   * You pretty much always want to handle these events and failure to do so usually results in startup ordering problems.
 
-## Bus Servers ##
+## Bus Clients ##
 
 To connect a client to a bus, you use the infamously named `ZmqMultipleNamedClientBusProxy` (`ZMNCBP` for short... I think?).
 * Composed of `ZmqNamedClientBusProxy` which derives from `ZmqNamedProxy`. In this case, `ZMNCBP` handles all the multiplexing complexity.
