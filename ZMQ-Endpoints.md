@@ -33,7 +33,7 @@ To connect a server to a bus, you use `ZmqNamedClientBus`.
 
 ## Bus Clients ##
 
-To connect a client to a bus, you use the infamously named `ZmqMultipleNamedClientBusProxy` (`ZMNCBP` for short... I think?).
+To connect a client to a bus, you use the infamously named `ZmqMultipleNamedClientBusProxy` (`ZMNCBP` for short... if you can call that short).
 * Composed of `ZmqNamedClientBusProxy` which derives from `ZmqNamedProxy`. In this case, `ZMNCBP` handles all the multiplexing complexity.
 * To send a message, use the `sendMessage` which takes the service name of the server as the first argument which will be used by the `ZMNCBP` to route the message to the right `ZmqNamedClientBusProxy`.
 * When receiving a message, the `messageHandler` callback will be triggered with the service name of the server as the first argument.
