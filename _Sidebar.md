@@ -38,6 +38,9 @@
 * [[Monitoring using graphite]]
     * [[Graphite Keys]]
 
+###Internals
+* [[ZMQ Endpoints]]
+
 ###Design Proposals
 * [[Filtering Framework Proposal]]
 * [[Sparse Matrix Filtering]]
