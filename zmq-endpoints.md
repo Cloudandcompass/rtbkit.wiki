@@ -1,4 +1,6 @@
-The ZMQ endpoint classes are a bit difficult to understand when you first dive into them. This page attempts to demystify the basic structure of these classes and which to use and how to use them. The explanation on this page are rather quick and dirty and should probably be expanded a bit in the future.
+The ZMQ endpoint classes are a bit difficult to understand when you first dive into them. This page attempts to demystify the basic structure of these classes and their interface. 
+
+Note that this page assumes a certain degree of proficiency with the service discovery mechanism and RTBKit in general. The article could be fleshed out a bit to explain various concepts a bit better.
 
 # Basics #
 
@@ -6,9 +8,8 @@ The ZMQ endpoint classes are a bit difficult to understand when you first dive i
 * If the class has `Named` in its name then that means that it uses zookeeper to discover services.
   * This means that you'll be dealing with service names and classes instead of ips.
   * I'll assume that we're dealing with this class of sockets from here on out.
-
-* To create a service aware server socket, you use `ZmqNamedEndpoint`.
-* To create a service aware client socket, you use `ZmqNamedProxy`.
+* To create a service-aware server socket, you use `ZmqNamedEndpoint`.
+* To create a service-aware client socket, you use `ZmqNamedProxy`.
   * Note that this socket will have a zmq identity set to the name of the service.
 
 # Bus #
