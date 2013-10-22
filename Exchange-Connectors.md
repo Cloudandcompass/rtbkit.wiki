@@ -1,4 +1,10 @@
-This page lists the exchange connectors that are currently available with the RTBKit distribution. Its goal is also to help RTBKit users to coordinate their efforts by registering their interest in a particular exchange. Users interested in developing a connector for a particular exchange should update this table with the appropriate information. Once a connector has been accepted for inclusion in the RTBKit distribution, its status will be updated accordingly.
+This page lists the exchange connectors that are currently available with the RTBKit distribution. Its goal is also to help RTBKit users to coordinate their efforts by registering their interest in a particular exchange. 
+
+Please **add your email to the **Community Interest**** column if you're interested by a specific connector. We'll notify you when it's made available. 
+
+If you are actually developing a connector for a particular exchange, **please update this table with the appropriate information**. 
+
+
 
 <table>
 <tr><th>Exchange</th><th>Status</th><th>Community Interest</th><th>Id</th></tr>
