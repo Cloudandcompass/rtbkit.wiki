@@ -4,7 +4,7 @@ Please **add your email to the Community Interest** column if you're interested 
 
 If you are actually developing a connector for a particular exchange, **please update this table with the appropriate information**. 
 
-
+For any questions or difficulty updating this page, please contact info[at]rtbkit.org
 
 <table>
 <tr><th>Exchange</th><th>Status</th><th>Community Interest</th><th>Id</th></tr>
