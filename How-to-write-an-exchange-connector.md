@@ -131,7 +131,7 @@ For example, the OpenRTB exchange connector lives in `libopenrtb_exchange.so`.
 Then, simply start the whole thing and specify a JSON configuration file. The actual configuration parameters are specific to the type of exchange and handled in the `configure` function of the `ExchangeConnector`. Here, we're simply relying on the existing configuration handling of the `HttpExchangeConnector` where those parameters are defined and documented. For example, this is where the number of worker threads is defined.
 
 ```
-./build/x86_64/bin/router_runner --exchange-configuration ./examples/router-config.json
+./build/x86_64/bin/router_runner --exchange-configuration=./examples/router-config.json
 ```
 
 And you're done.
