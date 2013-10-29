@@ -22,7 +22,7 @@ This is the central component of the RTB stack. It performs the following functi
 ## Master Banker
 This is the component that manages budgets associated with campaigns
 
-* Authorizes spend by given bidding agents
+* Authorizes spend given by bidding agents
 * Keeps track of budgets for each campaign
 * Tallies up the spend for each campaign
 
