@@ -8,7 +8,7 @@ There are three levels of setup:
 
 ## 1) Machine-level Setup
 
-**Important note: if you are using Amazon instances for this, please do not use a Micro instance, as it will have insufficient RAM to compile. Amazon Small instances should be sufficient.**
+**Important note: if you are using Amazon instances for this, please do not use a Micro instance, as it will have insufficient RAM to compile. Amazon Small instances should be sufficient to build RTBKit. To run RTBKit or its tests, you'll need at least a large instance**
 
 This step and the next one (user-level setup) can be skipped by launching an Amazon instance based on **ami-7b531a12** available in the **US East (N. Virginia)** region: the right packages are installed and the user-level setup has already been done for the _rtbkit_ user.
 
