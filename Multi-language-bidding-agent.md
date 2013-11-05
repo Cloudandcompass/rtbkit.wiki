@@ -22,11 +22,13 @@ Basically, a bidding agent performs the following operations.
 * identifies itself against a router
 * receive notifications from the router: bid requests, bid results, deliveries notification, error notifications. 
 * place bids against the router. 
+
 From this respect, it is an I/O automaton, exchanging (sending and receiving) messages with its environment:
 * receives a "proxy" message describing its running environment
 * sends a "config" message describing its performing context (configuration) to the router
 * receives notification messages: "bid-request", "bid-resut", "delivery", "error" from the router
 * sends "bid-response" to the router
+
 Each of these messages is captured either by a string or a collection of strings representing JSON objects, which along with the verbs of the interface, are described in [this piece of code](https://github.com/jsulmont/rtbkit/blob/lightweight_api/lwrtb/bidder.h).
 
 * 
