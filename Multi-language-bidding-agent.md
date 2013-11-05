@@ -14,7 +14,7 @@ Classically, every possible "exit" language (python, c#, java, ruby, ...) has so
 
 However, on from the software engineering perspective, this may imply result in as many specific sub-projects, as there are exit languages considered. This altogether make the case for considering third party softwares, such as [SWIG](http://www.swig.org), which we shall only consider as a solution thereafter. 
 
-## simplified C++ interface as a base: description. 
+## simplified C++ interface: description. 
 
 A simplified C++ interface, should capture whatever is needed for an agent to interact with a router, and nothing more, obviously letting aside matters related to implementation choices/necessities. It is also in our interest to keep the data types involved as closed as possible to C/C++ [primitive data types](http://en.wikipedia.org/wiki/Primitive_data_type) and [plain old data structures](http://en.wikipedia.org/wiki/Plain_old_data_structure). 
 Basically, a bidding agent performs the following operations.
@@ -27,8 +27,23 @@ From this respect, it is an I/O automaton, exchanging (sending and receiving) me
 * receives a "proxy" message describing its running environment
 * sends a "config" message describing its performing context (configuration) to the router
 * receives notification messages: "bid-request", "bid-resut", "delivery", "error" from the router
-* sends "bid-response" to the router
+* sends "bid-response" messages to the router
 
 Each of these messages is captured either by a string or a collection of strings representing JSON objects, which along with the verbs of the interface, are described in [this piece of code](https://github.com/jsulmont/rtbkit/blob/lightweight_api/lwrtb/bidder.h).
 
-* 
+## simplified C++ interface: asynchronous.
+
+The current C++ bidding agent is half asynchronous: it sends synchronously to the router, and receives asynchronously from the router (more precisely, it sends synchronously its bid-response to a local queue). Messages from the router are received via dedicated callbacks, also as described [here](https://github.com/jsulmont/rtbkit/blob/lightweight_api/lwrtb/bidder.h).
+
+## simplified C++ interface: swig file.
+
+Basically, SWIG a kind of pre-compiler, which takes a swig-file as an input, and generates whatever stubs are needed to build whatever software layer, in order to connect to the C/C++ code described by the swig-file, from the chosen exit language. Note that it is not a one way journey, as calls can originate from either the C/C++ or the exit language. Ideally, the swig file needs to be written only once for all the exit languages considered. 
+[Here is the swig file](https://github.com/jsulmont/rtbkit/blob/lightweight_api/lwrtb/lwrtb.i) used for our asynchronous lightweight RTBkit interface. 
+
+## simplified C++ interface: Cross language polymorphism. 
+
+Recent versions of SWIG provide for a feature called [cross language polymorphism](http://www.swig.org/Doc2.0/Python.html#Python_directors). This allows, in the exit language targeted, to override virtual member functions defined in C++. This of course, assumes that the exit language offers enough support for OO (unlike LUA, which does not support this feature).
+
+In our case, the simplified C++ interface defines one callback object per message type, each with a virtual method `call`. This call back object needs to be extended in the exit language and the extension needs to override the inherited `call` method.  The simplified C++ interface also exposes a `doBid` method, which can be called from the exit language (typically in the the `call` method of the extended `BidRequest`).
+
+ 
