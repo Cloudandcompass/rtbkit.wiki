@@ -49,4 +49,23 @@ In our case, the simplified C++ interface defines one callback object per messag
 A [pull request](https://github.com/rtbkit/rtbkit/pull/100) against master has been submitted, which contains the various bits needed in order to run the a python bidder written against the swig file discussed above. This [pull request](https://github.com/jeremybarnes/jml-build/pull/5) will also be needed; it contains minor changes needed to for swig to spit the corrects files.
 A quick python example for a python bidder working with our current demo stack can be found [here](https://github.com/jsulmont/rtbkit/blob/13ad7e7d00b8c427c2eed8b233220e947fe9aa40/examples/bidder.py).
 Note that the `%feature("pythonprepend")` are a syntactic sugar, allowing our Python users to pass a Python function, in lieu of a instance of the callback.
+Strictly speaking, a minimal swig file should be as following:
+
+```c++
+%module(directors="1") lwrtb
+%include "std_string.i"
+%include "std_vector.i"
+
+%{
+   #include "lwrtb/bidder.h"
+%}
+
+%feature("director")   BidRequestCb;
+%feature("director")   DeliveryCb;
+%feature("director")   BidResultCb;
+%feature("director")   ErrorCb;
+%feature("nodirector") Bidder;
+
+%include "bidder.h"
+```
  
