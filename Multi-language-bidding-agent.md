@@ -30,14 +30,14 @@ From this respect, it is an I/O automaton, exchanging (sending and receiving) me
 
 Each of these messages is captured either by a string or a collection of strings representing JSON objects, which along with the verbs of the interface, are described in [this piece of code](https://github.com/jsulmont/rtbkit/blob/lightweight_api/lwrtb/bidder.h).
 
-## simplified C++ interface: asynchronous approach.
+## simplified C++ interface: asynchronous.
 
 The current C++ bidding agent is half asynchronous: it sends synchronously to the router, and receives asynchronously from the router (more precisely, it sends synchronously its bid-response to a local queue, which are the processed asynchronously by the `MessageLoop`). Likewise, the first proposed simplified C++ interface is asynchronous: messages from the router are received via dedicated callbacks, also as described [here](https://github.com/jsulmont/rtbkit/blob/lightweight_api/lwrtb/bidder.h).
 
 ### swig file.
 
 Basically, SWIG a kind of pre-compiler, which takes a swig-file as an input, and generates whatever stubs are needed to build whatever software layer, in order to connect to the C/C++ code described by the swig-file, from the chosen exit language. Note that it is not a one way journey, as calls can originate from either the C/C++ or the exit language. Ideally, the swig file needs to be written only once for all the exit languages considered. 
-[Here is the swig file](https://github.com/jsulmont/rtbkit/blob/lightweight_api/lwrtb/lwrtb.i) used for our asynchronous lightweight RTBkit interface. 
+Here is [the swig file](https://github.com/jsulmont/rtbkit/blob/lightweight_api/lwrtb/lwrtb.i) used for our asynchronous lightweight RTBkit interface. 
 
 ### Cross language polymorphism. 
 
@@ -47,25 +47,9 @@ In our case, the simplified C++ interface defines one callback object per messag
 
 ### Example
 A [pull request](https://github.com/rtbkit/rtbkit/pull/100) against master has been submitted, which contains the various bits needed in order to run the a python bidder written against the swig file discussed above. This [pull request](https://github.com/jeremybarnes/jml-build/pull/5) will also be needed; it contains minor changes needed to for swig to spit the corrects files.
-A quick python example for a python bidder working with our current demo stack can be found [here](https://github.com/jsulmont/rtbkit/blob/13ad7e7d00b8c427c2eed8b233220e947fe9aa40/examples/bidder.py).
-Note that the `%feature("pythonprepend")` are a syntactic sugar, allowing our Python users to pass a Python function, in lieu of a instance of the callback.
-Strictly speaking, a minimal swig file should be as following:
+A quick python example for a python bidder working with our current demo stack can be found [here](https://github.com/jsulmont/rtbkit/blob/lightweight_api/examples/bidder.py).
 
-```c++
-%module(directors="1") lwrtb
-%include "std_string.i"
-%include "std_vector.i"
+Please note that, the only things you need in order to use the simplified C++ library, are one header file (lwrtb.h) and one shared object (libwrtb.so). The header only includes standards C++ files. The shared object doesn't require any other library but classic C and C++ runtime. Building an agent, does not require any building system, such as the one found in RTBkit.
+Further, all you need in order to build  another SWIG exit language, once swig installed on your box, is both the header and the library, along [with the swig file](https://github.com/jsulmont/rtbkit/blob/lightweight_api/examples/bidder.py).
 
-%{
-   #include "lwrtb/bidder.h"
-%}
-
-%feature("director")   BidRequestCb;
-%feature("director")   DeliveryCb;
-%feature("director")   BidResultCb;
-%feature("director")   ErrorCb;
-%feature("nodirector") Bidder;
-
-%include "bidder.h"
-```
- 
+## simplified C++ interface: synchronous.
