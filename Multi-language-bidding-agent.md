@@ -48,7 +48,11 @@ In our case, the simplified C++ interface defines one callback object per messag
 
 ### Example
 A [pull request](https://github.com/rtbkit/rtbkit/pull/100) against master has been submitted, which contains the various bits needed in order to run the a python bidder written against the swig file discussed above. This [pull request](https://github.com/jeremybarnes/jml-build/pull/5) will also be needed; it contains minor changes needed to for swig to spit the corrects files.
-A quick python example for a python bidder working with our current demo stack can be found [here](https://github.com/jsulmont/rtbkit/blob/lightweight_api/examples/bidder.py).
+A quick python example for a python bidder working with our current demo stack can be found [here](https://github.com/jsulmont/rtbkit/blob/lightweight_api/examples/bidder.py). 
+Once the build is done, all you have to do in order to run the example, is set your `PYTHONPATH` variable to wherever directory your build copied the binaries, and run:
+<pre>
+   python examples/bidder.py
+</pre>
 
 Please note that, the only things you need in order to use the simplified C++ library, are one header file (lwrtb.h) and one shared object (libwrtb.so). The header only includes standards C++ files. The shared object doesn't require any other library but classic C and C++ runtime. Building an agent, does not require any building system, such as the one found in RTBkit.
 Further, all you need in order to build  another SWIG exit language, once swig installed on your box, is both the header and the library, along [with the swig file](https://github.com/jsulmont/rtbkit/blob/lightweight_api/lwrtb/lwrtb.i).
@@ -69,8 +73,8 @@ The content of runme.java is:
 // just override one callback 
 public class runme 
 {
-    final static String agent_config = "... as in bidder.py ... ";
-    final static String proxy_config = "... as in bidder.py ... ";
+    final static String agent_config = "... as in examples/bidder.py ... ";
+    final static String proxy_config = "... as in examples/bidder.py ... ";
     static { System.loadLibrary("LWRTB"); }
     public static void main(String argv[]) 
     {
