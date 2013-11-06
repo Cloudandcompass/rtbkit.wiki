@@ -7,21 +7,22 @@ The RTBkit framework is a complex framework involving many advanced concepts, wh
 This remark also holds for the C++ level required in order to apprehend RTBkit: it should be possible to use the framework without having to be a medium to advanced C++ developer.
 
 ## need for a multi language bindings to the bidding agent. 
-If C++ is massively used in Finance, the advertisement business is somewhat tainted with web-related technologies, such as php or node-js (or even worse java). Another incentive to multi-language bindings, is the need to quickly roll out new strategies, would it only be for the sake of testing, as it is often the case in finance: trading strategies are often prototyped and tested in Python, R or Matlab, and only then converted to C++.
+If C++ is wildly  used in Finance, the advertisement business is somewhat tainted with web-related technologies, such as php or node-js etc. Another incentive to multi-language bindings, is the need to quickly roll out new bidding strategies, would it only be for the sake of testing/experimenting as it is often the case in finance: trading strategies are often prototyped and tested in Python, R or Matlab, and only then converted to C++.
 
 Classically, every possible "exit" language (python, c#, java, ruby, ...) has some kind of C (or even C++) native API, which makes it possible to go back and forth from the exit to C/C++. 
 
-However, from the software engineering perspective, this may imply result in as many specific sub-projects, as there are exit languages considered. This altogether make the case for considering third party softwares facilitating this task, such as [SWIG](http://www.swig.org), which we shall only consider as a solution thereafter. 
+However, from the software engineering perspective, this may result in as many specific sub-projects, as there are exit languages considered. This altogether make the case for considering third party softwares facilitating this task, such as [SWIG](http://www.swig.org), which we shall only consider as a solution thereafter. 
 
 ## simplified C++ interface: description. 
 
-A simplified C++ interface, should capture whatever is needed for an agent to interact with a router, and nothing more, letting obviously  aside matters related to implementation choices/necessities. It is also in our interest to keep the data types involved as close as possible to C/C++ [primitive data types](http://en.wikipedia.org/wiki/Primitive_data_type) and [plain old data structures](http://en.wikipedia.org/wiki/Plain_old_data_structure). 
+A simplified C++ interface, should capture whatever is needed for an agent to interact with a router, and nothing more, letting obviously  aside matters related to implementation choices/necessities, dependencies, and making as little assumptions as possible on the target computing environment. It is also in our interest to keep the data types involved as close as possible to C/C++ [primitive data types](http://en.wikipedia.org/wiki/Primitive_data_type) and [plain old data structures](http://en.wikipedia.org/wiki/Plain_old_data_structure). 
 
 Basically, a bidding agent performs the following operations.
+
 * "discovers" the various bits belonging to its performing environment. 
-* identifies itself against a router
+* identifies itself against a router, and specifies its subscription needs (interested in these bid requests only)
 * receive notifications from the router: bid requests, bid results, deliveries notification, error notifications. 
-* place bids against the router. 
+* occasionally place bids against the router. 
 
 From this respect, it is an I/O automaton, exchanging (sending and receiving) messages with its environment:
 * receives a "proxy" message describing its running environment
@@ -107,3 +108,6 @@ public class runme
 ```
 
 ## simplified C++ interface: synchronous.
+
+Alternatively a similar mechanism for a synchronous agent could be imagined, with [this gist](https://gist.github.com/jsulmont/5df02e8b438b04ec7cad) as an example. This approach is trivial, and utterly simple. The same swig file as used as above, would be used in order to roll an exit language out. 
+
