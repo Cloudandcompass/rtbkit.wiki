@@ -11,11 +11,12 @@ If C++ is massively used in Finance, the advertisement business is somewhat tain
 
 Classically, every possible "exit" language (python, c#, java, ruby, ...) has some kind of C (or even C++) native API, which makes it possible to go back and forth from the exit to C/C++. 
 
-However, on from the software engineering perspective, this may imply result in as many specific sub-projects, as there are exit languages considered. This altogether make the case for considering third party softwares, such as [SWIG](http://www.swig.org), which we shall only consider as a solution thereafter. 
+However, from the software engineering perspective, this may imply result in as many specific sub-projects, as there are exit languages considered. This altogether make the case for considering third party softwares facilitating this task, such as [SWIG](http://www.swig.org), which we shall only consider as a solution thereafter. 
 
 ## simplified C++ interface: description. 
 
-A simplified C++ interface, should capture whatever is needed for an agent to interact with a router, and nothing more, obviously letting aside matters related to implementation choices/necessities. It is also in our interest to keep the data types involved as closed as possible to C/C++ [primitive data types](http://en.wikipedia.org/wiki/Primitive_data_type) and [plain old data structures](http://en.wikipedia.org/wiki/Plain_old_data_structure). 
+A simplified C++ interface, should capture whatever is needed for an agent to interact with a router, and nothing more, letting obviously  aside matters related to implementation choices/necessities. It is also in our interest to keep the data types involved as close as possible to C/C++ [primitive data types](http://en.wikipedia.org/wiki/Primitive_data_type) and [plain old data structures](http://en.wikipedia.org/wiki/Plain_old_data_structure). 
+
 Basically, a bidding agent performs the following operations.
 * "discovers" the various bits belonging to its performing environment. 
 * identifies itself against a router
@@ -50,6 +51,6 @@ A [pull request](https://github.com/rtbkit/rtbkit/pull/100) against master has b
 A quick python example for a python bidder working with our current demo stack can be found [here](https://github.com/jsulmont/rtbkit/blob/lightweight_api/examples/bidder.py).
 
 Please note that, the only things you need in order to use the simplified C++ library, are one header file (lwrtb.h) and one shared object (libwrtb.so). The header only includes standards C++ files. The shared object doesn't require any other library but classic C and C++ runtime. Building an agent, does not require any building system, such as the one found in RTBkit.
-Further, all you need in order to build  another SWIG exit language, once swig installed on your box, is both the header and the library, along [with the swig file](https://github.com/jsulmont/rtbkit/blob/lightweight_api/examples/bidder.py).
+Further, all you need in order to build  another SWIG exit language, once swig installed on your box, is both the header and the library, along [with the swig file](https://github.com/jsulmont/rtbkit/blob/lightweight_api/lwrtb/lwrtb.i).
 
 ## simplified C++ interface: synchronous.
