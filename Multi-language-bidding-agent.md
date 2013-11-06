@@ -53,4 +53,15 @@ A quick python example for a python bidder working with our current demo stack c
 Please note that, the only things you need in order to use the simplified C++ library, are one header file (lwrtb.h) and one shared object (libwrtb.so). The header only includes standards C++ files. The shared object doesn't require any other library but classic C and C++ runtime. Building an agent, does not require any building system, such as the one found in RTBkit.
 Further, all you need in order to build  another SWIG exit language, once swig installed on your box, is both the header and the library, along [with the swig file](https://github.com/jsulmont/rtbkit/blob/lightweight_api/lwrtb/lwrtb.i).
 
+On the author's machine, building a similar example using Java, typically takes the following steps:
+
+<pre>
+swig -java -c++ lwrtb.i
+g++ -pthread -std=c++11 -I /usr/local/jdk1.7.0_45/include -I /usr/local/jdk1.7.0_45/include/linux -fPIC -I.. -g -c lwrtb_wrap.cxx
+g++ -pthread -std=c++11 -shared -o libLWRTB.so lwrtb_wrap.o ./liblwrtb.so
+/usr/local/jdk1.7.0_45/bin/javac *.java
+/usr/local/jdk1.7.0_45/bin/java -Djava.library.path=. runme
+</pre>
+
+
 ## simplified C++ interface: synchronous.
