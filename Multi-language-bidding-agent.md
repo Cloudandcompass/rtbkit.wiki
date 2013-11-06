@@ -63,5 +63,43 @@ g++ -pthread -std=c++11 -shared -o libLWRTB.so lwrtb_wrap.o ./liblwrtb.so
 /usr/local/jdk1.7.0_45/bin/java -Djava.library.path=. runme
 </pre>
 
+The content of runme.java is:
+```c++
+// quick and dirty java POC
+// just override one callback 
+public class runme 
+{
+    final static String agent_config = "{\"lossFormat\":\"lightweight\",\"winFormat\":\"full\",\"test\":false,\"minTimeAvailableMs\":5,\"account\":[\"hello\",\"world\"],\"bidProbability\":0.1000000014901161,\"creatives\":[{\"format\":\"728x90\",\"id\":2,\"name\":\"LeaderBoard\"},{\"format\":\"160x600\",\"id\":0,\"name\":\"LeaderBoard\"},{\"format\":\"300x250\",\"id\":1,\"name\":\"BigBox\"}],\"errorFormat\":\"lightweight\",\"externalId\":0}";
+    final static String proxy_config = "{\"installation\":\"rtb-test\",\"location\":\"mtl\",\"zookeeper-uri\":\"localhost:2181\",\"portRanges\":{\"logs\":[16000,17000],\"router\":[17000,18000],\"augmentors\":[18000,19000],\"configuration\":[19000,20000],\"postAuctionLoop\":[20000,21000],\"postAuctionLoopAgents\":[21000,22000],\"banker.zmq\":[22000,23000],\"banker.http\":9985,\"agentConfiguration.zmq\":[23000,24000],\"agentConfiguration.http\":9986,\"monitor.zmq\":[24000,25000],\"monitor.http\":9987,\"adServer.logger\":[25000,26000]}}";
+    static { System.loadLibrary("LWRTB"); }
+    public static void main(String argv[]) 
+    {
+	class MyBRcb extends BidRequestCb
+	{
+	    public void call(Bidder arg0, double ts, 
+                         String id, String br, 
+                         String bids, double timeleft, 
+                         String augs, String wcm) 
+        {
+		   System.out.println("MyBRcn::call "+ts+" " + id + " " + bids);
+	    }
+	}
+	System.out.println("hello");
+	Bidder bob = new Bidder("bob", proxy_config);
+	BidRequestCb br_cb = new MyBRcb();
+	DeliveryCb dv_cb = new DeliveryCb();
+	ErrorCb er_cb = new ErrorCb();
+	BidResultCb res_cb = new BidResultCb();
+	bob.setBidRequestCb (br_cb);
+	bob.setDeliveryCb (dv_cb);
+	bob.setErrorCb (er_cb);
+	bob.setBidResultCb (res_cb);
+	bob.init();
+	bob.doConfig (agent_config);
+	bob.start(true);
+    }
+}
+
+```
 
 ## simplified C++ interface: synchronous.
