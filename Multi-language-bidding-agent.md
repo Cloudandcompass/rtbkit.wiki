@@ -49,8 +49,9 @@ In our case, the simplified C++ interface defines one callback object per messag
 ### Example
 A [pull request](https://github.com/rtbkit/rtbkit/pull/100) against master has been submitted, which contains the various bits needed in order to run the a python bidder written against the swig file discussed above. This [pull request](https://github.com/jeremybarnes/jml-build/pull/5) will also be needed; it contains minor changes needed to for swig to spit the corrects files.
 A quick python example for a python bidder working with our current demo stack can be found [here](https://github.com/jsulmont/rtbkit/blob/lightweight_api/examples/bidder.py). 
-Once the build is done, all you have to do in order to run the example, is set your `PYTHONPATH` variable to wherever directory your build copied the binaries, and run:
+Once the build is done, all you have to do in order to run the example, is:
 <pre>
+   export PYTHONPATH=`pwd`/build/x86_64/bin
    python examples/bidder.py
 </pre>
 
