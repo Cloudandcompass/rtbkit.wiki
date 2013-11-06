@@ -111,3 +111,11 @@ public class runme
 
 Alternatively a similar mechanism for a synchronous agent could be imagined, with [this gist](https://gist.github.com/jsulmont/5df02e8b438b04ec7cad) as an example. This approach is trivial, and utterly simple. The same swig file as used as above, would be used in order to roll an exit language out. 
 
+One word about flow control, which as always is of importance when it comes to synchronous components. The header
+
+## conclusion
+
+* We have tried to make the case for a simplified C++ interface to RTBkit's bidding agent, to be used as a base for building SWIG exit languages.
+* We have presented two versions of it, one asynchronous and one synchronous. 
+* We have implemented the asynchronous version (submitted relevant PR) and presented the swig part, along with Python and Java examples. 
+* We have shown (as learned from past experience) that the simpler the C/C++ to be swigified, the more straight forward and efficient the SWIG approach. 
