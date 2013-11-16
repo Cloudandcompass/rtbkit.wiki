@@ -66,6 +66,10 @@ PATH=/home/rtbkit/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/s
 PKG_CONFIG_PATH=/home/rtbkit/local/lib/pkgconfig/:/home/rtbkit/local/lib/pkg-config/
 </pre>
 
+Since Ubuntu 9.04 Jaunty Jackalope, LD_LIBRARY_PATH cannot be set in $HOME/.profile, /etc/profile, nor /etc/environment files. You may use /etc/ld.so.conf.d/*.conf configuration files.  
+
+Or, add LD_LIBRARY_PATH in the ~/.profile as the above.  Open /etc/X11/Xsession.options, change the code of use-ssh-agent to no-use-ssh-agent, then log out and in.
+
 ### platform-deps
 
 You'll need to install a bunch of dependencies which are wrapped up in the [Datacratic platform-deps repo](https://github.com/datacratic/platform-deps):
