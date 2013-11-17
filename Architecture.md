@@ -64,8 +64,8 @@ An exchange connector is an exchange-specific C++ component that lives inside th
 ## Bidding Agent
 
 * Subscribes to a filtered stream of bid requests from the router
-* Calculate a bid price and priority for each one
-* Implement a bidding strategy
+* Calculates the bidding price and priority for each bid
+* Implements a bidding strategy
 
 
 ## Logger
