@@ -34,7 +34,7 @@ A more lengthy description of accounts can be found in the [banker's documentati
     config.creatives.push_back(Creative(728, 90,  "LeaderBoard"));
 ```
 
-This bit sets up the format of the creatives that our agent is interested to bid on. Any bid requests that doesn't contain at least one spot that fits one of these impression formats will be filtered out by the router and will never make it to our bidding agent. Less work for us, woo!
+This bit sets up the format of the creatives that our agent is interested in bidding on. Any bid requests that don't contain at least one spot that fits one of these impression formats will be filtered out by the router and will never make it to our bidding agent. Less work for us, woo!
 
 In addition to this mandatory filter, there are several other optional filters that can be specified in the agent's configuration:
 * hosts and urls
