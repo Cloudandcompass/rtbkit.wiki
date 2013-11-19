@@ -81,7 +81,7 @@ $ git submodule update --init
 $ make all
 </pre>
 
-If you have trouble compiling these dependencies, you may find some help in the [platform-deps README](https://github.com/datacratic/platform-deps/blob/master/README.md). One known issue is that it takes a fair bit of memory to compile these dependencies depending on how much parallelization you use with `make`. Another known issue is the use of sse4.2 instructions when building cityhash which can sometimes result in illegal instructions being raised when used on migrated VMs.
+If you have troubles compiling these dependencies, you may find some help in the [platform-deps README](https://github.com/datacratic/platform-deps/blob/master/README.md). One known issue is that it takes a fair bit of memory to compile these dependencies depending on how much parallelization you use with `make`. Another known issue is the use of sse4.2 instructions when building cityhash which can sometimes result in illegal instructions being raised when used on migrated VMs.
 
 Note that in an initial build and you should **not** use the `-jX` option. Even if this takes quite a bit of time, the different submodules need to be compiled in sequence.
 
