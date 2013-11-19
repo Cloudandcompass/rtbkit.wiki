@@ -19,6 +19,7 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <tr><td>SpotXchange</td><td>In demand</td><td>2</td><td></td></tr>
 <tr><td>Nexage</td><td>In demand</td><td>2</td><td></td></tr>
 <tr><td>Mopub</td><td>In demand</td><td>2</td><td></td></tr>
+<tr><td>OpenX</td><td>In demand</td><td>1</td><td></td></tr>
 </table>
 
 #Naming
