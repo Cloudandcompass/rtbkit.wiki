@@ -20,7 +20,7 @@ For reference in the rest of this section, here is a sample JSON-ified agent con
 		{"id": 1, "width": 300, "height": 250}, 
 		{"id": 2, "width": 160, "height": 600} 
 	],
-	"languageFilter": { "include" : ["en"], "exclude": [] },
+	"languageFilter": { "include" : ["en", "fr"], "exclude": ["es","de"] },
 	"segmentFilter": {
 		"sample1": { "include" : [], "exclude": ["bad"] },
 		"sample2": { "include" : ["good"], "exclude": [] },
@@ -41,7 +41,31 @@ For reference in the rest of this section, here is a sample JSON-ified agent con
 
 The RTBkit core receives, via its Exchange Connector, a stream of bid requests. Each Agent, via its configuration message, informs the Core about which subset of the bid request stream it would like the Core to relay. Every time the Router receives a bid request from an Exchange Connector, it goes through its matching logic to figure out which Agents it should relay the request to. The matching looks at the following chunks of the agent configuration: bid probability, creatives, static filters, augmenter filters and dynamic filters.
 
-As a general note, the filters are all ANDed together: a bid request must pass all of the filters to be relayed to the Agent. For the `include`/`exclude` pairs, the logic is: the bid request passes if it matches any of the values in the `include` list and none of the values in the `exclude` list.
+As a general note, a bid request must pass *all* of the filters to be relayed to the Agent. For the filters defined as `include`/`exclude` pairs, the logic is: the bid request passes the filter if it matches *any* of the values in the `include` list and *none* of the values in the `exclude` list.
+
+For example, for the configuration above, there are 4 filters: `languageFilter`, `segmentFilter.sample1`,  `segmentFilter.sample1`, and `augmentations.freq-rec.filter`, and a bid request must pass all of these filters to be relayed to the Agent. The filters are all `include`/`exclude` pairs, so they follow the any/none logic above. The bid request therefore passes if:
+ 
+<pre>
+all(
+  any(
+    'en' in bidRequest.languages, 
+    'fr' in bidRequest.languages
+  ), 
+  none(
+    'es' in bidRequest.languages, 
+    'de' in bidRequest.languages
+  ), 
+  none(
+    'bad' in bidRequest.segments.sample1
+  ), 
+  any(
+    'good' in bidRequest.segments.sample2
+  ), 
+  none(
+    'too-many' in bidRequest.augmentations.freq-rec.tags 
+  )
+)
+</pre>
 
 ###Creatives
 
@@ -95,7 +119,7 @@ RTBkit defines hardcoded filters for the following fields in the bid request obj
 * position relative to the page's fold
 * hour of the week
 
-In the example above, the Agent will only receive bid requests if the language field is set to `en`.
+In the example above, the Agent will only receive bid requests if the language field contains `en` or `fr` and does not contain either `es` or `de`.
 
 ####Segment Filters
 
