@@ -43,7 +43,7 @@ The RTBkit core receives, via its Exchange Connector, a stream of bid requests. 
 
 As a general note, a bid request must pass *all* of the filters to be relayed to the Agent. For the filters defined as `include`/`exclude` pairs, the logic is: the bid request passes the filter if it matches *any* of the values in the `include` list and *none* of the values in the `exclude` list.
 
-For example, for the configuration above, there are 4 filters: `languageFilter`, `segmentFilter.sample1`,  `segmentFilter.sample1`, and `augmentations.freq-rec.filter`, and a bid request must pass all of these filters to be relayed to the Agent. The filters are all `include`/`exclude` pairs, so they follow the any/none logic above. The bid request therefore passes if:
+For example, for the configuration above, there are 4 filters (not including creative matching, which is covered below): `languageFilter`, `segmentFilter.sample1`,  `segmentFilter.sample1`, and `augmentations.freq-rec.filter`, and a bid request must pass all of these filters to be relayed to the Agent. The filters are all `include`/`exclude` pairs, so they follow the any/none logic above. The bid request therefore passes if:
  
 <pre>
 all(
