@@ -49,7 +49,7 @@ For example, for the configuration above, there are 4 filters (not including cre
 <pre>
 all(
   any(
-    'en' in bidRequest.languages
+    'en' in bidRequest.language
   ), 
   none(
     'bad' in bidRequest.segments.sample1
