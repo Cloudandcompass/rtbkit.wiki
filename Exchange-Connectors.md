@@ -13,7 +13,7 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <tr><td>GumGum</td><td>Available</td><td></td><td>gumgum</td></tr>
 
 <tr><td>Google AdX</td><td>Available</td><td></td><td>adx</td></tr>
-<tr><td>AppNexus</td><td>In development by modality@gmail.com </td><td></td><td>appnexus</td></tr><tr><td>Rightmedia</td><td>In development by gabrielbursztyn@hotmail.com </td><td></td><td>RMX</td></tr>
+<tr><td>AppNexus</td><td>In development by modality@gmail.com </td><td></td><td>appnexus</td></tr><tr><td>Rightmedia</td><td>In development by gabriel.bursztyn@gmail.com </td><td></td><td>RMX</td></tr>
 <tr><td>Zenovia Digital Exchange</td><td>In development by dringdahl@zenoviaexchange.com</td><td>   </td><td></td></tr>
 <tr><td>Facebook</td><td>In development</td><td></td><td>fbx</td></tr>
 <tr><td>SpotXchange</td><td>In demand</td><td>2</td><td></td></tr>
