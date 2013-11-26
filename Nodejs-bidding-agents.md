@@ -70,41 +70,50 @@ The router couldn't parse something that was sent from the bidding agent.  A des
 
 These methods are called in response to a doBid() method.  The router guarantees that exactly one of these callbacks will be called for every time that doBid() is called for a valid router.
 
-`onWin("WIN", timestamp, confidence, auctionId, spotNum, secondPrice, bidRequest, ourBid, accountInfo, metadata, augmentations, uids)`
+    onWin("WIN", timestamp, confidence, auctionId, spotNum, secondPrice, bidRequest,
+          ourBid, accountInfo, metadata, augmentations, uids)
 
 The auction was won.  The SecondPrice field contains the win price.
 
-`onLoss("LOSS", timestamp, confidence, auctionId, spotNum, secondPrice, bidRequest, ourBid, accountInfo, metadata, augmentations, uids)`
+    onLoss("LOSS", timestamp, confidence, auctionId, spotNum, secondPrice, bidRequest,
+           ourBid, accountInfo, metadata, augmentations, uids)
 
 The auction was not won by this agent.
 
-`onNoBudget("NOBUDGET", timestamp, confidence, auctionId, spotNum, secondPrice, bidRequest, ourBid, accountInfo, metadata, augmentations, uids)`
+    onNoBudget("NOBUDGET", timestamp, confidence, auctionId, spotNum, secondPrice,
+               bidRequest, ourBid, accountInfo, metadata, augmentations, uids)
 
 There was not sufficient budget available for the bidding agent to bid the price it chose.
 
-`onTooLate("TOOLATE", timestamp, confidence, auctionId, spotNum, secondPrice, bidRequest, ourBid, accountInfo, metadata, augmentations, uids)`
+    onTooLate("TOOLATE", timestamp, confidence, auctionId, spotNum, secondPrice,
+              bidRequest, ourBid, accountInfo, metadata, augmentations, uids)
 
 The router received this bid after the bid response had already been sent back to the exchange.
 
-`onInvalidBid("INVALIDBID", timestamp, confidence, auctionId, spotNum, secondPrice, bidRequest, ourBid, accountInfo, metadata, augmentations, uids)`
+    onInvalidBid("INVALIDBID", timestamp, confidence, auctionId, spotNum, secondPrice,
+                 bidRequest, ourBid, accountInfo, metadata, augmentations, uids)
 
 The router received an invalid bid from the bidding agent.
 
-`onDroppedBid("DROPPEDBID", timestamp, confidence, auctionId, spotNum, secondPrice, bidRequest, ourBid, accountInfo, metadata, augmentations, uids)`
+    onDroppedBid("DROPPEDBID", timestamp, confidence, auctionId, spotNum, secondPrice,
+                 bidRequest, ourBid, accountInfo, metadata, augmentations, uids)
 
 The auction dropped this bid.  Normally this is because the auctionId is unknown or the bid was delayed for so long that the router has erased it from its internal storage.
 
 ## Delivery Methods
 
-`onImpression(timestamp, auctionId, spotId, spotIndex, bidRequest, bidMeta, winMeta, impressionMeta, clickMeta, augmentations, visits)`
+    onImpression(timestamp, auctionId, spotId, spotIndex, bidRequest, bidMeta, winMeta,
+                 impressionMeta, clickMeta, augmentations, visits)
 
 This is called once the ad server notifies that an impression was served for the given auction.  Depending upon the exchange, the information here may or may not be the same as that in the win.
 
-`onClick(timestamp, auctionId, spotId, spotIndex, bidRequest, bidMeta, winMeta, impressionMeta, clickMeta, augmentations, visits)`
+    onClick(timestamp, auctionId, spotId, spotIndex, bidRequest, bidMeta, winMeta,
+            impressionMeta, clickMeta, augmentations, visits)
 
 A click was received for the given auction.
 
 
-`onVisit(timestamp, auctionId, spotId, spotIndex, bidRequest, bidMeta, winMeta, impressionMeta, clickMeta, augmentations, visits)`
+    onVisit(timestamp, auctionId, spotId, spotIndex, bidRequest, bidMeta, winMeta,
+            impressionMeta, clickMeta, augmentations, visits)
 
 A visit was received to a site that was pixeled as a post-conversion event for a user to whom an impression was shown in the last hour.
