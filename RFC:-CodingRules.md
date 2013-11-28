@@ -1,11 +1,30 @@
 # Formating 
 
+## General rules
 * No tabs;
 * cols <= 79;
 * private member ends with an underscore;
 * formatting should always be consistent with existing code;
 * …
 
+## Filenames
+
+File names must be meaning full and written in [snake case](http://en.wikipedia.org/wiki/Snake_case).
+
+## File header
+
+Here is an example:
+```c++
+/* creative_configuration.h                           -*- C++ -*-
+   Thomas Sanchez, 18 October 2013
+   Copyright (c) 2013 mbr targeting GmbH.  All rights reserved.
+   One little description here.
+*/
+```
+
+The header must be present in the header and source files.
+
+## Clang format
 Here is an example of clang-format configuration file.
 
 ```yaml
