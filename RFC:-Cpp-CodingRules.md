@@ -2,7 +2,7 @@
 
 ## General rules
 
-### Formatting should always be consistent with existing code;
+#### Formatting should always be consistent with existing code.
 
 * No tabs;
 * cols <= 79;
