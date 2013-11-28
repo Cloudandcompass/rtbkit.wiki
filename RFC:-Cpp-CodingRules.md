@@ -5,6 +5,7 @@
 * cols <= 79;
 * private member ends with an underscore;
 * formatting should always be consistent with existing code;
+* file extension: use the one in the current project: `cc` and `h` for rtbkit;
 * …
 
 ## Includes
