@@ -24,6 +24,23 @@ Here is an example:
 
 The header must be present in the header and source files.
 
+## About using
+
+`using namespace XXX;`
+MUST NEVER occur in any header. It should be avoided as possible in implementation file.
+
+Prefer `using namespace::class;`
+
+The rule of thumb is still to avoid it.
+
+## C++ Standard
+
+The C++11 standard is used and then should be used as often as possible.
+
+## External libraries
+
+Boost is widely used in RTBKIT and can be used. If something exist in Boost and the STL, the STL implementation should be preferred.
+
 ## Clang format
 Here is an example of clang-format configuration file.
 
