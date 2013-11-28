@@ -59,7 +59,9 @@ When defining a type or a member function/method/function, the brace can be on t
 
 ## Filenames
 
-File names must be meaningful and written in [snake case](http://en.wikipedia.org/wiki/Snake_case).
+File names must be meaningful and written in [snake case](http://en.wikipedia.org/wiki/Snake_case).\
+Usually 1 file by class. The file name should be the class in it as possible.
+Only one public class must be defined by header/source file pair.
 
 ## File header
 
