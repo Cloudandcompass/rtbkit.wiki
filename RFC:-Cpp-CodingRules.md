@@ -17,7 +17,6 @@ Always UPPERCASE and as short as possible.
 namespace TEST {
 struct T
 {
-
     int test() const
     {
         if () {
