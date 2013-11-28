@@ -7,6 +7,32 @@
 * formatting should always be consistent with existing code;
 * …
 
+## Namespaces
+
+Always UPPERCASE and as short as possible.
+
+## Braces
+
+```c++
+namespace TEST {
+struct T
+{
+
+    int test() const
+    {
+        if () {
+        } else if () {
+        } else {
+        }
+    }
+};
+
+} // namespace TEST
+```
+
+Braces must always be present.
+When defining a type or a member function/method/function, the brace can be on the same line.
+
 ## Filenames
 
 File names must be meaningful and written in [snake case](http://en.wikipedia.org/wiki/Snake_case).
