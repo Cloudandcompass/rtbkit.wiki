@@ -137,3 +137,11 @@ SpaceAfterControlStatementKeyword: true
 SpaceBeforeAssignmentOperators: true
 ...
 ```
+
+# References
+
+* http://www.parashift.com/c++-faq/
+* http://www.cplusplus.com/reference/
+* http://isocpp.org/
+* And of course the standard, http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2012/n3485.pdf
+This is not the current C++11 standard but since it is not free, you must find it on your own quite easily.
