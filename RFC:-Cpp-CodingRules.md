@@ -7,6 +7,23 @@
 * formatting should always be consistent with existing code;
 * …
 
+## Includes
+
+* Include what you use;
+* Forward declare what you can;
+```C++
+#include <system>
+#include <iostream>
+
+#include <third-part-library>
+#include <boost/whatever.hpp>
+
+#include "project/specific/header"
+#include "rtbkit/core/router.hh"
+
+#include "current_header_for_implementation"
+```
+
 ## Namespaces
 
 Always UPPERCASE and as short as possible.
