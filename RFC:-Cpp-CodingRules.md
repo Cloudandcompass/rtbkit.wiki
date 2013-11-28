@@ -15,6 +15,8 @@
 * Include what you use;
 * Forward declare what you can;
 ```C++
+#include "current_header_for_implementation"
+
 #include <system>
 #include <iostream>
 
@@ -24,7 +26,6 @@
 #include "project/specific/header"
 #include "rtbkit/core/router.hh"
 
-#include "current_header_for_implementation"
 ```
 
 ## Namespaces
