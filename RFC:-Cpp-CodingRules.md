@@ -14,7 +14,7 @@
 
 * Include what you use;
 * Forward declare what you can;
-```C++
+```cpp
 #include "current_header_for_implementation"
 
 #include <system>
@@ -34,7 +34,7 @@ Always UPPERCASE and as short as possible.
 
 ## Braces
 
-```c++
+```cpp
 namespace TEST {
 struct T
 {
@@ -79,12 +79,9 @@ The header must be present in the header and source files.
 
 ## About using
 
-`using namespace XXX;`
-MUST NEVER occur in any header. It should be avoided as possible in implementation file.
-
-Prefer `using namespace::class;`
-
-The rule of thumb is still to avoid it.
+*`using namespace XXX;` MUST NEVER occur in any header. It should be avoided as possible in implementation file.
+* Prefer `using namespace::class;`
+* The rule of thumb is still to avoid it.
 
 ## C++ Standard
 
