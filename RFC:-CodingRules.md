@@ -9,7 +9,7 @@
 
 ## Filenames
 
-File names must be meaning full and written in [snake case](http://en.wikipedia.org/wiki/Snake_case).
+File names must be meaningful and written in [snake case](http://en.wikipedia.org/wiki/Snake_case).
 
 ## File header
 
