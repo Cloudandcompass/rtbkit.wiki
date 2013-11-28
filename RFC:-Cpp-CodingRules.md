@@ -32,6 +32,11 @@ struct T
 Braces must always be present.
 When defining a type or a member function/method/function, the brace can be on the same line.
 
+## New Lines
+
+* 1 empty line at most;
+* use line to separate logical blocks;
+
 ## Filenames
 
 File names must be meaningful and written in [snake case](http://en.wikipedia.org/wiki/Snake_case).
