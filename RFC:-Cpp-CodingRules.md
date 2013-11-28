@@ -67,7 +67,7 @@ When defining a type or a member function/method/function, the brace can be on t
 ## File header
 
 Here is an example:
-```c++
+```cpp
 /* creative_configuration.h                           -*- C++ -*-
    Thomas Sanchez, 18 October 2013
    Copyright (c) 2013 mbr targeting GmbH.  All rights reserved.
@@ -79,7 +79,7 @@ The header must be present in the header and source files.
 
 ## About using
 
-*`using namespace XXX;` MUST NEVER occur in any header. It should be avoided as possible in implementation file.
+* `using namespace XXX;` MUST NEVER occur in any header. It should be avoided as possible in implementation file.
 * Prefer `using namespace::class;`
 * The rule of thumb is still to avoid it.
 
