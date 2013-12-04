@@ -15,14 +15,14 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <tr><td>Google AdX</td><td>Available(4)</td><td></td><td>adx</td></tr>
 <tr><td>AppNexus</td><td>Available(3) </td><td></td><td>appnexus</td></tr><tr><td>Rightmedia</td><td>In development by gabriel.bursztyn@gmail.com </td><td></td><td>rmx</td></tr>
 <tr><td>Zenovia Digital Exchange</td><td>In development by dringdahl@zenoviaexchange.com</td><td>   </td><td></td></tr>
-<tr><td>Facebook</td><td>2</td><td></td><td>fbx</td></tr>
+<tr><td>Facebook</td><td> Available(2)</td><td></td><td>fbx</td></tr>
 <tr><td>SpotXchange</td><td>In demand</td><td>2</td><td></td></tr>
 <tr><td>Nexage</td><td>In demand</td><td>2</td><td></td></tr>
 <tr><td>Mopub</td><td>In demand</td><td>3</td><td></td></tr>
 <tr><td>OpenX</td><td>In demand</td><td>2</td><td></td></tr>
 </table>
 
-#Status
+##Status
 We use the following grading system for the level of support for various exchanges
 
 1. Built to specification - the exchange connector has been built to the specification provided by the exchange
