@@ -9,18 +9,26 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <table>
 <tr><th>Exchange</th><th>Status</th><th>Community Interest</th><th>Id</th></tr>
 <tr><td>Generic OpenRTB</td><td>Available</td><td></td><td>openrtb</td></tr>
-<tr><td>Rubicon</td><td>Available</td><td></td><td>rubicon</td></tr>
-<tr><td>GumGum</td><td>Available</td><td></td><td>gumgum</td></tr>
+<tr><td>Rubicon</td><td>Available(3)</td><td></td><td>rubicon</td></tr>
+<tr><td>GumGum</td><td>Available<(3)/td><td></td><td>gumgum</td></tr>
 
-<tr><td>Google AdX</td><td>Available</td><td></td><td>adx</td></tr>
-<tr><td>AppNexus</td><td>In development by modality@gmail.com </td><td></td><td>appnexus</td></tr><tr><td>Rightmedia</td><td>In development by gabriel.bursztyn@gmail.com </td><td></td><td>rmx</td></tr>
+<tr><td>Google AdX</td><td>Available(4)</td><td></td><td>adx</td></tr>
+<tr><td>AppNexus</td><td>Available(3) </td><td></td><td>appnexus</td></tr><tr><td>Rightmedia</td><td>In development by gabriel.bursztyn@gmail.com </td><td></td><td>rmx</td></tr>
 <tr><td>Zenovia Digital Exchange</td><td>In development by dringdahl@zenoviaexchange.com</td><td>   </td><td></td></tr>
-<tr><td>Facebook</td><td>In development</td><td></td><td>fbx</td></tr>
+<tr><td>Facebook</td><td>2</td><td></td><td>fbx</td></tr>
 <tr><td>SpotXchange</td><td>In demand</td><td>2</td><td></td></tr>
 <tr><td>Nexage</td><td>In demand</td><td>2</td><td></td></tr>
 <tr><td>Mopub</td><td>In demand</td><td>3</td><td></td></tr>
 <tr><td>OpenX</td><td>In demand</td><td>2</td><td></td></tr>
 </table>
+
+#Status
+We use the following grading system for the level of support for various exchanges
+
+1. Built to specification - the exchange connector has been built to the specification provided by the exchange
+1. Bid requests parsed - the exchange connector has been tested with bid request samples provided by the exchange
+1. Response tested - the exchange connector has been tested to send a response back to an exchange
+1. In production - the exchange connector has been tested and deployed in a production environment
 
 #Naming
 
