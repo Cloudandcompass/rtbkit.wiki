@@ -56,6 +56,9 @@ export LD_LIBRARY_PATH="$HOME/local/lib:$LD_LIBRARY_PATH"
 export PKG_CONFIG_PATH="$HOME/local/lib/pkgconfig/:$HOME/local/lib/pkg-config/"
 </pre>
 
+<pre>
+$ source ~/.profile
+</pre>
 To see if your environment is properly setup, log out and then in, and make sure you get an output similar to this:
 
 <pre>
