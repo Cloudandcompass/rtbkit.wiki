@@ -9,7 +9,7 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <table>
 <tr><th>Exchange</th><th>Status</th><th>Community Interest</th><th>Id</th></tr>
 <tr><td>Generic OpenRTB</td><td>Available</td><td></td><td>openrtb</td></tr>
-<tr><td>Rubicon</td><td>Available(3)</td><td></td><td>rubicon</td></tr>
+<tr><td>Rubicon</td><td>Available(4)</td><td></td><td>rubicon</td></tr>
 <tr><td>GumGum</td><td>Available<(3)/td><td></td><td>gumgum</td></tr>
 
 <tr><td>Google AdX</td><td>Available(4)</td><td></td><td>adx</td></tr>
