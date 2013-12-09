@@ -16,10 +16,18 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <tr><td>AppNexus</td><td>Available(3) </td><td></td><td>appnexus</td></tr><tr><td>Rightmedia</td><td>In development by gabriel.bursztyn@gmail.com </td><td></td><td>rmx</td></tr>
 <tr><td>Zenovia Digital Exchange</td><td>In development by dringdahl@zenoviaexchange.com</td><td>   </td><td></td></tr>
 <tr><td>Facebook</td><td> Available(2)</td><td></td><td>fbx</td></tr>
-<tr><td>SpotXchange</td><td>In demand</td><td>2</td><td></td></tr>
-<tr><td>Nexage</td><td>In demand</td><td>2</td><td></td></tr>
-<tr><td>Mopub</td><td>In demand</td><td>3</td><td></td></tr>
-<tr><td>OpenX</td><td>In demand</td><td>2</td><td></td></tr>
+<tr><td>Pubmatic</td><td>In demand</td><td>7</td><td></td></tr>
+<tr><td>OpenX</td><td>In demand</td><td>14</td><td></td></tr>
+<tr><td>AOL Marketplace</td><td>In demand</td><td>5</td><td></td></tr>
+<tr><td>CasaleX</td><td>In demand</td><td>2</td><td></td></tr>
+<tr><td>adap.tv</td><td>In demand</td><td>4</td><td></td></tr>
+<tr><td>BRX</td><td>In demand</td><td>3</td><td></td></tr>
+<tr><td>SpotXchange</td><td>In demand</td><td>4</td><td></td></tr>
+<tr><td>Nexage</td><td>In demand</td><td>6</td><td></td></tr>
+<tr><td>Mopub</td><td>In demand</td><td>12</td><td></td></tr>
+
+
+
 </table>
 
 ##Status
