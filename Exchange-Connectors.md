@@ -7,7 +7,7 @@ If you are actually developing a connector for a particular exchange, **please u
 For any questions or difficulty updating this page, please contact info@rtbkit.org
 
 <table>
-<tr><th>Exchange</th><th>Status</th><th>Community Interest</th><th>Id</th></tr>
+<tr><th>Exchange</th><th>Status*</th><th>Community Interest</th><th>Id</th></tr>
 <tr><td>Generic OpenRTB</td><td>Available</td><td></td><td>openrtb</td></tr>
 <tr><td>Rubicon</td><td>Available(4)</td><td></td><td>rubicon</td></tr>
 <tr><td>GumGum</td><td>Available<(3)/td><td></td><td>gumgum</td></tr>
@@ -30,7 +30,7 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 
 </table>
 
-##Status
+##*Status
 We use the following grading system for the level of support for various exchanges
 
 1. Built to specification - the exchange connector has been built to the specification provided by the exchange
