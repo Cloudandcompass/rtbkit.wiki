@@ -1,3 +1,7 @@
+    **parameters** should be specified as URL query e.g.
+
+    POST /v1/accounts?accountType=budget&accountName=helloworld
+
 GET /
   The command returns the list of available commands in JSON format. This can
   be used as a reference card for basic commands as it is easily readable by a
