@@ -37,6 +37,7 @@
 * [[How to configure an Exchange Connector]]
 * [[Monitoring using graphite]]
     * [[Graphite Keys]]
+    * [[Using Graphite Keys to Trace Traffic]]
 
 ###Internals
 * [[ZMQ Endpoints]]
