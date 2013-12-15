@@ -1,6 +1,6 @@
 ##The Agent Configures the Core
 
-An RTBkit Agent, upon bootup, sends a 'config' message into the RTBkit Core, specifically to the Agent Configuration Service, whose function it is to rebroadcast the agent configuration message to any other component that needs it. The key RTBkit Core components which consume agent configuration messages are the Router, Post-Auction Loop and Augmenters:
+An RTBkit Agent, upon bootup, sends a 'config' message into the RTBkit Core, specifically to the Agent Configuration Service, whose function is to rebroadcast the agent configuration message to any other component that needs it. The key RTBkit Core components which consume agent configuration messages are the Router, Post-Auction Loop and Augmenters:
 
 * The Router, upon receiving an agent configuration message, will start sending bid requests to the agent, according to the filtering rules in the configuration
 * The Post-Auction Loop will relay post-auction messages (wins, impressions, clicks, conversions) to the agent.
