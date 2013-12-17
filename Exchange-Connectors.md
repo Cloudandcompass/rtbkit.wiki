@@ -24,7 +24,7 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <tr><td>BRX</td><td>In demand</td><td>3</td><td></td></tr>
 <tr><td>SpotXchange</td><td>In demand</td><td>4</td><td></td></tr>
 <tr><td>Nexage</td><td>In demand</td><td>6</td><td></td></tr>
-<tr><td>Mopub</td><td>In demand</td><td>12</td><td></td></tr>
+<tr><td>Mopub</td><td>Available(3)</td><td></td><td></td></tr>
 
 
 
