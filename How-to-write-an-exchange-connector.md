@@ -50,7 +50,7 @@ std::shared_ptr<BidRequest> parseBidRequest(HttpAuctionHandler & handler,
 
 # Processing time
 
-Next are 2 functions that handle time real-time side of processing bids. When a bid request is emitted by the exchange, it expects an answer within a certain amount of time. The router is going to make sure that this condition is met whatever happens within the stack. Thus, the exchange connector needs to specify how much time is allowed to process the bid request and answer with an actual bid. This is done using 2 functions to return:
+Next are 2 functions that handle the real-time side of processing bids. When a bid request is emitted by the exchange, it expects an answer within a certain amount of time. The router is going to make sure that this condition is met whatever happens within the stack. Thus, the exchange connector needs to specify how much time is allowed to process the bid request and answer with an actual bid. This is done using 2 functions to return:
 
 * the total amount of time available
 * an estimation of the round trip time to account for the network latency
