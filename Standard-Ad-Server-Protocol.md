@@ -30,7 +30,7 @@ An example:
     "winPrice":0.8493150684931507,
     "userIds":["27978154­a122­11e2­74b7­6cea00000002"],
     "dataCost":0.0,
-    "winMeta:{}
+    "winMeta":{}
 }
 ```
 
