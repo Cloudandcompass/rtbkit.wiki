@@ -15,9 +15,9 @@ Note that this page assumes a certain degree of proficiency with the service dis
 # Bus #
 
 There's this concept of a bus (not the wheeled kind) which doesn't act like a bus **at all**. Here's an overview of how it works.
-* When a client starts up, it connects to every servers on the bus. All servers on the bus will receive a notification that a new client was added.
-* When a server starts up, it connects to every clients on the bus. All clients on the bus will receive a notification that a new server was added.
-* When sending a message both the client and the server needs to specify the service name of the recipient.
+* When a client starts up, it connects to every server on the bus. All servers on the bus will receive a notification that a new client was added.
+* When a server starts up, it connects to every client on the bus. All clients on the bus will receive a notification that a new server was added.
+* When sending a message both the client and the server need to specify the service name of the recipient.
 * On the server side, zmq will augment any received message to identify which client sent the message. This will happen to be the service name.
 * On the client side, `ZmqMultipleNamedClientBusProxy` will augment any received message with the service name of the server which sent the message.
 
@@ -41,6 +41,6 @@ To connect a client to a bus, you use the infamously named `ZmqMultipleNamedClie
   * Connections and disconnections are detected through zookeeper.
   * On the client side, the importance of these callbacks will depend on the protocol.
 
-# Conclussion #
+# Conclusion #
 
 That should explain the basic interface for service-aware zmq wrapper and the rest is implementation details (it doesn't get any prettier).
