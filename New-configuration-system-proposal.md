@@ -125,6 +125,7 @@ This first step of this proposal consists of simplifying the launch_sequence con
         }
     }
 }
+```
 
 ## Step2: Unifying bootstrap.json and other 
 
