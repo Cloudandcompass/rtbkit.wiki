@@ -9,7 +9,17 @@ Please refer to the [Architecture document](Architecture) for a detailed descrip
 ## Architecture/Refactoring
 
 ## Features
-* UTF-8 Support(In Progress - Q1 2014)
+
+* Internationalization
+* Exchange connectors (Appnexus, FBX, Mopub)
+* Versioning of RTBkit
+* RTBkit components/protocol versioning 
+* Performance benchmarking (# campaigns supported, QPS)- the goals is come up with a set up performance * * * Metrics to measure RTBKit performance
+* Unified configuration/Deployment -Sunil to provide ticket
+* Scalability 
+* Single point of failure: post auction loop, router, banker, logger
+** Build system- jml vs. cmake
+* UTF-8 Support (In Progress - Q1 2014)
 * Unified Configuration (In Progress Q1 2014)
 
 ## Performance/Scalability
