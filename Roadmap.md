@@ -6,17 +6,10 @@ Please refer to the [Architecture document](Architecture) for a detailed descrip
 
 # 2014 Roadmap
 
-## Architecture/Refactoring
-
-## Features
 * UTF-8 Support (In Progress - Q1 2014)
 * Unified Configuration (In Progress Q1 2014)
-
-## Performance/Scalability
 * Eliminate singleton components(Post Auction Loop, Banker, Logger)
 * Performance benchmarking (# campaigns supported, QPS)- tools to generate performance metrics to measure RTBKit performance
-
-## Build/Deployment
 * Alternative build system(i.e cmake)
 
 
