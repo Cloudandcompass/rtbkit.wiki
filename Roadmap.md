@@ -4,6 +4,17 @@ RTBKit is software that is used by production systems at Datacratic and we are v
 
 Please refer to the [Architecture document](Architecture) for a detailed description of the components mentioned in this page.
 
+## Roadmap
+
+* Internationalization
+* Exchange connectors (Appnexus, FBX, Mopub)
+* Versioning of RTBkit
+* RTBkit components/protocol versioning 
+* Performance benchmarking (# campaigns supported, QPS)- the goals is come up with a set up performance metrics to measure RTBKit performance
+* Unified configuration/Deployment
+* Scalability 
+* Single point of failure: post auction loop, router, banker, logger: Build system- jml vs. cmake
+
 ## Build/Deployment
 
 ## Architecture/Refactoring
