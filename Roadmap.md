@@ -7,7 +7,6 @@ Please refer to the [Architecture document](Architecture) for a detailed descrip
 # 2014 Roadmap
 
 ## Architecture/Refactoring
-* Protocol versioning between agent and router(Support for RTBKit Components to be compatible across versions)
 
 ## Features
 * UTF-8 Support (In Progress - Q1 2014)
