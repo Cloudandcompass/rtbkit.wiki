@@ -8,7 +8,7 @@ Please refer to the [Architecture document](Architecture) for a detailed descrip
 
 * UTF-8 Support (In Progress - Q1 2014)
 * Unified Configuration (In Progress Q1 2014)
-* Eliminate singleton components(Post Auction Loop, Banker, Logger)
+* Eliminate singleton components(Post Auction Loop, Banker, Logger) to improve scalability
 * Performance benchmarking (# campaigns supported, QPS)- tools to generate performance metrics to measure RTBKit performance
 * Alternative build system(i.e cmake)
 
