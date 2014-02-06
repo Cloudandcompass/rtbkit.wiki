@@ -17,9 +17,6 @@ Please refer to the [Architecture document](Architecture) for a detailed descrip
 * Eliminate singleton components(Post Auction Loop, Banker, Logger)
 * Performance benchmarking (# campaigns supported, QPS)- tools to generate performance metrics to measure RTBKit performance
 
-## Operations, Administration and Management 
-* 
-
 ## Build/Deployment
 * Alternative build system(i.e cmake)
 
