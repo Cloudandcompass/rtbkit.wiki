@@ -4,36 +4,23 @@ RTBKit is software that is used by production systems at Datacratic and we are v
 
 Please refer to the [Architecture document](Architecture) for a detailed description of the components mentioned in this page.
 
-### 2014
-
-* Internationalization
-* Exchange connectors (Appnexus, FBX, Mopub)
-* Versioning of RTBkit
-* RTBkit components/protocol versioning 
-* Performance benchmarking (# campaigns supported, QPS)- the goals is come up with a set up performance metrics to measure RTBKit performance
-* Unified configuration/Deployment
-* Scalability 
-* Single point of failure: post auction loop, router, banker, logger: Build system- jml vs. cmake
-
-## Build/Deployment
+# 2014 Roadmap
 
 ## Architecture/Refactoring
+* Protocol versioning between agent and router(Support for RTBKit Components to be compatible across versions)
 
 ## Features
-
 * UTF-8 Support (In Progress - Q1 2014)
 * Unified Configuration (In Progress Q1 2014)
 
 ## Performance/Scalability
+* Eliminate singleton components(Post Auction Loop, Banker, Logger)
+* Performance benchmarking (# campaigns supported, QPS)- tools to generate performance metrics to measure RTBKit performance
 
 ## Operations, Administration and Management 
+* 
 
-* Language Bindings(Java, Python)
-* Multiple data center support: Currently each data center needs to operate independently. This feature adds the ability to share budgets across data centers.
-
-#### Documentation
-* Service Monitor Design: Document how the Service Monitor ensures that all components are healthy and stops bidding when any critical component fails.
-* Troubleshooting document
-
+## Build/Deployment
+* Alternative build system(i.e cmake)
 
 
