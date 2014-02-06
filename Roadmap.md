@@ -14,11 +14,10 @@ Please refer to the [Architecture document](Architecture) for a detailed descrip
 * Exchange connectors (Appnexus, FBX, Mopub)
 * Versioning of RTBkit
 * RTBkit components/protocol versioning 
-* Performance benchmarking (# campaigns supported, QPS)- the goals is come up with a set up performance * * * Metrics to measure RTBKit performance
-* Unified configuration/Deployment -Sunil to provide ticket
+* Performance benchmarking (# campaigns supported, QPS)- the goals is come up with a set up performance metrics to measure RTBKit performance
+* Unified configuration/Deployment
 * Scalability 
-* Single point of failure: post auction loop, router, banker, logger
-** Build system- jml vs. cmake
+* Single point of failure: post auction loop, router, banker, logger: Build system- jml vs. cmake
 * UTF-8 Support (In Progress - Q1 2014)
 * Unified Configuration (In Progress Q1 2014)
 
