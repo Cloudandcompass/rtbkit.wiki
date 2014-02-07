@@ -2,7 +2,7 @@ RTBkit is an open-source software framework designed to make it easy to create r
 
 RTBKit is software that is used by production systems at Datacratic and we are very committed that feature-specification should be informed by production and end-user experience as well as engineering considerations around high-availability, reliability and performance guarantees. The following document presents the roadmap for the coming year.
 
-As a user ff there are any issues that you would like to see addressed that are not on the roadmap please do not hesitate to let us know via the mailing list.
+As a user if there are any issues that you would like to see addressed that are not on the roadmap please do not hesitate to let us know via the mailing list.
 
 Please refer to the [Architecture document](Architecture) for a detailed description of the components mentioned in this page.
 
