@@ -17,6 +17,9 @@ Currently, whenever the protocol changes between the router and agents both the 
 ### Focus on scalability
 The goal is for RTBKit to support thousands of agents and a QPS volume that is in the order hundreds of thousands. Currently some components are an obstacle to that goal either because they are singleton processes (i.e the Post Auction Loop) or because they have performance limitations(Graphite, ZooKeeper). These scalability bottlenecks will be addressed.
 
+### Exchange Connectors ###
+The goal is to increase the number exchanges that are supported by RTBKit. Based on the community survey high-demand connectors are OpenX, Pubmatic and Nexage. If you would like to help on building these or have any connectors that you would like to contribute please do get in touch - contributions are most welcome!
+
 ### Performance benchmarking
 The goal is to develop a set of tools that will allow the generation of performance benchmarks for RTBKit as a whole as well as individual components including third party components such as Graphite and Zookeeper. This will make it easy to measure the impact of changes on system performance.
 
