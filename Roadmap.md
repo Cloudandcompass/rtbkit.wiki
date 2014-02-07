@@ -15,7 +15,7 @@ Currently many parameters are either hard-coded or located in the boostrap.json 
 ### Protocol versioning between agents and routers
 Currently, whenever the protocol changes between the router and agents both the core stack and the agents need to be restarted. The goal here is for components to be be compatible across versions. For instance, agents running with an earlier version of the protocol would continue to function even if the core router is updated to a new version.
 ### Focus on scalability
-The goal is for RTBKit to support thousands of agents and a QPS volume that is in the order hundreds of thousands. Currently some components are an obstacle to that goal either because they are singleton processes (i.e the Post Auction Loop) or because they have performance limitations(Graphite, ZooKeeper). These scalability bottlenecks will be addressed.
+The goal is for RTBKit to support thousands of agents and a QPS volume that is in the order of hundreds of thousands. Currently some components are an obstacle to that goal either because they are singleton processes (i.e the Post Auction Loop) or because they have performance limitations(Graphite, ZooKeeper). These scalability bottlenecks will be addressed.
 
 ### Exchange Connectors ###
 The goal is to increase the number exchanges that are supported by RTBKit. Based on the community survey high-demand connectors are OpenX, Pubmatic and Nexage. If you would like to help on building these or have any connectors that you would like to contribute please do get in touch - contributions are most welcome!
