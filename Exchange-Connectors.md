@@ -11,7 +11,7 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <tr><td>Generic OpenRTB</td><td>Available</td><td></td><td>openrtb</td></tr>
 <tr><td>Rubicon</td><td>Available(4)</td><td></td><td>rubicon</td></tr>
 <tr><td>GumGum</td><td>Available<(3)/td><td></td><td>gumgum</td></tr>
-<tr><td>Mopub</td><td>Available(3)</td><td>majid.ali@northbaysolutions.net</td><td>mopub</td></tr>
+<tr><td>Mopub</td><td>Available(3)</td><td></td><td>mopub</td></tr>
 <tr><td>Google AdX</td><td>Available(4)</td><td></td><td>adx</td></tr>
 <tr><td>BidSwitch</td><td>Available(3)</td><td></td><td>bidswitch</td></tr>
 <tr><td>AppNexus</td><td>Available(3) </td><td></td><td>appnexus</td></tr><tr><td>Rightmedia</td><td>In development by gabriel.bursztyn@gmail.com </td><td></td><td>rmx</td></tr>
