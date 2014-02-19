@@ -1,10 +1,10 @@
-This document will describe a few guidelines to improves the chances that a pull request will be promptly reviewed and merged into RTBKit.
+This document will describe a few guidelines to improves the chances that a pull request will be reviewed and merged into RTBKit.
 
 ## Discuss ##
 
-If you see a glaring flaw within RTBKit, resist the urge to jump into the code and make sweeping changes. I know it can be tempting but it's a wiser choice is to first discuss the proposed changes on the mailing list. It may turn out that someone is already working on this fix or that there's a good reason why that flaw exists. If nothing else, a discussion of the change will usually familiarize the reviewer with your proposed changes and streamline the review process when you finally create a pull request.
+If you see a glaring flaw within RTBKit, resist the urge to jump into the code and make sweeping changes. I know it can be tempting but it's a wiser choice is to first discuss the proposed changes on the [mailing list](https://groups.google.com/a/rtbkit.org/forum/#!forum/discuss). It may turn out that someone is already working on this fix or that there's a good reason why that flaw exists. If nothing else, a discussion of the change will usually familiarize the reviewer with your proposed changes and streamline the review process when you finally create a pull request.
 
-The depth of discussion that is necessary is relative to the size and scope of your changes. A good rule of thumb is to estimate how much time would be wasted if the pull request was rejected. If it's a couple of hours then you can probably dive head first and eat the loss in the worst case. Otherwise, making a quick check on the mailing list could save you lots of time down the line.
+The depth of discussion that is necessary is relative to the size and scope of your changes. A good rule of thumb is to estimate how much time would be wasted if the pull request was rejected. If it's a couple of hours then you can probably dive head first and eat the loss in the worst case. Otherwise, making a quick check on the [mailing list](https://groups.google.com/a/rtbkit.org/forum/#!forum/discuss) could save you lots of time down the line.
 
 ## Scope ##
 
@@ -32,4 +32,3 @@ To streamline any [CLA](http://rtbkit.org/site/contributions#CLA) related issues
 ## Follow up ##
 
 While not ideal, pull requests do occasionally get forgotten. When this happens, a gentle reminder is usually needed to move the process along.
-
