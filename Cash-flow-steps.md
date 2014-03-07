@@ -228,7 +228,6 @@ $ curl http://localhost:9985/v1/accounts/nemi:jupiter:router.slaveBanker
    3.  saturno->allocatedOut goes up by 200,000
    4.  jupiter:router.slaveBanker->budgetIncreases goes up by 100,000
    5.  jupiter->allocatedOut goes up by 100,000
-   6. NOTE :  notice that jupiter:postAuction.slaveBanker is not there, this  is because this PAL slave accounts get created when the first message for a given account makes it that specific loop. And since we are running from scratch with new accounts, and jupiter won no internal auctions no postAuction.slaveBanker got created.
 4.  now we can bid!
     1.  router call to jupiter-router.authorizeBid(5) causes 
         jupiter-router.commitmentsMade to go up by 5
