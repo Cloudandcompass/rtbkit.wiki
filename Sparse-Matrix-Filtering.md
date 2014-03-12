@@ -39,7 +39,7 @@ segment.contains-any(includes) && ~segment.contains-any(excludes)
 
 This filter could be implemented as two sparse matrices: one for the includes and one for the excludes. These sparse matrices could then be combined using the boolean expression described above to determine whether a bid request passes the filter or not.
 
-Note that there's an ongoing debate as to whether it's a good idea to use include/exclude as our primary filter. The issue is that it contains quite a few edge cases (see the [segment filtering test](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/testing/static_filtering_test.cc#L141)) and in our experience it's notoriously difficult to get right. Note that if this is the case then we could eventually switch to a more generic and straight forward boolean expression mechanism (eg. `A or (B and !C)`).
+Note that there's an ongoing debate as to whether it's a good idea to use include/exclude as our primary filter. The issue is that it contains quite a few edge cases (see the [segment filtering test](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/testing/static_filtering_test.cc#L141)) and in our experience it's notoriously difficult to get right. Note that if this is the case then we could eventually switch to a more generic and straight forward boolean expression mechanism (eg. `A or (B and !C)`).
 
 ## Dynamic Filters ##
 
