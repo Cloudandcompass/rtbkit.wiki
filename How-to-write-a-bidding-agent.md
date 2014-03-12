@@ -194,7 +194,7 @@ Next we setup our proxy to the master banker used by our pacer.
                 [&] (uint64_t) { this->pace(); });
 ```
 
-Here we exploit the fact that [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/bidding_agent/bidding_agent.h) is a [`MessageLoop`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/service/message_loop.h) to add a periodic event source which will call our pacer every 10 seconds.
+Here we exploit the fact that [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/bidding_agent/bidding_agent.h) is a [`MessageLoop`](https://github.com/rtbkit/rtbkit/blob/master/soa/service/message_loop.h) to add a periodic event source which will call our pacer every 10 seconds.
 
 ```c++
         BiddingAgent::init();
@@ -227,7 +227,7 @@ Home stretch!
     ServiceProxies serviceProxies;
 ```
 
-RTBKit requires a [Zookeeper](http://zookeeper.apache.org/) instance to do service discovery and a [Carbon](http://graphite.wikidot.com/) instance to dump runtime metrics. These are accessed through a [`ServiceProxies`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/service/service_base.h#L349) object which acts as a proxy to these services. While this object can be constructed manually, it's easier to just setup a [`bootstrap.json`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/sample.bootstrap.json) file and let the object initalize itself. Note that the various services in [`ServiceProxies`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/service/service_base.h#L349) have default localized versions which can be used to write tests.
+RTBKit requires a [Zookeeper](http://zookeeper.apache.org/) instance to do service discovery and a [Carbon](http://graphite.wikidot.com/) instance to dump runtime metrics. These are accessed through a [`ServiceProxies`](https://github.com/rtbkit/rtbkit/blob/master/soa/service/service_base.h#L349) object which acts as a proxy to these services. While this object can be constructed manually, it's easier to just setup a [`bootstrap.json`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/sample.bootstrap.json) file and let the object initalize itself. Note that the various services in [`ServiceProxies`](https://github.com/rtbkit/rtbkit/blob/master/soa/service/service_base.h#L349) have default localized versions which can be used to write tests.
 
 ```c++
     FixedPriceBiddingAgent agent(serviceProxies, "fixed-price-agent-ex");

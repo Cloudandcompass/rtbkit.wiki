@@ -12,7 +12,7 @@ Let's start by creating our data logger object which will listen for log events.
     setupOutputs(logger, logDir, rotationInterval);
 ```
 
-The [`DataLogger`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/data_logger/data_logger.h) class is a simple wrapper to the [`Logger`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/logger/logger.h) class which handles the meat of the logging event pub-sub sockets.
+The [`DataLogger`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/data_logger/data_logger.h) class is a simple wrapper to the [`Logger`](https://github.com/rtbkit/rtbkit/blob/master/soa/logger/logger.h) class which handles the meat of the logging event pub-sub sockets.
 
 Note that the brunt of the setup work is handled in the `setupOutputs` function which we'll cover in the next section.
 
@@ -50,7 +50,7 @@ setupOutputs(
 {
 ```
 
-In this function we'll setup two [`LogOutput`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/logger/logger.h) object which will be used to write our logging events to files. Note that a log output is analoguous to a sink in other logging frameworks. The two parameters will determine the folder in which we'll dump the log files and the frequency at which we'll rotate the log files.
+In this function we'll setup two [`LogOutput`](https://github.com/rtbkit/rtbkit/blob/master/soa/logger/logger.h) object which will be used to write our logging events to files. Note that a log output is analoguous to a sink in other logging frameworks. The two parameters will determine the folder in which we'll dump the log files and the frequency at which we'll rotate the log files.
 
 ```c++
     auto errorOutput = make_shared<RotatingFileOutput>();
@@ -58,7 +58,7 @@ In this function we'll setup two [`LogOutput`](https://github.com/rtbkit/rtbkit/
     logger.addOutput(errorOutput, boost::regex("ROUTERERROR|PAERROR"));
 ```
 
-So first up, we'll create a [`RotatingFileOutput`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/logger/file_output.h) which will create a series of rotating log files that will contain every event that it receives. In the second line we use a format string to specify the location and the name of our log files based on the time at which the file was created. The syntax of the format string should adhere to C++'s [`strftime`](http://en.cppreference.com/w/cpp/chrono/c/strftime) function.
+So first up, we'll create a [`RotatingFileOutput`](https://github.com/rtbkit/rtbkit/blob/master/soa/logger/file_output.h) which will create a series of rotating log files that will contain every event that it receives. In the second line we use a format string to specify the location and the name of our log files based on the time at which the file was created. The syntax of the format string should adhere to C++'s [`strftime`](http://en.cppreference.com/w/cpp/chrono/c/strftime) function.
 
 The final line is used to register our output with the data logger and specifies the log events we're interested in through a regex filter. In this case we want all error messages coming from the router and the post-auction loop.
 
@@ -66,9 +66,9 @@ The final line is used to register our output with the data logger and specifies
     auto strategyOutput = make_shared<MultiOutput>();
 ```
 
-The logger framework provides a number of output types which offer enough flexibility to suit whatever scenario you're facing. [`CallbackOutput`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/logger/callback_output.h), [`RotatingFileOutput`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/logger/file_output.h) and [`RotatingCloudOutput`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/logger/cloud_output.h) are the most common output worth using but if you need something fancier you can always derive the `LogOutput` class and create your own.
+The logger framework provides a number of output types which offer enough flexibility to suit whatever scenario you're facing. [`CallbackOutput`](https://github.com/rtbkit/rtbkit/blob/master/soa/logger/callback_output.h), [`RotatingFileOutput`](https://github.com/rtbkit/rtbkit/blob/master/soa/logger/file_output.h) and [`RotatingCloudOutput`](https://github.com/rtbkit/rtbkit/blob/master/soa/logger/cloud_output.h) are the most common output worth using but if you need something fancier you can always derive the `LogOutput` class and create your own.
 
-For our next output, we'll get a little fancy with a [`MultiOutput`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/logger/multi_output.h). This output can be used to regroup multiple outputs under a single output.
+For our next output, we'll get a little fancy with a [`MultiOutput`](https://github.com/rtbkit/rtbkit/blob/master/soa/logger/multi_output.h). This output can be used to regroup multiple outputs under a single output.
 
 ```c++
     auto createSubOutput = [=] (const string & pattern)
@@ -87,9 +87,9 @@ For our next output, we'll get a little fancy with a [`MultiOutput`](https://git
             createSubOutput);
 ```
 
-Here we house two [`RotatingFileOutput`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/logger/file_output.h) which are created by the `createSubOutput` lambda. The interesting bit here is that we use a string generated by by [`MultiOutput`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/logger/multi_output.h) as the file name pattern for our output. This string will be generated by replacing the `$(index)` placeholders with the value of the log event at that index in the pattern string specified in the second argument to the `logTo` function. In this case, each event will be placed in a `date/campaign/strategy` folder structure. Pretty neat.
+Here we house two [`RotatingFileOutput`](https://github.com/rtbkit/rtbkit/blob/master/soa/logger/file_output.h) which are created by the `createSubOutput` lambda. The interesting bit here is that we use a string generated by by [`MultiOutput`](https://github.com/rtbkit/rtbkit/blob/master/soa/logger/multi_output.h) as the file name pattern for our output. This string will be generated by replacing the `$(index)` placeholders with the value of the log event at that index in the pattern string specified in the second argument to the `logTo` function. In this case, each event will be placed in a `date/campaign/strategy` folder structure. Pretty neat.
 
-Finally, whenever [`MultiOutput`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/logger/multi_output.h) receives a log event, it will sequentially check its outputs for a match on a channel which is specified in the first argument of the `logTo` function. In our example, all `MATCHEDWIN` events will be redirected to the first output and everything else will be redirected to the second output.
+Finally, whenever [`MultiOutput`](https://github.com/rtbkit/rtbkit/blob/master/soa/logger/multi_output.h) receives a log event, it will sequentially check its outputs for a match on a channel which is specified in the first argument of the `logTo` function. In our example, all `MATCHEDWIN` events will be redirected to the first output and everything else will be redirected to the second output.
 
 ```c++
     logger.addOutput(

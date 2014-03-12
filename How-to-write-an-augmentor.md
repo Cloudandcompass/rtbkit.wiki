@@ -105,7 +105,7 @@ In the previous section we made use of a database to read the frequency counts. 
         {
 ```
 
-First up, we create a [`ZmqNamedMultipleSubscriber`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/service/zmq_named_pub_sub.h) object which will subscribe to the event stream published by the post auction loop that will in turn trigger our lambda.
+First up, we create a [`ZmqNamedMultipleSubscriber`](https://github.com/rtbkit/rtbkit/blob/master/soa/service/zmq_named_pub_sub.h) object which will subscribe to the event stream published by the post auction loop that will in turn trigger our lambda.
 
 ```c++
             RTBKIT::AccountKey account(msg[19].toString());
@@ -130,7 +130,7 @@ Once the information is extracted out of the post auction event, we can register
 }
 ```
 
-Finally, we connect our subscriber to the [post auction loop](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/post_auction/post_auction_loop.h) through our [zookeeper](http://zookeeper.apache.org/) service discovery and we set a filter on `MATCHWIN` events which will be sent every time and auction wins an auction on a particular spot. The call to `addSource` registers our subscriber with the [`SyncAugmentor`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/augmentor/augmentor_base.h) [`MessageLoop`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/service/message_loop.h) which will poll the zmq endpoint for new post auction events.
+Finally, we connect our subscriber to the [post auction loop](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/post_auction/post_auction_loop.h) through our [zookeeper](http://zookeeper.apache.org/) service discovery and we set a filter on `MATCHWIN` events which will be sent every time and auction wins an auction on a particular spot. The call to `addSource` registers our subscriber with the [`SyncAugmentor`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/augmentor/augmentor_base.h) [`MessageLoop`](https://github.com/rtbkit/rtbkit/blob/master/soa/service/message_loop.h) which will poll the zmq endpoint for new post auction events.
 
 # Putting It All Together #
 
@@ -161,7 +161,7 @@ Note that if we decided to compose the [`SyncAugmentor`](https://github.com/rtbk
 }
 ```
 
-Next up we initialize our [`AgentConfigListener`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_configuration_listener.h) and attach it to the [`SyncAugmentor`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/augmentor/augmentor_base.h)'s [`MessageLoop`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/service/message_loop.h). We also include the code from the frequency counting section in here.
+Next up we initialize our [`AgentConfigListener`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_configuration_listener.h) and attach it to the [`SyncAugmentor`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/augmentor/augmentor_base.h)'s [`MessageLoop`](https://github.com/rtbkit/rtbkit/blob/master/soa/service/message_loop.h). We also include the code from the frequency counting section in here.
 
 ```c++
 int main(int argc, char** argv)
@@ -174,7 +174,7 @@ Home stretch!
     ServiceProxies serviceProxies;
 ```
 
-RTBKit requires a [Zookeeper](http://zookeeper.apache.org/) instance to do service discovery and a [Carbon](http://graphite.wikidot.com/) instance to dump runtime metrics. These are accessed through a [`ServiceProxies`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/service/service_base.h#L349) object which acts as a proxy to these services. While this object can be constructed manually, it's easier to just setup a [`bootstrap.json`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/sample.bootstrap.json) file and let the object initialize itself. Note that the various services in [`ServiceProxies`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/service/service_base.h#L349) have default localized versions which can be used to write tests.
+RTBKit requires a [Zookeeper](http://zookeeper.apache.org/) instance to do service discovery and a [Carbon](http://graphite.wikidot.com/) instance to dump runtime metrics. These are accessed through a [`ServiceProxies`](https://github.com/rtbkit/rtbkit/blob/master/soa/service/service_base.h#L349) object which acts as a proxy to these services. While this object can be constructed manually, it's easier to just setup a [`bootstrap.json`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/sample.bootstrap.json) file and let the object initialize itself. Note that the various services in [`ServiceProxies`](https://github.com/rtbkit/rtbkit/blob/master/soa/service/service_base.h#L349) have default localized versions which can be used to write tests.
 
 ```c++
     RTBKIT::FrequencyCapAugmentor augmentor(serviceProxies, "frequency-cap-ex");
