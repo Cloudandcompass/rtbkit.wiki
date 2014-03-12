@@ -6,7 +6,7 @@ In this document, we'll write a basic ad server connector that sits between the 
 
 This code is used in the demo stack to provide support to the mock exchange.
 
-The annotated source code for the full ad server connector that we will present in this example is available in [rtbkit's repository](https://github.com/rtbkit/rtbkit/blob/master/plugins/adserver/mock_adserver_connector.h).
+The annotated source code for the full ad server connector that we will present in this example is available in [rtbkit's repository](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/adserver/mock_adserver_connector.h).
 
 # Ad server connector
 

@@ -4,7 +4,7 @@ In this document, we'll write a win cost model to account for expenses associate
 - Take the decision to bid
 - Account for the actual cost of the impression
 
-Sections of the source code presented here for the win cost model is available in the [rtbkit's repository](https://github.com/rtbkit/rtbkit/blob/master/testing/win_cost_model_test.cc).
+Sections of the source code presented here for the win cost model is available in the [rtbkit's repository](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/testing/win_cost_model_test.cc).
 
 # Motivation
 
