@@ -95,7 +95,6 @@ Now you're ready to build RTBkit proper, logged in as the user for which the abo
 $ sudo su - rtbkit
 $ git clone https://github.com/rtbkit/rtbkit.git
 $ cd rtbkit
-$ git submodule update --init
 $ cp jml-build/sample.local.mk local.mk
 $ make dependencies
 $ make compile
