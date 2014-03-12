@@ -3,11 +3,11 @@ In this document we'll write a simple fixed price bidding agent. This will be ma
 * The bidding logic which decides how much we want to bid on each spot.
 * The pacer which controls the rate at which we spend our budget.
 
-The annotated source code for the full bidding agent that we will present in this example is available in [rtbkit's repository](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/examples/bidding_agent_ex.cc).
+The annotated source code for the full bidding agent that we will present in this example is available in [rtbkit's repository](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/examples/bidding_agent_ex.cc).
 
 # Agent Configuration #
 
-In this section, we'll create an [`AgentConfig`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/core/agent_configuration/agent_config.h) object which will hold basic information about our bidding agent as well as setup various filters which will ensure that the routers will only forward bid requests that we're interesting in.
+In this section, we'll create an [`AgentConfig`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_config.h) object which will hold basic information about our bidding agent as well as setup various filters which will ensure that the routers will only forward bid requests that we're interesting in.
 
 Let's get started:
 
@@ -54,7 +54,7 @@ In addition to this mandatory filter, there are several other optional filters t
     config.addAugmentation(augConfig);
 ```
 
-Next, we tell the router that we'd be interested in having our bid requests augmented by our [frequency cap example](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/examples/augmentor_ex.cc) and set the frequency cap ceiling to `42`. Since we don't want to see bid requests that haven't been augmented or that have hit our frequency cap ceiling, we also tell the router to filter out any bid request that hasn't been augmented by the frequency cap augmenter and that don't have the augmentation tag set by the frequency cap example.
+Next, we tell the router that we'd be interested in having our bid requests augmented by our [frequency cap example](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/examples/augmentor_ex.cc) and set the frequency cap ceiling to `42`. Since we don't want to see bid requests that haven't been augmented or that have hit our frequency cap ceiling, we also tell the router to filter out any bid request that hasn't been augmented by the frequency cap augmenter and that don't have the augmentation tag set by the frequency cap example.
 
 In this case, we use the augmenters output purely for filtering but it's still possible to retrieve information injected by an augmenter or while we're making our bid decision.
 
@@ -63,7 +63,7 @@ In this case, we use the augmenters output purely for filtering but it's still p
 }
 ```
 
-Finally, we tell the world about our new shiny configuration using [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/plugins/bidding_agent/bidding_agent.h)'s `doConfig` function. When called, `doConfig` will publish the agent's configuration to the [`AgentConfigurationService`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_configuration_service.h) which will then repeat it to every [`AgentConfigurationListener`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_configuration_listener.h) which includes the router, the post-auction loop and any augmenters that have per agent configuration.
+Finally, we tell the world about our new shiny configuration using [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/bidding_agent/bidding_agent.h)'s `doConfig` function. When called, `doConfig` will publish the agent's configuration to the [`AgentConfigurationService`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_configuration_service.h) which will then repeat it to every [`AgentConfigurationListener`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_configuration_listener.h) which includes the router, the post-auction loop and any augmenters that have per agent configuration.
 
 Note that an agent can change its configuration at any time by calling `doConfig`. This is useful to update certain filters like `bidProbability` or `maxInFlight` which regulates the volume of the bid request stream that makes it to the agent.
 
@@ -83,13 +83,13 @@ void bid(
 {
 ```
 
-For our example, we'll shove the entire logic of the bidding agent within a `bid` function that will be called by the [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/plugins/bidding_agent/bidding_agent.h) class every time it receives a bid request from a router.
+For our example, we'll shove the entire logic of the bidding agent within a `bid` function that will be called by the [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/bidding_agent/bidding_agent.h) class every time it receives a bid request from a router.
 
 ```c++
     for (Bid & bid : bids) {
 ```
 
-The `bids` object we get in the [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/plugins/bidding_agent/bidding_agent.h) callback is used to make our bid. It contains a [`Bid`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/bids.h) objects for each of the available spot that match our agent's configuration and that we can bid on. Spots from the bid request that our agent can't bid on will not appear in this array.
+The `bids` object we get in the [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/bidding_agent/bidding_agent.h) callback is used to make our bid. It contains a [`Bid`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/bids.h) objects for each of the available spot that match our agent's configuration and that we can bid on. Spots from the bid request that our agent can't bid on will not appear in this array.
 
 ```c++
         int availableCreative = bid.availableCreatives.front();
@@ -97,18 +97,18 @@ The `bids` object we get in the [`BiddingAgent`](https://github.com/rtbkit/rtbki
         (void) bidRequest->spots[bid.spotIndex];
 ```
 
-Each [`Bid`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/common/bids.h) object contains:
+Each [`Bid`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/bids.h) object contains:
 * A set of creative indexes which indicates the creatives of our configuration that we can use to bid on the given spot.
 * A spot index which we can use to query the bid request for more details about the spot we're trying to bid on.
 
-Additionally, we can peruse the [`BidRequest`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/common/bid_request.h) object and the augmentations json blob to gain additional data to inform our bid decision. For our example, we don't need fancy logic so we'll just pick the first available creative and continue on our merry way.
+Additionally, we can peruse the [`BidRequest`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/bid_request.h) object and the augmentations json blob to gain additional data to inform our bid decision. For our example, we don't need fancy logic so we'll just pick the first available creative and continue on our merry way.
 
 ```c++
         bid.bid(availableCreative, USD_CPM(2));
     }
 ```
 
-Here we register our bid with the [`Bid`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/common/bids.h) object by passing along the creative we wish to display and the bid price. To specify monetary values, we use the [`Amount`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/currency.h) class which is useful to prevent bankruptcy  due to bad currency conversions or a mis-scaled value. For example, if we wanted extra precisions to calculate the bid price, we could use the `MicroUSD_CPM` struct instead of the `USD_CPM` struct and RTBKit will make sure that the value is properly rescaled when passed to the router.
+Here we register our bid with the [`Bid`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/bids.h) object by passing along the creative we wish to display and the bid price. To specify monetary values, we use the [`Amount`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/currency.h) class which is useful to prevent bankruptcy  due to bad currency conversions or a mis-scaled value. For example, if we wanted extra precisions to calculate the bid price, we could use the `MicroUSD_CPM` struct instead of the `USD_CPM` struct and RTBKit will make sure that the value is properly rescaled when passed to the router.
 
 ```c++
     Json::Value metadata = 42;
@@ -121,7 +121,7 @@ If required, we can also attach some metadata to our bids which will be passed b
 }
 ```
 
-Moment of truth: time to place our bid with the router by calling [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/plugins/bidding_agent/bidding_agent.h)'s `doBid` function. Once the bid is placed, we'll receive a reply from the router for each impressions that we bid on which will trigger one of the following [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/bidding_agent/bidding_agent.h) callbacks:
+Moment of truth: time to place our bid with the router by calling [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/bidding_agent/bidding_agent.h)'s `doBid` function. Once the bid is placed, we'll receive a reply from the router for each impressions that we bid on which will trigger one of the following [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/bidding_agent/bidding_agent.h) callbacks:
 * `onWin`: we won the auction for the impression.
 * `onLoss`: we lost the auction for the impression.
 * `onNoBudget`: our account doesn't have the required budget to place the bid.
@@ -138,7 +138,7 @@ Note that the `wcm` parameter can be used to compute the real cost of the impres
 
 # Pacer #
 
-We have one final missing piece for our bidding agent: the periodic allocation of budget also known as pacing. Pacing is a good idea because it allows us to distribute the budget for a campaign over the entire duration of the campaign instead of spending it all in the middle night. Budgets are managed by the [master banker](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/core/banker/master_banker.h) which uses the accounts of the various agents to transfer budgets from parent accounts to child accounts. Note that the router is in charge of ensuring that we never go over the allocated budget.
+We have one final missing piece for our bidding agent: the periodic allocation of budget also known as pacing. Pacing is a good idea because it allows us to distribute the budget for a campaign over the entire duration of the campaign instead of spending it all in the middle night. Budgets are managed by the [master banker](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/banker/master_banker.h) which uses the accounts of the various agents to transfer budgets from parent accounts to child accounts. Note that the router is in charge of ensuring that we never go over the allocated budget.
 
 The following `pace` function will be called periodically (we'll see how a little later) to allocate a small portion of our budget which the agent can use to bid.
 
@@ -153,7 +153,7 @@ void pace()
     }
 ```
 
-So the first step is the get the account information for our bidding agent from the master banker. We do this by initiallizing a [`SlaveBudgetController`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/core/banker/slave_banker.h) object which will act as a proxy to the master banker. This controller periodically communicates with the master banker to sync its budgets.
+So the first step is the get the account information for our bidding agent from the master banker. We do this by initiallizing a [`SlaveBudgetController`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/banker/slave_banker.h) object which will act as a proxy to the master banker. This controller periodically communicates with the master banker to sync its budgets.
 
 ```c++
      budgetController.topupTransferSync(config.account, USD(1));
@@ -170,7 +170,7 @@ Almost done; all that's left is a little bit of glue code.
 struct FixedPriceBiddingAgent : public BiddingAgent {
 ```
 
-Let's create our agent's class which will house the `setConfig`, `bid` and `pace` function that we developed earlier. This class should either compose or derive the [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/plugins/bidding_agent/bidding_agent.h) class which handles the boiler-plate router protocol details.
+Let's create our agent's class which will house the `setConfig`, `bid` and `pace` function that we developed earlier. This class should either compose or derive the [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/bidding_agent/bidding_agent.h) class which handles the boiler-plate router protocol details.
 
 ```c++
     void init()
@@ -180,7 +180,7 @@ Let's create our agent's class which will house the `setConfig`, `bid` and `pace
                 &FixedPriceBiddingAgent::bid, this, _1, _2, _3, _4, _5, _6);
 ```
 
-In the `init` function we initialize the various components that make up our service. We start by setting up the bidding agent's callbacks. The `strictMode` function call supresses errors when [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/plugins/bidding_agent/bidding_agent.h) receives a message for which there's no callback defined. Disabling these checks is useful when writting simple example agents or tests.
+In the `init` function we initialize the various components that make up our service. We start by setting up the bidding agent's callbacks. The `strictMode` function call supresses errors when [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/bidding_agent/bidding_agent.h) receives a message for which there's no callback defined. Disabling these checks is useful when writting simple example agents or tests.
 
 ```c++
         budgetController.init(getServices()->config);
@@ -194,14 +194,14 @@ Next we setup our proxy to the master banker used by our pacer.
                 [&] (uint64_t) { this->pace(); });
 ```
 
-Here we exploit the fact that [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/plugins/bidding_agent/bidding_agent.h) is a [`MessageLoop`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/service/message_loop.h) to add a periodic event source which will call our pacer every 10 seconds.
+Here we exploit the fact that [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/bidding_agent/bidding_agent.h) is a [`MessageLoop`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/service/message_loop.h) to add a periodic event source which will call our pacer every 10 seconds.
 
 ```c++
         BiddingAgent::init();
     }
 ```
 
-Finally, we make sure that [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/plugins/bidding_agent/bidding_agent.h) is also initialized.
+Finally, we make sure that [`BiddingAgent`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/bidding_agent/bidding_agent.h) is also initialized.
 
 ```c++
     void start()
@@ -227,7 +227,7 @@ Home stretch!
     ServiceProxies serviceProxies;
 ```
 
-RTBKit requires a [Zookeeper](http://zookeeper.apache.org/) instance to do service discovery and a [Carbon](http://graphite.wikidot.com/) instance to dump runtime metrics. These are accessed through a [`ServiceProxies`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/service/service_base.h#L349) object which acts as a proxy to these services. While this object can be constructed manually, it's easier to just setup a [`bootstrap.json`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/rtbkit/sample.bootstrap.json) file and let the object initalize itself. Note that the various services in [`ServiceProxies`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/service/service_base.h#L349) have default localized versions which can be used to write tests.
+RTBKit requires a [Zookeeper](http://zookeeper.apache.org/) instance to do service discovery and a [Carbon](http://graphite.wikidot.com/) instance to dump runtime metrics. These are accessed through a [`ServiceProxies`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/service/service_base.h#L349) object which acts as a proxy to these services. While this object can be constructed manually, it's easier to just setup a [`bootstrap.json`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/sample.bootstrap.json) file and let the object initalize itself. Note that the various services in [`ServiceProxies`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/soa/service/service_base.h#L349) have default localized versions which can be used to write tests.
 
 ```c++
     FixedPriceBiddingAgent agent(serviceProxies, "fixed-price-agent-ex");
