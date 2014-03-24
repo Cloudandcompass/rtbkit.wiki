@@ -12,7 +12,10 @@ The format for the Impression Win data source is:
     "adSpotId":STRING,
     "accountId":STRING,    // To help match bid requests to wins
     "winPrice":NUMBER,     // Floating point
-    "userIds":[STRING],
+    "userIds":             // Optional
+    {
+        "prov" : [STRING]
+    }
     "dataCost":NUMBER,     // Floating point, optional, default: 0.0
     "winMeta":OBJECT        // JSON Container for additional fields
 }
@@ -28,7 +31,10 @@ An example:
     "adSpotId":"604356",
     "accountId":"5",
     "winPrice":0.8493150684931507,
-    "userIds":["27978154­a122­11e2­74b7­6cea00000002"],
+    "userIds": 
+    {
+        "prov" : "27978154­a122­11e2­74b7­6cea00000002"
+    }
     "dataCost":0.0,
     "winMeta":{}
 }
@@ -45,8 +51,11 @@ The format for the Click data source is:
     "bidTimestamp":NUMBER, // Floating pt, optional, ts of the bid
     "auctionId":STRING,
     "adSpotId":STRING,
-    "userIds":[STRING],
-    "event":STRING         // Value is always "click"
+    "userIds":             // Optional
+    {
+        "prov" : [STRING]
+    }
+    "event":STRING         // Value is always "CLICK"
 }
 ```
 
@@ -58,16 +67,19 @@ An example:
     "bidTimestamp":1365517882.6742439502,
     "auctionId":"4BZkWjMDeAWZ",
     "adSpotId":"604356",
-    "userIds":["27978154­a122­11e2­74b7­6cea00000002"],
-    "event":"click"
+    "userIds": 
+    {
+         "prov" : "27978154­a122­11e2­74b7­6cea00000002"
+    }
+    "event":"CLICK"
 }
 ```
 
 ##Conversion Integration (Optional)
 
-Conversions should be collected for campaigns that have conversion ­related goals, typically CPA. There are two types of optimization possible from conversions, auction-matched and user-matched.
+Conversions should be collected for campaigns that have conversion ­related goals, typically CPA. Auction-matched is actually the only supported type of optimization.
 
-For auction-matched conversions, RTBkit will attempt to resolve attribution of the conversion, associating the conversion with a particular auction and ad impression win. Alternatively, if you cannot correlate `auctionId` and `spotId` to conversions but can provide a `userId`, RTBkit can use that to resolve conversion attribution.
+For auction-matched conversions, RTBkit will attempt to resolve attribution of the conversion, associating the conversion with a particular auction and ad impression win. 
 
 The format for an auction-matched Conversion data source, using `auctionId` and `spotId` for attribution, is:
 
@@ -75,9 +87,12 @@ The format for an auction-matched Conversion data source, using `auctionId` and 
 {
     "timestamp":NUMBER,    // Floating pt, secs since epoch GMT, event ts
     "bidTimestamp":NUMBER, // Floating pt, optional, ts of the bid
-    "payout":FLOAT,        // Value of the conversion
     "auctionId":STRING,
     "adSpotId":STRING,
+    "userIds":             // Optional
+    {
+        "prov" : [STRING]
+    }
     "event":STRING         // Value is always "conversion"
 }
 ```
@@ -88,32 +103,13 @@ An example:
 {
     "timestamp":1365517883.9742889404,
     "bidTimestamp":1365517882.6742439502,
-    "payout":0.12345,
     "auctionId":"4BZkWjMDeAWZ",
     "adSpotId":"604356",
-    "event":"conversion"
-}
-```
-
-The format for a user-matched Conversion data source, using `userId` for attribution, is:
-
-```
-{
-    "timestamp":NUMBER,    // Floating pt, secs since epoch GMT, event ts
-    "payout":FLOAT,        // Value of the conversion
-    "userId":STRING,
-    "event":STRING         // Value is always "conversion"
-}
-```
-
-An example:
-
-```
-{
-    "timestamp":1365517883.9742889404,
-    "payout":0.12345,
-    "userId":"4BZkWjMDeAWZ",
-    "event":"conversion"
+    "userIds": 
+    {
+        "prov" : [STRING]
+    }
+    "event":"CONVERSION"
 }
 ```
 
