@@ -13,7 +13,7 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <tr><td>GumGum</td><td>Available<(3)/td><td></td><td>gumgum</td></tr>
 <tr><td>Mopub</td><td>Available(3)</td><td></td><td>mopub</td></tr>
 <tr><td>Google AdX</td><td>Available(4)</td><td></td><td>adx</td></tr>
-<tr><td>BidSwitch</td><td>Available(3)</td><td></td><td>bidswitch</td></tr>
+<tr><td>BidSwitch</td><td>Available(3) - Contact matt@iponweb.net for interest</td><td></td><td>bidswitch</td></tr>
 <tr><td>AppNexus</td><td>Available(3) </td><td></td><td>appnexus</td></tr><tr><td>Rightmedia</td><td>In development by gabriel.bursztyn@gmail.com </td><td></td><td>rmx</td></tr>
 <tr><td>Zenovia Digital Exchange</td><td>In development by dringdahl@zenoviaexchange.com</td><td>   </td><td></td></tr>
 <tr><td>Facebook</td><td> Available(2)</td><td></td><td>fbx</td></tr>
