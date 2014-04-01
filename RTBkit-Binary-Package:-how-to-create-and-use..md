@@ -1,8 +1,46 @@
 We now describe RTBkit Binary Package, or an alternative way to work with RTBkit binary distribution.
 So far, the only way to work with RTBkit, as described [here](https://github.com/rtbkit/rtbkit/wiki/Getting-Started), was to build from source a collection of dependency softwares, and then build from the source the RTBkit libraries and binaries, from the development tree, usually ending with the commands: 
-
 <pre>
 $ make compile
 $ make test
 </pre>
 
+It is now possible to construct what is called a `binary package`, and use it in order deploy and work with RTBkit, **without having to rebuild** from the distribution tree, as before.
+
+## 1) how to build an RTBkit Binary Package
+The RTBkit root directory contains a Python script which can be used in order to build an RTBkit Binary Package. 
+<pre>
+$ ./export_binary.py 
+usage: export_binary.py [-h] --rtbkit_root RTBKIT_ROOT --local_root LOCAL_ROOT
+                        [--prefix PREFIX]
+export_binary.py: error: argument --rtbkit_root is required
+</pre>
+
+This script can only be executed from a source tree in which the following command have been run successfully:
+<pre>
+$ make compile test
+</pre>
+Classically, it would be executed as following:
+<pre>
+$ ./export_binary.py  --rtbkit_root . --local_root ../local
+</pre>
+and as a result, will produced a compressed tarball, which unless the `--prefix` option is used, will be named: `rtbkit-YYYYMMDD.tar.bz2`, such as: `rtbkit-20140401.tar.bz2`
+
+## 2) how to use RTBkit Binary Package
+
+Once built according to the procedure described above, then tarball can be distributed and used on any Ubuntu 12.04LTS machine:
+
+<pre>
+$ tar jxf rtbkit-20140401.tar.bz2
+$ cd rtbkit-20140401.tar.bz2
+$ cd rtbkit-20140401.tar.bz2
+$ source rtbkit-20140401.env.sh
+$ cd examples 
+$ make -j4
+$ cd ..
+$ zkServer.sh start
+$ mock_exchange_runner >& /tmp/mock_exchange_runner.out &
+</pre>
+
+and from this on, you can run the demo stack, as explained [here](https://github.com/rtbkit/rtbkit/wiki/Demo-Stack).
+Note that all the examples and demo, can be built from the `examples` directory, by running the command `make`. You may want to edit the Makefile in order to suit your needs.
