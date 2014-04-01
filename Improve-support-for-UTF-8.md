@@ -38,3 +38,68 @@ Maybe but there are still cases where assuming the utf8 encoding will degrade pe
 > Even if there is a performance cost, we're ready to take it to make the code simpler and easier to use.
 
 Lots of work was (was, is and will be) put into RTBkit to make it fast and efficient. They sum up to many little things that do not look very costly individually but end up making a big difference. Since this has a direct impact on the cost of operation, great care should be taken not to take shortcuts.
+
+# New Status
+
+Since RTBKit is supposed to be a high performance software, we didn't want Unicode support to dramatically decrease performances. We then decided to make a little experiment to check if improving support for Unicode in RTBKt would have an impact or not.
+
+## The new UnicodeString class
+
+As said before, in RTBKit, we choosed to make our own Utf8String class rather than storing our unicode strngs in a plain std::string. That way, we can type-safely identify which strings are Unicode, and which strings are not supposed to contain any non-ascii characters (std::string). 
+Now, the generic `UnicodeString` holds a generic Unicode string. The `UnicodeString` can either encode the string in UTF8 or UTF32. 
+
+That being said, we decided to run an experiment with UTF8 to determine if replacing more and more strings in RTBKit by UnicodeString would have an impact or not. For the experiment, we collected two metrics:
+
+* QPS
+* auctionTotalTimeMs
+
+Below are the results:
+
+## Couple of UTF8 strings
+
+### QPS
+
+**Without Filters**
+
+![UTF8_1](images/requests_UTF8_2.png)
+![UTF8_2](images/requests_UTF8_3.png)
+
+**With Filters**
+
+![UTF8_filter](images/requests_UTF8_filter.png)
+
+### auctionTotalTimeMs
+
+**Without Filters**
+
+![auctionTotalTimeMs_1](images/auctionTotalTimeMs_upper98_UTF8_2.png)
+![auctionTotalTimeMs_2](images/auctionTotalTimeMs_upper98_UTF8_3.png)
+
+**With Filters**
+
+
+![auctionTotalTimeMs_filter](images/auctionTotalTimeMs_upper98_UTF8_filter.png)
+
+## UTF8 strings everywhere (except where ascii is guaranteed)
+
+### QPS
+
+**Without flters**
+
+![UTF8_1_everywhere](images/requests_UTF8-everywhere.png)
+![UTF8_2_everywhere](images/requests_UTF8-everywhere_2.png)
+
+**With filters**
+
+![UTF8_1_everywhere_filter](images/requests_UTF8-everywhere_filter.png)
+
+### auctionTotalTimeMs
+
+**Without Filters**
+
+![auctionTotalTimeMs_1_everywhere](images/auctionTotalTimeMs_upper98_UTF8-everywhere.png)
+![auctionTotalTimeMs_2_everywhere](images/auctionTotalTimeMs_upper98_UTF8-everywhere_2.png)
+
+**With Filters**
+
+![auctionTotalTimeMs_filter_everywhere](images/auctionTotalTimeMs_upper98_UTF8-everywhere_filter.png)
