@@ -57,6 +57,8 @@ Below are the results:
 
 ## Couple of UTF8 strings
 
+This is the initial state of RTBKit where only a couple of strings where marked UTF8.
+
 ### QPS
 
 **Without Filters**
@@ -64,9 +66,13 @@ Below are the results:
 ![UTF8_1](images/requests_UTF8_2.png)
 ![UTF8_2](images/requests_UTF8_3.png)
 
+Without filters, we can observe on theses graphics that the mean QPS is ~6250
+
 **With Filters**
 
 ![UTF8_filter](images/requests_UTF8_filter.png)
+
+With filters, the mean QPS is ~6200
 
 ### auctionTotalTimeMs
 
@@ -88,6 +94,8 @@ Below are the results:
 
 ![UTF8_1_everywhere](images/requests_UTF8-everywhere.png)
 ![UTF8_2_everywhere](images/requests_UTF8-everywhere_2.png)
+
+Despite the huge spike in the second graph, the mean QPS stays stable to ~6250
 
 **With filters**
 
