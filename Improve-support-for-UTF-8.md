@@ -111,3 +111,7 @@ Despite the huge spike in the second graph, the mean QPS stays stable to ~6250
 **With Filters**
 
 ![auctionTotalTimeMs_filter_everywhere](images/auctionTotalTimeMs_upper98_UTF8-everywhere_filter.png)
+
+# Conclusions
+
+By looking the two metrics, it is impossible to identify a clear difference between the two experiments (couple of unicode strings versus nearly all the strings in Unicode).
