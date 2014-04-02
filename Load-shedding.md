@@ -4,7 +4,7 @@ Here we'll give an overview of how RTBKit copes in high load scenario. We'll sta
 
 Before we can start shedding load, we first have to detect whether our system is being strained or not. To do this, we introduced a new component into RTBKit called the Loop Monitor whose job is to monitor the [duty cycles](http://en.wikipedia.org/wiki/Duty_cycle) of the various message loops that form the basis of RTBKit's event handling mechanism. It will produce a series of values between 0 and 1 where 0 indicates a loop that is completely idle and 1 indicates a loop that is operating a maximum capacity.
 
-The loop monitor will periodically sample the load of each message loops within a component. These samples will be published to carbon under the key pattern `<installation>.<node>.<component>.loopMonitor.<loop>` and the the highest load of all the loops will be published under `<installation>.<node>.<component>.loopMonitor.maxLoad`. These keys can be monitored by outside tools like zabbix to raise alerts or automatically spin up new instances of a service. Note that we're also planing to publish these values to a REST api in a future release of RTBKit.
+The loop monitor will periodically sample the load of each message loops within a component. These samples will be published to carbon under the key pattern `<installation>.<node>.<component>.loopMonitor.<loop>` . These keys can be monitored by outside tools like zabbix to raise alerts or automatically spin up new instances of a service. Note that we're also planing to publish these values to a REST api in a future release of RTBKit.
 
 # Load Stabilizer #
 
