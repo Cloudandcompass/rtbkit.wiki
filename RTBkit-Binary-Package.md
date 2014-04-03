@@ -44,7 +44,7 @@ $ zkServer.sh start
 $ mock_exchange_runner >& /tmp/mock_exchange_runner.out &
 </pre>
 
-and from this on, you can run the demo stack, as explained [here](https://github.com/rtbkit/rtbkit/wiki/Demo-Stack).
+and from this point on, you can run the demo stack, as explained [here](https://github.com/rtbkit/rtbkit/wiki/Demo-Stack).
 Note that all the examples and demo, can be built from the `examples` directory, by running the command `make`. You may want to edit the Makefile in order to suit your needs -- for example, to add support for your own source files. Yet, everything in this makefile, is usable as it is, provided that you have sourced the environment file, as on line 4 in the snippets above. 
 With this respect, it is also to be noted that the `examples` directory contains samples, which can be used in order to bootstrap the development of your own processes (e.g., bidding_agent_ex, ...).
 
