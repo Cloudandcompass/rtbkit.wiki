@@ -1,11 +1,13 @@
-We now describe RTBkit Binary Package, or an alternative way to work with RTBkit binary distribution.
-So far, the only way to work with RTBkit, as described [here](https://github.com/rtbkit/rtbkit/wiki/Getting-Started), was to build from source a collection of dependency softwares, and then build from the source the RTBkit libraries and binaries, from the development tree, usually ending with the commands: 
-<pre>
-$ make compile
-$ make test
-</pre>
+Over time, the notion of roles appeared within the RTBkit ecosystem.
+* Some people are interested in RTBkit, because they want to evolve it, contribute to it and so forth: these people usually work from the Github repository; submit patches or pull requests ..
+* Some people are interested in RTBkit, because they have campaigns to run; these people usually do not give much importance about how RTBkit is built, its internals, it's internal architecture, ...; but they are rather concerned about how to write bidding agents or augmentors, how to deploy it, to configure it, budget management, reporting, fail over, and so forth. 
 
-It is now possible to construct what is called a `binary package`, and use it in order deploy and work with RTBkit, **without having to rebuild** from the distribution tree, as before.
+We now describe RTBkit Binary Package, or an alternative way to work with RTBkit  when you belong to the second category above. 
+
+It is now possible to construct a binary package and use it to **deploy and work with RTBkit, without having to rebuild** from the distribution tree, as before. The only invocation of `make` would be to build the sample, or develop (e.g., a bidding agent, or an augmentor).
+
+By definition, an RTBkit Binary Package ought to contain *everything* you need when you belong to the second category above. Every exception to this rule, should be considered a bug and submitted to us. 
+
 
 ## 1) how to build a RTBkit Binary Package
 The RTBkit root directory contains a Python script which can be used in order to build an RTBkit Binary Package. 
