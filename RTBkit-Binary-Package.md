@@ -7,7 +7,7 @@ $ make test
 
 It is now possible to construct what is called a `binary package`, and use it in order deploy and work with RTBkit, **without having to rebuild** from the distribution tree, as before.
 
-## 1) how to build an RTBkit Binary Package
+## 1) how to build a RTBkit Binary Package
 The RTBkit root directory contains a Python script which can be used in order to build an RTBkit Binary Package. 
 <pre>
 $ ./export_binary.py 
@@ -26,7 +26,7 @@ $ ./export_binary.py  --rtbkit_root . --local_root ../local
 </pre>
 and as a result, will produced a compressed tarball, which unless the `--prefix` option is used, will be named: `rtbkit-YYYYMMDD.tar.bz2`, such as: `rtbkit-20140401.tar.bz2`
 
-## 2) how to use RTBkit Binary Package
+## 2) how to use a RTBkit Binary Package
 
 Once built according to the procedure described above, then tarball can be distributed and used on any Ubuntu 12.04LTS machine:
 
