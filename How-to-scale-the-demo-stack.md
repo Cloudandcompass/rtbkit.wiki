@@ -199,10 +199,7 @@ Generating bid request can be intensive. We'll use `st4` for that.
             "root": ".",
             "path": "build/x86_64/bin/mock_exchange_runner",
             "arg": [
-                "-b", "st2.staging:12339",
-                "-b", "st3.staging:12339",
-                "-w", "st1.staging:12340",
-                "-t", "8"
+                "-f", "mock-exchange-config.json"
             ],
             "log": true
         }
@@ -212,9 +209,51 @@ Generating bid request can be intensive. We'll use `st4` for that.
 
 For convenience, this node is also present in the file `sample.launch.scale.json`.
 
-Note that here, the URLs of the routers and the ad server needs to be specified explicitly to the mock exchange. To avoid the need for a load balancer, the mock exchange supports the publication of bid requests to multiple endpoints. Those URLs should be edited to reflect your situation.
+The Mock Exchange has its own configuration file. An exemple of such a configuration file
+is present in the examples/mock-exchange-config.json.
 
-The last parameter represents the number of worker threads that the mock exchange will use. Increasing this number will increase the maximum QPS.
+```
+{
+    "workers": [
+        {
+            "threads": 8,
+            "bids": {
+                "type": "mock",
+                "url": "st2.staging:12339"
+            },
+            "wins": {
+                "type": "mock",
+                "url": "st1.staging:12340"
+            },
+            "events": {
+                "type": "mock",
+                "url": "st1.staging:12341"
+            }
+        },
+
+        {
+            "threads": 8,
+            "bids": {
+                "type": "mock",
+                "url": "st3.staging:12339"
+            },
+            "wins": {
+                "type": "mock",
+                "url": "st1.staging:12340"
+            },
+            "events": {
+                "type": "mock",
+                "url": "st1.staging:12341"
+            }
+        }
+    ]
+}
+```
+
+To avoid the need for a load balancer, the mock exchange supports the publication of bid requests to multiple endpoints. Here, an endpoint is represented by a worker, this is why we have 2 workers.
+Note that here, the URLs of the routers and the ad server needs to be specified explicitly to the mock exchange. Those URLs should be edited to reflect your situation.
+
+The threads parameter represents the number of worker threads that the mock exchange will use. Increasing this number will increase the maximum QPS.
 
 # Does it work?
 
