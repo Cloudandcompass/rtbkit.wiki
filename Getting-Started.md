@@ -2,7 +2,7 @@ This guide will show you how to set up a machine and user environment to build R
 
 There are three levels of setup: 
 
-1. you need need to have a machine with all the right packages installed
+1. you need to have a machine with all the right packages installed
 1. you need to install some packages within a user's home directory
 1. you need to build RTBkit.
 
