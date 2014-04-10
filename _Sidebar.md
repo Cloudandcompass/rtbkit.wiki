@@ -10,6 +10,7 @@
     * [[How to scale the demo stack]]
 * [[Integration Endpoints]]
     * [[Standard Ad Server Protocol]]
+* [[RTBkit Binary Package]]
 
 ###System Description
 * [[Architecture]]
