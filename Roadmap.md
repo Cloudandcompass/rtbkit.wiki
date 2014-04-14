@@ -8,7 +8,7 @@ Please refer to the [Architecture document](Architecture) for a detailed descrip
 
 ## 2014 Priorities
 
-### UTF-8 Support (In Progress - Q1 2014)
+### UTF-8 Support (Done)
 The goal is to support internationalization throughout the RTBKit stack
 ### Unified Configuration (In Progress Q1 2014)
 Currently many parameters are either hard-coded or located in the boostrap.json file. The goal is to group all configurable parameters in one central location
@@ -23,7 +23,7 @@ The goal is to increase the number exchanges that are supported by RTBKit. Based
 ### Performance benchmarking
 The goal is to develop a set of tools that will allow the generation of performance benchmarks for RTBKit as a whole as well as individual components including third party components such as Graphite and Zookeeper. This will make it easy to measure the impact of changes on system performance.
 
-### Alternative build system and packaging
+### Alternative build system and packaging 
 The goal is to explore alternative and more standard methods for building and packaging for RTBKit.
 
 
