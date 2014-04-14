@@ -84,7 +84,7 @@ To make things simpler, we have created a launcher application that starts those
 
 Simply run:
 
-	../build/x86_64/bin/launcher --node localhost --script ./launch.sh sample.launch.json
+	./build/x86_64/bin/launcher --node localhost --script ./launch.sh rtbkit/sample.launch.json
 	./launch.sh
 
 This should start a `tmux` session that looks like the following:
