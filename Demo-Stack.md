@@ -44,6 +44,12 @@ and run :
 
 	/opt/graphite/bin/carbon-cache.py start
 
+If you have an error while executing that script, run:
+
+        sudo pip install 'Twisted<12.0'
+
+because newer versions of Twisted doesn't run very well with graphite.
+
 Now, to setup Graphite itself, follow the installation instructions on the web site and configure your web server accordingly.
 
 Then, don't forget to edit the file `sample.bootstrap.json` and add the location of your carbon service accordingly e.g. `localhost:2003`. This will enable all services to start logging metrics to the Carbon database. More information about this can be found [here](Monitoring-using-graphite).
