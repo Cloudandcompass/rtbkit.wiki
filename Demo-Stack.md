@@ -46,7 +46,7 @@ and run :
 
 If you have an error while executing that script, run:
 
-        sudo pip install 'Twisted<12.0'
+	sudo pip install 'Twisted<12.0'
 
 because newer versions of Twisted doesn't run very well with graphite.
 
