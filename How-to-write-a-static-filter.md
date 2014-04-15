@@ -12,7 +12,11 @@ Note that static filters can only filter based on the content of the bid request
 
 # Config Filter VS Creative Filter #
 
-First step to building a filter is to determine whether you'll be filtering on creatives or on configs. While both types resides on the same basic framwork, creative filters have specialized utilities aimed at reducing the boiler-plate code to get up and running. If your filter requires information specific to creatives or impressions (format, position on the page, etc.) then you want a creative filter which should derive from the [`CreativeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L26) class. Otherwise you should derive your filter from the [`FilterBaseT`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_filters.h#L24) class. Both these classes uses the [curiously recurring template pattern](http://en.wikipedia.org/wiki/Curiously_recurring_template_pattern) which means that your class should be provided as the template parameter like so:
+First step to building a filter is to determine whether you'll be filtering on creatives or on configurations. While both types resides on the same basic framework, creative filters have specialized utilities aimed at reducing the boiler-plate code to get up and running. 
+
+Creative filters should be used whenever a fitler requires information specific to creatives or impressions (format, position on the page, etc.). In this case your filter should derive from the  [`CreativeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L26) base class. Otherwise you should derive your filter from the [`FilterBaseT`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_filters.h#L24) class. 
+
+Both these base classes uses the [curiously recurring template pattern](http://en.wikipedia.org/wiki/Curiously_recurring_template_pattern) to keep boiler-plate code down to a minimum. Deriving from these base clases will look like this:
 
 ```c++
 struct MyFilter : public FilterBaseT<MyFilter>
@@ -23,7 +27,7 @@ struct MyFilter : public FilterBaseT<MyFilter>
 };
 ```
 
-You'll also need to provide a name which will be used to record metrics in graphite and a priority which will be used to determine in which orders the filters will be executed. The filters are sorted by priorities in ascending order where the smallest priority is executed first. Note that the RTBKit filters have [preset priorities](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/priority.h).
+As you'll notice, the filter needs to provide a name (used to record metrics in graphite) and a priority (used to determine when the filter will be executed). The filters are sorted in ascending order by the router where the smallest priority is executed first. Note that the RTBKit filters have [preset priorities](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/priority.h).
 
 
 # Basic Iterative Filter #
