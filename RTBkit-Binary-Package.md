@@ -34,8 +34,7 @@ Once built according to the procedure described above, then tarball can be distr
 
 <pre>
 $ tar jxf rtbkit-20140401.tar.bz2
-$ cd rtbkit-20140401.tar.bz2
-$ cd rtbkit-20140401.tar.bz2
+$ cd rtbkit-20140401
 $ source rtbkit-20140401.env.sh
 $ cd examples 
 $ make -j4
