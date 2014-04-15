@@ -17,7 +17,7 @@ First step to building a filter is to determine whether you'll be filtering on c
 ```c++
 struct MyFilter : public FilterBaseT<MyFilter>
 {
-	static constexpr const char* name = MyFilter;
+	static constexpr const char* name = "MyFilter";
     unsigned priority() const { return 10; }
 	// ...
 };
@@ -33,7 +33,7 @@ Since building filters using lookup tables and preprocessing can be become prett
 ```c++
 struct MyIterativeFilter : public IterativeFilter<MyIterativeFilter>
 {
-	static constexpr const char* name = MyFilter;
+	static constexpr const char* name = "MyIterativeFilter";
     unsigned priority() const { return 10; }
 	bool filterConfig(FilterState& state, const AgentConfig& config) const
 	{
@@ -48,16 +48,80 @@ For RTBKit to know about your filter, you'll need to register with the [`FilterR
 
 ```c++
 namespace {
-struct InitFilters
+struct InitFilter
 {
-    InitFilters()
+    InitFilter()
     {
         RTBKIT::FilterRegistry::registerFilter<MyIterativeFilter>();
     }
-} initFilters;
+} initFilter;
 } // namespace anonymous
 ```
 
 As you can see, iterative filters are pretty easy to create. The downside is that it needs to iterate over every configuration and creative combination which means that it doesn't scale too well when dealing with hundreds of agent configuration. It's usually best to start with a simple iterative filter and move on to an optimized filter if it's not keeping up.
 
-# ConfigSet and CreativeMatrix #
+
+# ConfigSet, CreativeMatrix and FilterState #
+
+To write an optimized filter, you'll be basing yourself on 3 building blocks provided by RTBKit: [`ConfigSet`](), [`CreativeMatrix`]() and [`FilterState`]().
+
+Whenever a new configuration is added to a router, the filtering framework will automatically assign a unique id to that config. This id is used to construct and manipulate `ConfigSet` and `CreativeMatrix` objects. `ConfigSet` represents a set of config by their ids and internally is implemented as a dynamic bitfield. `CreativeMatrix` represents the set of active creatives for each configurations and internally is implemented as a vector of `ConfigSet` objects. Both of these classes provides the basic set operands union (bitwise or), intersection (bitwise and) and difference (bitwise xor) along with negate (bitwise not).
+
+Note that a frequent source of confusion with `CreativeMatrix` is that its index is creative major and config minor. In other words, to access the creative `i` of the config `j` on matrix `creatives` you would use the following: `creatives[i][j]`.
+
+Finally, [`FilterState`]() holds the current state of the filtering for a given bid request which includes the bid request itself, the originating exchange connector, the current config set and a creative matrix for each impressions of the bid request. The `narrow` functions are used to apply the interset operand to either the creative matrices or the config set. This is how you tell the filtering framework that a config/creative is not available for a given agent. This also means that it's impossible for a filter to add a config or creative that was filtered out by a previous filter.
+
+
+# Writting a Filter #
+
+Now that we have our basic building blocks we can go ahead and re-write our filter such that it pre-processes our configs.
+
+```c++
+struct MyFastFilter : public IterativeFilter<MyFastFilter>
+{
+	static constexpr const char* name = "MyFastFilter";
+    unsigned priority() const { return 10; }
+
+	std::unordered_map<unsigned, ConfigSet> data;
+
+	void setConfig(unsigned cfgId, const AgentConfig& cfg, bool value)
+	{
+		data[cfg.externalId].set(cfgId, value);
+	}
+
+	bool filter(FilterState& state) const
+	{
+		auto& configs = data[state.request.ext["id"].asInt()];
+		state.narrowConfig(configs);
+	}
+};
+```
+
+The `setConfig` function is called by the filtering framework whenever a new config is added or removed from the router. This allows us to preprocess the config before we start filtering. In this case we build a table where each external id is associated with the set of configs that contains that external id. When it's time to do the filtering, we simply do a lookup in the table for the bid request's id which nets us all the configs that are valid for that bid request. Finally, we use the `narrowConfig` function to remove any configs from the state that don't have our external id.
+
+The astute reader may have noticed that we're not using any locking to modify the internal state of the filter. The filtering framwork actually provides a completely thread-safe environment in which to write your filters such that you never have to worry about thread-safety. This is accomplished via [RCU]() and requires that your filter be copiable and doesn't modify its state while filtering (hence the const on the filter function).
+
+Additionally, the filtering framework also provides a set of graphite keys based on the filter name which gives you information about the average latency of the filter, how often it filters out a particular account, how often it leads to an empty set, etc.
+
+# Going Forward #
+
+Note that the filter from the previous section is rather simple and generally [things will get much more complicated](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/static_filters.cc#L52). Luckily, RTBKit provides a number of generic filter building blocks which can be composed to create complicated filters. Here's a quick rundown of the various building blocks currently available:
+
+* [`IncludeExcludeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_filters.h#L529)
+* [`CreativeIncludeExcludeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L278)
+* [`ListFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_filters.h#L412)
+* [`CreativeListFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L221)
+* [`RegexFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_filters.h#L323)
+* [`CreativeRegexFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L127)
+* [`IntervalFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_filters.h#L110)
+* [`DomainFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_filters.h#L234)
+
+While explaining these building blocks is out of scope for this tutorial, there are multiple examples in the existing RTBKit filters which can be found here:
+
+* [static filters](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/static_filters.h)
+* [creative filters](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/creative_filters.h)
+
+Finally, testing is an important part of writting a filter and RTBKit also provides a number of [utilities](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/testing/utils.h) for testing your filters. Yet again, explaining these utilities is out of scope for this tutorail but you can find several examples in the existing RTBKit tests:
+
+* [static filters](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/testing/static_filters_test.cc)
+* [creative filters](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/testing/creative_filters_test.cc)
