@@ -7,7 +7,7 @@ Static filtering in RTBKit has two goals: 1) determine which agent is interested
 
 Since filtering is executed on thousands of bid requests per second, it needs to fast and scale as the number of agent configuration grows. To achieve this, allows filters to preprocess configs to build efficient look up tables that uses bitfields to quickly compose and manipulate sets of configurations and their creatives.
 
-Before you start writting a static filter you first need to determine if it's the right construct for your use case. Generally, if all the information you need to filter a bid request is in the bid request and the agent configuration then, yes, you should go ahead and write a new filter. Otherwise, you're better off writting an [augmentor]() and using the dynamic filter instead.
+Before you start writting a static filter you first need to determine if it's the right construct for your use case. Generally, if all the information you need to filter a bid request is in the bid request and the agent configuration then, yes, you should go ahead and write a new filter. Otherwise, you're better off writting an [augmentor](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-augmentor) and using the dynamic filter instead.
 
 
 # Config Filter VS Creative Filter #
@@ -28,7 +28,7 @@ You'll also need to provide a name which will be used to record metrics in graph
 
 # Basic Iterative Filter #
 
-Since building filters using lookup tables and preprocessing can be become pretty complicated, it's recommended that you start off with a simple iterative filter instead. An iterative filter is a filter that derives from either the [`IterativeFilter`]() class or the [`CreativeIterativeFilter`]() class and provides a simple interface whereby the filter function can return a simple true or false result. You can find an example below:
+Since building filters using lookup tables and preprocessing can be become pretty complicated, it's recommended that you start off with a simple iterative filter instead. An iterative filter is a filter that derives from either the [`IterativeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_filters.h#L58) class or the [`CreativeIterativeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L70) class and provides a simple interface whereby the filter function can return a simple true or false result. You can find an example below:
 
 ```c++
 struct MyIterativeFilter : public IterativeFilter<MyIterativeFilter>
@@ -42,9 +42,9 @@ struct MyIterativeFilter : public IterativeFilter<MyIterativeFilter>
 };
 ```
 
-This filter simply states a config is interested in a bid requests only if the bid request has it's external id in its `ext.id` field. Creating an iterative creative filter is generally the same but you'll need to derive from the [`filterCreative`]() function instead.
+This filter simply states a config is interested in a bid requests only if the bid request has it's external id in its `ext.id` field. Creating an iterative creative filter is generally the same but you'll need to derive from the [`filterCreative`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L70) function instead.
 
-For RTBKit to know about your filter, you'll need to register with the [`FilterRegistry`]() in a cpp file like so:
+For RTBKit to know about your filter, you'll need to register with the [`FilterRegistry`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L435) in a cpp file like so:
 
 ```c++
 namespace {
@@ -63,13 +63,13 @@ As you can see, iterative filters are pretty easy to create. The downside is tha
 
 # ConfigSet, CreativeMatrix and FilterState #
 
-To write an optimized filter, you'll be basing yourself on 3 building blocks provided by RTBKit: [`ConfigSet`](), [`CreativeMatrix`]() and [`FilterState`]().
+To write an optimized filter, you'll be basing yourself on 3 building blocks provided by RTBKit: [`ConfigSet`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L34), [`CreativeMatrix`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L201) and [`FilterState`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L329).
 
 Whenever a new configuration is added to a router, the filtering framework will automatically assign a unique id to that config. This id is used to construct and manipulate `ConfigSet` and `CreativeMatrix` objects. `ConfigSet` represents a set of config by their ids and internally is implemented as a dynamic bitfield. `CreativeMatrix` represents the set of active creatives for each configurations and internally is implemented as a vector of `ConfigSet` objects. Both of these classes provides the basic set operands union (bitwise or), intersection (bitwise and) and difference (bitwise xor) along with negate (bitwise not).
 
 Note that a frequent source of confusion with `CreativeMatrix` is that its index is creative major and config minor. In other words, to access the creative `i` of the config `j` on matrix `creatives` you would use the following: `creatives[i][j]`.
 
-Finally, [`FilterState`]() holds the current state of the filtering for a given bid request which includes the bid request itself, the originating exchange connector, the current config set and a creative matrix for each impressions of the bid request. The `narrow` functions are used to apply the interset operand to either the creative matrices or the config set. This is how you tell the filtering framework that a config/creative is not available for a given agent. This also means that it's impossible for a filter to add a config or creative that was filtered out by a previous filter.
+Finally, [`FilterState`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L329) holds the current state of the filtering for a given bid request which includes the bid request itself, the originating exchange connector, the current config set and a creative matrix for each impressions of the bid request. The `narrow` functions are used to apply the interset operand to either the creative matrices or the config set. This is how you tell the filtering framework that a config/creative is not available for a given agent. This also means that it's impossible for a filter to add a config or creative that was filtered out by a previous filter.
 
 
 # Writting a Filter #
@@ -99,7 +99,7 @@ struct MyFastFilter : public IterativeFilter<MyFastFilter>
 
 The `setConfig` function is called by the filtering framework whenever a new config is added or removed from the router. This allows us to preprocess the config before we start filtering. In this case we build a table where each external id is associated with the set of configs that contains that external id. When it's time to do the filtering, we simply do a lookup in the table for the bid request's id which nets us all the configs that are valid for that bid request. Finally, we use the `narrowConfig` function to remove any configs from the state that don't have our external id.
 
-The astute reader may have noticed that we're not using any locking to modify the internal state of the filter. The filtering framwork actually provides a completely thread-safe environment in which to write your filters such that you never have to worry about thread-safety. This is accomplished via [RCU]() and requires that your filter be copiable and doesn't modify its state while filtering (hence the const on the filter function).
+The astute reader may have noticed that we're not using any locking to modify the internal state of the filter. The filtering framwork actually provides a completely thread-safe environment in which to write your filters such that you never have to worry about thread-safety. This is accomplished via [RCU](http://en.wikipedia.org/wiki/Read-copy-update) and requires that your filter be copiable and doesn't modify its state while filtering (hence the const on the filter function).
 
 Additionally, the filtering framework also provides a set of graphite keys based on the filter name which gives you information about the average latency of the filter, how often it filters out a particular account, how often it leads to an empty set, etc.
 
