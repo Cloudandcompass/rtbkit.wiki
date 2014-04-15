@@ -1,13 +1,13 @@
-In this wiki we'll give a brief introduction on how to write a new static filter for RTBKit. You can find further rational on the design of the filtering framework in the original [proposal](https://github.com/rtbkit/rtbkit/wiki/Filtering-Framework-Proposal).
+In this wiki we'll briefly describe how to write a new static filter for RTBKit based on the filtering framework. You can find further rational on the design of the filtering framework in the original [proposal](https://github.com/rtbkit/rtbkit/wiki/Filtering-Framework-Proposal).
 
 
 # Introduction #
 
-Static filtering in RTBKit has two goals: 1) determine which agent is interested in a bid request and 2) determine which creatives can be used to a given impression. RTBKit provides a framework that is capable of deriving 1) while calculating 2).
+Static filtering in RTBKit has two goals: 1) determine which agent is interested in a bid request and 2) determine which creatives can be used to bid on a given impression. To help us out, RTBKit provides a flexible filtering framework that can derive 1) while calculating 2).
 
-Since filtering is executed on thousands of bid requests per second, it needs to fast and scale as the number of agent configuration grows. To achieve this, allows filters to preprocess configs to build efficient look up tables that uses bitfields to quickly compose and manipulate sets of configurations and their creatives.
+Since each filters can be executed on thousands of bid requests per second, it needs to fast and scale as the number of agents in registered to a router grows. To achieve this, the filtering framework allows filters to preprocess configs to build efficient look-up tables that uses bitfields to quickly compose and manipulate sets of configurations and their creatives.
 
-Before you start writting a static filter you first need to determine if it's the right construct for your use case. Generally, if all the information you need to filter a bid request is in the bid request and the agent configuration then, yes, you should go ahead and write a new filter. Otherwise, you're better off writting an [augmentor](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-augmentor) and using the dynamic filter instead.
+Note that static filters can only filter based on the content of the bid request and the agent configuration. To use external data for filtering you'll need to write an augmenter [augmentor](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-augmentor).
 
 
 # Config Filter VS Creative Filter #
