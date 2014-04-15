@@ -103,15 +103,16 @@ struct MyFastFilter : public IterativeFilter<MyFastFilter>
 };
 ```
 
-The `setConfig` function is called by the filtering framework whenever a new config is added or removed from the router. This allows us to preprocess the config before we start filtering. In this case we build a table where each external id is associated with the set of configs that contains that external id. When it's time to do the filtering, we simply do a lookup in the table for the bid request's id which nets us all the configs that are valid for that bid request. Finally, we use the `narrowConfig` function to remove any configs from the state that don't have our external id.
+The `setConfig` function is called by the filtering framework whenever a new config is added or removed from the router. This allows us to preprocess the config before we start filtering. In this case we build a table where each external id is associated with the set of configs that contains that external id. When it's time to do the filtering, we simply look for the bid requests id in the table and to get all the configs that are valid for that bid request. Finally, we filter out any configurations that don't contain our external id using the `narrowConfig` function.
 
 The astute reader may have noticed that we're not using any locking to modify the internal state of the filter. The filtering framwork actually provides a completely thread-safe environment in which to write your filters such that you never have to worry about thread-safety. This is accomplished via [RCU](http://en.wikipedia.org/wiki/Read-copy-update) and requires that your filter be copiable and doesn't modify its state while filtering (hence the const on the filter function).
 
 Additionally, the filtering framework also provides a set of graphite keys based on the filter name which gives you information about the average latency of the filter, how often it filters out a particular account, how often it leads to an empty set, etc.
 
+
 # Going Forward #
 
-Note that the filter from the previous section is rather simple and generally [things will get much more complicated](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/static_filters.cc#L52). Luckily, RTBKit provides a number of generic filter building blocks which can be composed to create complicated filters. Here's a quick rundown of the various building blocks currently available:
+Note that the filter from the previous section is rather simple and generally [things will get much more complicated](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/static_filters.cc#L52). Luckily, RTBKit provides a number of generic filters which can be composed to quickly created interesting filters. Here's a quick rundown of the various building blocks currently available:
 
 * [`IncludeExcludeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_filters.h#L529)
 * [`CreativeIncludeExcludeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L278)
@@ -127,7 +128,7 @@ While explaining these building blocks is out of scope for this tutorial, there 
 * [static filters](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/static_filters.h)
 * [creative filters](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/creative_filters.h)
 
-Finally, testing is an important part of writting a filter and RTBKit also provides a number of [utilities](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/testing/utils.h) for testing your filters. Yet again, explaining these utilities is out of scope for this tutorail but you can find several examples in the existing RTBKit tests:
+Finally, testing is an important part of writting a filter and RTBKit also provides a number of [utilities](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/testing/utils.h) for testing your filters. Yet again, explaining these utilities is out of scope for this tutorial but you can find several examples in the existing RTBKit tests:
 
 * [static filters](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/testing/static_filters_test.cc)
 * [creative filters](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/testing/creative_filters_test.cc)
