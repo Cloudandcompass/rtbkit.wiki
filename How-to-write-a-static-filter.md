@@ -128,7 +128,7 @@ While explaining these building blocks is out of scope for this tutorial, there 
 * [static filters](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/static_filters.h)
 * [creative filters](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/creative_filters.h)
 
-Finally, testing is an important part of writting a filter and RTBKit also provides a number of [utilities](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/testing/utils.h) for testing your filters. Once again, explaining these utilities is out of scope for this tutorial but you can find several examples in the existing RTBKit tests:
+Finally, testing is an important part of writing a filter and RTBKit also provides a number of [utilities](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/testing/utils.h) for testing your filters. Once again, explaining these utilities is out of scope for this tutorial but you can find several examples in the existing RTBKit tests:
 
 * [static filters](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/testing/static_filters_test.cc)
 * [creative filters](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/testing/creative_filters_test.cc)
