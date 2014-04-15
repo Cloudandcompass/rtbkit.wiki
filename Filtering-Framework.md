@@ -1,4 +1,4 @@
-In this wiki we'll give a brief introduction on how to write a new static filter for RTBKit.
+In this wiki we'll give a brief introduction on how to write a new static filter for RTBKit. You can find further rational on the design of the filtering framework in the original [proposal](https://github.com/rtbkit/rtbkit/wiki/Filtering-Framework-Proposal).
 
 
 # Introduction #
