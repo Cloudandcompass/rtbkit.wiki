@@ -69,18 +69,18 @@ As you can see, iterative filters are pretty easy to create. The downside is tha
 
 # ConfigSet, CreativeMatrix and FilterState #
 
-To write an optimized filter, you'll be basing yourself on 3 building blocks provided by RTBKit: [`ConfigSet`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L34), [`CreativeMatrix`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L201) and [`FilterState`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L329).
+Optimized filters will usually base themselves on three building blocks: [`ConfigSet`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L34), [`CreativeMatrix`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L201) and [`FilterState`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L329).
 
-Whenever a new configuration is added to a router, the filtering framework will automatically assign a unique id to that config. This id is used to construct and manipulate `ConfigSet` and `CreativeMatrix` objects. `ConfigSet` represents a set of config by their ids and internally is implemented as a dynamic bitfield. `CreativeMatrix` represents the set of active creatives for each configurations and internally is implemented as a vector of `ConfigSet` objects. Both of these classes provides the basic set operands union (bitwise or), intersection (bitwise and) and difference (bitwise xor) along with negate (bitwise not).
+Whenever a new configuration is added to a router, the filtering framework will automatically assign a unique id to that config. This id is used to construct and manipulate `ConfigSet` and `CreativeMatrix` objects. `ConfigSet` represents a set of config by their ids and internally is implemented as a dynamic bitfield. `CreativeMatrix` represents the set of active creatives for each configurations and internally is implemented as a vector of `ConfigSet` objects. Both classes provides the basic set operands union (bitwise or), intersection (bitwise and) and difference (bitwise xor) along with negate (bitwise not).
 
 Note that a frequent source of confusion with `CreativeMatrix` is that its index is creative major and config minor. In other words, to access the creative `i` of the config `j` on matrix `creatives` you would use the following: `creatives[i][j]`.
 
-Finally, [`FilterState`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L329) holds the current state of the filtering for a given bid request which includes the bid request itself, the originating exchange connector, the current config set and a creative matrix for each impressions of the bid request. The `narrow` functions are used to apply the interset operand to either the creative matrices or the config set. This is how you tell the filtering framework that a config/creative is not available for a given agent. This also means that it's impossible for a filter to add a config or creative that was filtered out by a previous filter.
+Finally, [`FilterState`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L329) holds the current state of the filtering for a given bid request which includes: the bid request itself, the originating exchange connector, the current config set and a creative matrix for each impressions of the bid request. The `narrow` functions are used to apply the interset operand to either the creative matrices or the config set. Note that it's important to always call one of the narrow functions in your filter because you're otherwise not altering the state and therefor your filter has no effect. Also note that `FilterState` only provides intersect operands and it's therefor impossible to add a configuration that was filtered by a previous filter.
 
 
-# Writting a Filter #
+# Writting an Optimized Filter #
 
-Now that we have our basic building blocks we can go ahead and re-write our filter such that it pre-processes our configs.
+Now that we have our basic building blocks, we can go ahead and re-write our filter such that it pre-processes our configs.
 
 ```c++
 struct MyFastFilter : public IterativeFilter<MyFastFilter>
