@@ -12,9 +12,9 @@ Note that static filters can only filter based on the content of the bid request
 
 # Config Filter VS Creative Filter #
 
-First step to building a filter is to determine whether you'll be filtering on creatives or on configurations. While both types resides on the same basic framework, creative filters have specialized utilities aimed at reducing the boiler-plate code to get up and running. 
+First step to building a filter is to determine whether you'll be filtering on creatives or on configurations. While both types resides on the same basic framework, creative filters have specialized utilities aimed at reducing the boiler-plate code to get up and running.
 
-Creative filters should be used whenever a fitler requires information specific to creatives or impressions (format, position on the page, etc.). In this case your filter should derive from the  [`CreativeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L26) base class. Otherwise you should derive your filter from the [`FilterBaseT`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_filters.h#L24) class. 
+Creative filters should be used whenever a fitler requires information specific to creatives or impressions (format, position on the page, etc.). In this case your filter should derive from  [`CreativeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L26). Otherwise you should derive your filter from [`FilterBaseT`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_filters.h#L24).
 
 Both these base classes uses the [curiously recurring template pattern](http://en.wikipedia.org/wiki/Curiously_recurring_template_pattern) to keep boiler-plate code down to a minimum. Deriving from these base clases will look like this:
 
@@ -32,7 +32,9 @@ As you'll notice, the filter needs to provide a name (used to record metrics in 
 
 # Basic Iterative Filter #
 
-Since building filters using lookup tables and preprocessing can be become pretty complicated, it's recommended that you start off with a simple iterative filter instead. An iterative filter is a filter that derives from either the [`IterativeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_filters.h#L58) class or the [`CreativeIterativeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L70) class and provides a simple interface whereby the filter function can return a simple true or false result. You can find an example below:
+Since building filters using lookup tables and preprocessing can become pretty complicated, it's recommended that you start off with a simple iterative filter instead. An iterative filter is a filter that derives from either [`IterativeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_filters.h#L58) or [`CreativeIterativeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L70) and provides a simple interface that allows the filter to process one configuration/creative at a time and return a simple true or false result.
+
+The following is a simple example where we want to keep only bid requests that have been tagged with a special id that matches a user provided id. This is a pretty common scenario when filtering is done upstream of the RTBKit router which is only used for routing requests to agents.
 
 ```c++
 struct MyIterativeFilter : public IterativeFilter<MyIterativeFilter>
@@ -46,9 +48,9 @@ struct MyIterativeFilter : public IterativeFilter<MyIterativeFilter>
 };
 ```
 
-This filter simply states a config is interested in a bid requests only if the bid request has it's external id in its `ext.id` field. Creating an iterative creative filter is generally the same but you'll need to derive from the [`filterCreative`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L70) function instead.
+Note that creating an iterative creative filter is generally the same but you'll need to override the [`filterCreative`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L70) function instead which also provides the impression and the creative that is being filtered on.
 
-For RTBKit to know about your filter, you'll need to register with the [`FilterRegistry`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L435) in a cpp file like so:
+For RTBKit to know about your filter, you'll need to register it with the [`FilterRegistry`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L435) like so:
 
 ```c++
 namespace {
@@ -62,7 +64,7 @@ struct InitFilter
 } // namespace anonymous
 ```
 
-As you can see, iterative filters are pretty easy to create. The downside is that it needs to iterate over every configuration and creative combination which means that it doesn't scale too well when dealing with hundreds of agent configuration. It's usually best to start with a simple iterative filter and move on to an optimized filter if it's not keeping up.
+As you can see, iterative filters are pretty easy to create. The downside is that it needs apply the filter for every single configuration and creatives which means that it doesn't scale too well when dealing with hundreds of configurations. That being said, it's still a good idea to start with a simple iterative filter and move on to an optimized filter (described below) if you notice performance problems.
 
 
 # ConfigSet, CreativeMatrix and FilterState #
