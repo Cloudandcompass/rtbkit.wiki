@@ -36,6 +36,7 @@
     * [[Agent Configuration and Filtering]]
 * [[How to write an augmentor]]
 * [[How to write a data logger]]
+* [[How to write a static filter]]
 * [[Monitoring using graphite]]
     * [[Graphite Keys]]
     * [[Using Graphite Keys to Trace Traffic]]
