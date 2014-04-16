@@ -128,6 +128,13 @@ What's left is to integrate in to an actual router. One way is to use the defaul
 
 For example, the OpenRTB exchange connector lives in `libopenrtb_exchange.so`.
 
+To create your `libNAME_exchange.so`, you can create your connector at /examples directory with the name you prefer, for example, myname_exchange_connector.h and myname_exchange_connector.cc, and add the following line to file /examples/examples.mk
+
+```
+$(eval $(call library,myname_exchange,myname_exchange_connector.cc,exchange))
+```
+After that, return to root directory /home/rtbkit and do `make`. It must create `libmyname_exchange.so`.
+
 Then, simply start the whole thing and specify a JSON configuration file. The actual configuration parameters are specific to the type of exchange and handled in the `configure` function of the `ExchangeConnector`. Here, we're simply relying on the existing configuration handling of the `HttpExchangeConnector` where those parameters are defined and documented. For example, this is where the number of worker threads is defined.
 
 ```
