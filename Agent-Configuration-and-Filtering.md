@@ -171,3 +171,37 @@ For example, if X is 'males in Germany', here is how these rules would apply:
 * Geo-location data is usually present in the bid request, and should be parsed by the Exchange Connector into the standard location fields in the bid request object, so the predefined `locationFilter` mechanism can be used.
 * Gender data is usually not present in the bid request, and so an augmenter would have to be built, which sets "genderMale" or "genderFemale" tags wich could then be used by augmenter-filters.
 * If gender data is present in the bid request, the Exchange Connector could parse that data into a `segment` and the `segmentFilter` mechanism could be used.
+
+
+###How do I user regular expressions for location filtering?
+
+When a bid request is received there's two level of location filtering that is applied by the router: 
+* per agent config
+* per creatives within the agent config.
+
+The filter is specified as an include/exclude filter which accepts regexes to be match against the following string: COUNTRY:REGION:CITY:POSTAL:DMA . 
+
+Here's an example:
+
+<pre>
+{
+    ...
+    "locationFilter": { "include": { "^CA", "^US" }, "exclude": { "^US:NY" } },
+    "creatives": [
+        { ... "locationFilter": { "include": { "^US" } },
+        { ... "locationFilter": { "include": { "^CA" } }
+    ],
+    ...
+}
+</pre>
+
+The top level filter in this example will only allow bid requests that originates from Canada the US but not from New-York. If this top level filter passes, each creatives will then be evaluated. The first creative will only be available for bidding if the bid request originates from the US and so on for the second creative.
+
+Note that while you could use far more complex regular expressions, this would significantly impact the performance of the filters and could drastically reduce the throughput of the router. It's better to keep the regexes as simple as possible.
+
+If you want to be able to create the config in C++-land. The following should work:
+
+<pre>
+    config.locationFilter.include = { L"^CA", L"^US" };
+    config.locationFilter.exclude = { L"^US:NY" };
+</pre>
