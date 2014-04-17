@@ -179,7 +179,7 @@ When a bid request is received there's two level of location filtering that is a
 * per agent config
 * per creatives within the agent config.
 
-The filter is specified as an include/exclude filter which accepts regexes to be match against the following string: COUNTRY:REGION:CITY:POSTAL:DMA . 
+The filter is specified as an include/exclude filter which accepts regexes to be match against the following string: COUNTRY:REGION:CITY:POSTAL:DMA:METRO . 
 
 Here's an example:
 
