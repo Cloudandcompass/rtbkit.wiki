@@ -7,7 +7,7 @@ Static filtering in RTBKit has two goals: 1) determine which agent is interested
 
 Since each filter can be executed on thousands of bid requests per second, it needs to be fast and scale as the number of agents registered to a router grows. To achieve this, the filtering framework allows filters to pre-process configs to build efficient look-up tables that use bitfields to quickly compose and manipulate sets of configurations and their creatives.
 
-Note that static filters can only filter based on the content of the bid request and the agent configuration. To use external data for filtering you'll need to write an augmenter [augmentor](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-augmentor).
+Note that static filters can only filter based on the content of the bid request and the agent configuration. To use external data for filtering you'll need to write an [augmentor](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-augmentor).
 
 
 # Config Filter VS Creative Filter #
