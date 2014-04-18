@@ -112,7 +112,7 @@ Additionally, the filtering framework also provides a set of graphite keys based
 
 # Going Forward #
 
-Note that the filter from the previous section is rather simple and generally [things will get much more complicated](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/static_filters.cc#L52). Luckily, RTBKit provides a number of generic filters which can be composed to quickly created interesting filters. Here's a quick rundown of the various building blocks currently available:
+Note that the filter from the previous section is rather simple and generally [things will get much more complicated](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/static_filters.cc#L52). Luckily, RTBKit provides a number of generic filters which can be composed to quickly create interesting filters. Here's a quick rundown of the various building blocks currently available:
 
 * [`IncludeExcludeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_filters.h#L529)
 * [`CreativeIncludeExcludeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L278)
