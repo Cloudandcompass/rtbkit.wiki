@@ -14,7 +14,7 @@ The format for the Impression Win data source is:
     "winPrice":NUMBER,     // Floating point
     "userIds":             // Optional
     {
-        "prov" : [STRING]
+        "prov" : STRING
     }
     "dataCost":NUMBER,     // Floating point, optional, default: 0.0
     "winMeta":OBJECT        // JSON Container for additional fields
@@ -53,7 +53,7 @@ The format for the Click data source is:
     "adSpotId":STRING,
     "userIds":             // Optional
     {
-        "prov" : [STRING]
+        "prov" : STRING
     }
     "event":STRING         // Value is always "CLICK"
 }
@@ -91,7 +91,7 @@ The format for an auction-matched Conversion data source, using `auctionId` and 
     "adSpotId":STRING,
     "userIds":             // Optional
     {
-        "prov" : [STRING]
+        "prov" : STRING
     }
     "event":STRING         // Value is always "conversion"
 }
@@ -107,7 +107,7 @@ An example:
     "adSpotId":"604356",
     "userIds": 
     {
-        "prov" : [STRING]
+        "prov" : STRING
     }
     "event":"CONVERSION"
 }
