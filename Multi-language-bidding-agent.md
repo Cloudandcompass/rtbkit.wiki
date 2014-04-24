@@ -34,7 +34,7 @@ Each of these messages is captured either by a string or a collection of strings
 
 ## simplified C++ interface: asynchronous.
 
-The current C++ bidding agent is half asynchronous: it sends synchronously to the router, and receives asynchronously from the router (more precisely, it sends synchronously its bid-response to a local queue, which are the processed asynchronously by the `MessageLoop`). Likewise, the first proposed simplified C++ interface is asynchronous: messages from the router are received via dedicated callbacks, also as described [here](https://github.com/jsulmont/rtbkit/blob/lightweight_api/lwrtb/bidder.h).
+The current C++ bidding agent is half asynchronous: it sends synchronously to the router, and receives asynchronously from the router (more precisely, it sends synchronously its bid-response to a local queue, which are the processed asynchronously by the `MessageLoop`). Likewise, the first proposed simplified C++ interface is asynchronous: messages from the router are received via dedicated callbacks, also as described [here](https://github.com/datacratic/rtbkit/blob/RTBKIT-504/rtbkit/lwrtb/bidder.h).
 
 ### swig file.
 
