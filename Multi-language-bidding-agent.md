@@ -48,16 +48,15 @@ Recent versions of SWIG provide for a feature called [cross language polymorphis
 In our case, the simplified C++ interface defines one callback object per message type, each with a virtual method `call`. This call back object needs to be extended in the exit language and the extension needs to override the inherited `call` method.  The simplified C++ interface also exposes a `doBid` method, which can be called from the exit language (typically in the the `call` method of the extended `BidRequest`).
 
 ### Example
-A [pull request](https://github.com/rtbkit/rtbkit/pull/100) against master has been submitted, which contains the various bits needed in order to run the a python bidder written against the swig file discussed above. This [pull request](https://github.com/jeremybarnes/jml-build/pull/5) will also be needed; it contains minor changes needed to for swig to spit the corrects files.
-A quick python example for a python bidder working with our current demo stack can be found [here](https://github.com/jsulmont/rtbkit/blob/lightweight_api/examples/bidder.py). 
+The tree contains the various bits needed in order to run the a python bidder written against the swig file discussed above. A quick python example for a python bidder working with our current demo stack can be found [here](https://github.com/datacratic/rtbkit/blob/RTBKIT-504/rtbkit/examples/bidder.py). 
 Once the build is done, all you have to do in order to run the example, is:
 <pre>
    export PYTHONPATH=`pwd`/build/x86_64/bin
-   python examples/bidder.py
+   python rtbkit/examples/bidder.py
 </pre>
 
-Please note that, the only things you need in order to use the simplified C++ library, are one header file (lwrtb.h) and one shared object (libwrtb.so). The header only includes standards C++ files. The shared object doesn't require any other library but classic C and C++ runtime. Building an agent, does not require any building system, such as the one found in RTBkit.
-Further, all you need in order to build  another SWIG exit language, once swig installed on your box, is both the header and the library, along [with the swig file](https://github.com/jsulmont/rtbkit/blob/lightweight_api/lwrtb/lwrtb.i).
+Please note that, the only things needed in order to use the simplified C++ library, are one header file (lwrtb.h) and one shared object (libwrtb.so). The header only includes standards C++ files. The shared object doesn't require any other library but classic C and C++ runtime. Building an agent, does not require any building system, such as the one found in RTBkit.
+Further, all you need in order to build  another SWIG exit language, once swig installed on your box, is both the header and the library, along [with the swig file](https://github.com/datacratic/rtbkit/blob/RTBKIT-504/rtbkit/lwrtb/lwrtb.i).
 
 On the author's machine, building a similar example using Java, typically takes the following steps:
 
@@ -106,16 +105,3 @@ public class runme
     }
 }
 ```
-
-## simplified C++ interface: synchronous.
-
-Alternatively a similar mechanism for a synchronous agent could be imagined, with [this gist](https://gist.github.com/jsulmont/5df02e8b438b04ec7cad) as an example. This approach is trivial, and utterly simple. The same swig file as used as above, would be used in order to roll an exit language out. 
-
-One word about flow control, which as always is of importance when it comes to synchronous components. The header
-
-## conclusion
-
-* We have tried to make the case for a simplified C++ interface to RTBkit's bidding agent, to be used as a base for building SWIG exit languages.
-* We have presented two versions of it, one asynchronous and one synchronous. 
-* We have implemented the asynchronous version (submitted relevant PR) and presented the swig part, along with Python and Java examples. 
-* We have shown (as learned from past experience) that the simpler the C/C++ to be swigified, the more straight forward and efficient the SWIG approach. 
