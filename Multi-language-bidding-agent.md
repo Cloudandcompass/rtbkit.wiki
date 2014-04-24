@@ -58,7 +58,7 @@ Once the build is done, all you have to do in order to run the example, is:
 Please note that, the only things needed in order to use the simplified C++ library, are one header file (lwrtb.h) and one shared object (libwrtb.so). The header only includes standards C++ files. The shared object doesn't require any other library but classic C and C++ runtime. Building an agent, does not require any building system, such as the one found in RTBkit.
 Further, all you need in order to build  another SWIG exit language, once swig installed on your box, is both the header and the library, along [with the swig file](https://github.com/datacratic/rtbkit/blob/RTBKIT-504/rtbkit/lwrtb/lwrtb.i).
 
-On the author's machine, building a similar example using Java, typically takes the following steps:
+Building a similar example using Java, typically takes the following steps:
 
 <pre>
 swig -java -c++ lwrtb.i
