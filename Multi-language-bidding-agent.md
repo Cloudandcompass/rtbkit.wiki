@@ -30,7 +30,7 @@ From this respect, it is an I/O automaton, exchanging (sending and receiving) me
 * receives notification messages: "bid-request", "bid-resut", "delivery", "error" from the router
 * sends "bid-response" messages to the router
 
-Each of these messages is captured either by a string or a collection of strings representing JSON objects, which along with the verbs of the interface, are described in [this piece of code](https://github.com/jsulmont/rtbkit/blob/lightweight_api/lwrtb/bidder.h).
+Each of these messages is captured either by a string or a collection of strings representing JSON objects, which along with the verbs of the interface, are described in [this piece of code](https://github.com/datacratic/rtbkit/blob/RTBKIT-504/rtbkit/lwrtb/bidder.h).
 
 ## simplified C++ interface: asynchronous.
 
