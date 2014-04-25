@@ -2,6 +2,6 @@ Documentation for RTBkit is still a work in progress, and anyone interested is m
 
 Pull-requests are encouraged and issues can be reported in the [GitHub Issue Tracker](https://github.com/rtbkit/rtbkit/issues). 
 
-[Automatically generated doxygen documentation](http://rtbkit.org/dox/0.9/) also exists.
+[Automatically generated doxygen documentation for 0.9](http://rtbkit.org/dox/0.9/) also exists.
 
 General questions about RTBkit should find answers on the [RTBkit website](http://rtbkit.org/).
