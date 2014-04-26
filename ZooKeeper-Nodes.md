@@ -20,7 +20,7 @@ and 2 types of endpoints:
 
 Nodes are stored in [ZooKeeper](http://zookeeper.apache.org/) under an installation node (given as command line parameters) when launching each component. This enables multiple installations to run separately.
 
-When a service is launched, it will publish its available endpoints under the installation root. For example, the current RTBkit banker has one endpoints accessible using either HTTP or [ZeroMQ](http://www.zeromq.org/). This will create something similar to this:
+When a service is launched, it will publish its available endpoints under the installation root. For example, the current RTBkit banker has one endpoint accessible using either HTTP or [ZeroMQ](http://www.zeromq.org/). This will create something similar to this:
 
     $> ls
     /installation
