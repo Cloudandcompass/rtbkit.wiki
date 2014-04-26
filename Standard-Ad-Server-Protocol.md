@@ -40,7 +40,7 @@ An example:
 }
 ```
 
-With the exception of `bidTimestamp`, the above fields are required. You can include additional fields if they are available, by making them the key/value pairs in the nested JSON value for the `winMetakey`. A `bidTimestamp` is shown here because it is desirable to include if available. This way, the RTBkit stack can uses it to de­dupe event data and as an additional attribute to assist with matching wins, clicks and conversions to bid requests. It is more important for wins than for clicks and conversions.
+With the exception of `bidTimestamp`, the above fields are required. You can include additional fields if they are available, by making them the key/value pairs in the nested JSON value for the `winMetakey`. A `bidTimestamp` is shown here because it is desirable to include if available. This way, the RTBkit stack can use it to de­dupe event data and as an additional attribute to assist with matching wins, clicks and conversions to bid requests. It is more important for wins than for clicks and conversions.
 ##Click Integration
 
 The format for the Click data source is:
