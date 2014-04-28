@@ -103,7 +103,7 @@ To add budget, simply do a POST request like so:
 
 	curl http://localhost:9985/v1/accounts/hello/budget -d '{ "USD/1M": 123456789 }'
 
-Note that this notation specify that the amount is in micro dollars. Thus, this is about 125$. When the budget gets added, you should start to see wins coming back to the exchange if you installed graphite and carbon:
+Note that this notation specifies that the amount is in micro dollars. Thus, this is about 125$. When the budget gets added, you should start to see wins coming back to the exchange if you installed graphite and carbon:
 
 ![launcher](images/demo-stack-wins.png "wins")
 
