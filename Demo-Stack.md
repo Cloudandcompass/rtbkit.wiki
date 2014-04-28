@@ -48,7 +48,7 @@ If you have an error while executing that script, run:
 
 	sudo pip install 'Twisted<12.0'
 
-because newer versions of Twisted doesn't run very well with graphite.
+because newer versions of Twisted don't run very well with graphite.
 
 Now, to setup Graphite itself, follow the installation instructions on the web site and configure your web server accordingly.
 
