@@ -1,6 +1,6 @@
 One common use case of RTBkit is to provide an extensible integration mechanism between existing bidding infrastructures. For example, an RTB stack could forward some requests to another (often more specialized) RTB stack and process the result before sending a response to the exchange.
 
-In this scenario, the existing bidder needs to send a bid request and read back the response. In most case, it should also forward wins and ad server events.
+In this scenario, the existing bidder needs to send a bid request and read back the response. In most cases, it should also forward wins and ad server events.
 
 This document will explain how to setup and use the integration endpoints tool to do just that.
 
