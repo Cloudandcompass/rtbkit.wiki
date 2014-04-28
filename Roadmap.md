@@ -10,10 +10,12 @@ Please refer to the [Architecture document](Architecture) for a detailed descrip
 
 ### UTF-8 Support (Done)
 The goal is to support internationalization throughout the RTBKit stack
-### Unified Configuration (In Progress Q1 2014)
+### Unified Configuration (In Progress Q2 2014)
 Currently many parameters are either hard-coded or located in the boostrap.json file. The goal is to group all configurable parameters in one central location
+
 ### Protocol versioning between agents and routers
 Currently, whenever the protocol changes between the router and agents both the core stack and the agents need to be restarted. The goal here is for components to be be compatible across versions. For instance, agents running with an earlier version of the protocol would continue to function even if the core router is updated to a new version.
+
 ### Focus on scalability
 The goal is for RTBKit to support thousands of agents and a QPS volume that is in the order of hundreds of thousands. Currently some components are an obstacle to that goal either because they are singleton processes (i.e the Post Auction Loop) or because they have performance limitations(Graphite, ZooKeeper). These scalability bottlenecks will be addressed.
 
@@ -23,7 +25,8 @@ The goal is to increase the number exchanges that are supported by RTBKit. If yo
 ### Performance benchmarking
 The goal is to develop a set of tools that will allow the generation of performance benchmarks for RTBKit as a whole as well as individual components including third party components such as Graphite and Zookeeper. This will make it easy to measure the impact of changes on system performance.
 
-### Alternative build system and packaging 
+### Packaging (Done Q1)
+There is now a basic script available to build a binary package from a compiled RTBkit deployment, including all dependencies.  Details are [here](https://github.com/rtbkit/rtbkit/wiki/RTBkit-Binary-Package). We expect to make a downloads page available soon, which will host tagged packages produced weekly from master head.
+
+### Alternative build system 
 The goal is to explore alternative and more standard methods for building and packaging for RTBKit.
-
-
