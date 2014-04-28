@@ -137,7 +137,7 @@ To stop the whole stack, simply hit `Ctrl-C` on pane 0 to close it. Note that al
 
 #Live Exchange
 
-Connecting to a real live exchange is possible with a setup like this. To do so, there is at least 2 things that needs to be done.
+Connecting to a real live exchange is possible with a setup like this. To do so, there is at least 2 things that need to be done.
 
 First, specify what kind of exchange connector will be used to connect to the exchange. By default, the launch sequence starts the `router_runner` with the configuration file located at `examples/router-config.json`. Thus, either edit that configuration file or supply another. You'll notice that it currently uses the mock exchange.
 
