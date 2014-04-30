@@ -111,6 +111,12 @@ Additionally, we can peruse the [`BidRequest`](https://github.com/rtbkit/rtbkit/
 Here we register our bid with the [`Bid`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/bids.h) object by passing along the creative we wish to display and the bid price. To specify monetary values, we use the [`Amount`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/currency.h) class which is useful to prevent bankruptcy  due to bad currency conversions or a mis-scaled value. For example, if we wanted extra precisions to calculate the bid price, we could use the `MicroUSD_CPM` struct instead of the `USD_CPM` struct and RTBKit will make sure that the value is properly rescaled when passed to the router.
 
 ```c++
+        bid.bid(availableCreative, MicroUSD(100));
+    }
+```
+Create a 0.0001$ CPM bid with our available creative.Note that by default, the bid price is set to 0 which indicates that we don't wish to bid on the given spot.
+
+```c++
     Json::Value metadata = 42;
 ```
 
