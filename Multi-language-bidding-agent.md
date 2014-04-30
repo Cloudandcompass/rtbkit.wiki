@@ -55,7 +55,27 @@ Once the build is done, all you have to do in order to run the example, is:
    python rtbkit/examples/bidder.py
 </pre>
 
-It is also possible to run the bidder from the demo stack, as explained [here](https://github.com/rtbkit/rtbkit/wiki/Demo-Stack). 
+It is also possible to run the bidder from the demo stack, as explained [here](https://github.com/rtbkit/rtbkit/wiki/Demo-Stack). For this to work, in that case, in rtbkit/sample.launch.json you need to replace:
+<pre>
+        {
+           "name": "fixed-price-agent",
+           "root": ".",
+           "path": "build/x86_64/bin/bidding_agent_ex",
+           "arg": [
+              "-B", "rtbkit/sample.bootstrap.json"
+            ],
+           "log": true
+         }
+</pre>
+by:
+<pre>
+        {
+           "name": "fixed-price-agent",
+           "root": ".",
+           "path": "rtbkit/examples/bidder.py",
+           "log": true
+         }
+</pre>
 
 Please note that, the only things needed in order to use the simplified C++ library, are one header file (lwrtb.h) and one shared object (libwrtb.so). The header only includes standards C++ files. The shared object doesn't require any other library but classic C and C++ runtime. Building an agent, does not require any building system, such as the one found in RTBkit.
 Further, all you need in order to build  another SWIG exit language, once swig installed on your box, is both the header and the library, along [with the swig file](https://github.com/datacratic/rtbkit/blob/RTBKIT-504/rtbkit/lwrtb/lwrtb.i).
