@@ -83,10 +83,10 @@ Finally, [`FilterState`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/com
 Now that we have our basic building blocks, we can go ahead and re-write our filter such that it pre-processes our configs.
 
 ```c++
-struct MyFastFilter : public IterativeFilter<MyFastFilter>
+struct MyFastFilter : public FilterBaseT<MyFastFilter>
 {
 	static constexpr const char* name = "MyFastFilter";
-    unsigned priority() const { return 10; }
+        unsigned priority() const { return 10; }
 
 	std::unordered_map<unsigned, ConfigSet> data;
 
