@@ -69,7 +69,7 @@ Note that an agent can change its configuration at any time by calling `doConfig
 
 # Bidding Logic #
 
-Now that we've told the router what kind of bid requests our agent is interested in, we can start bidding. Note that since all the nitty gritty filtering, budgeting and real time constraints are handled by the router, the agent can concentrate solely on its bidding logic. This makes our life that much more easier.
+Now that we've told the router what kind of bid requests our agent is interested in, we can start bidding. Note that since all the nitty gritty filtering, budgeting and real time constraints are handled by the router, the agent can concentrate solely on its bidding logic. This makes our life that much easier.
 
 ```c++
 void bid(
