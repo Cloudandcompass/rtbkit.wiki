@@ -86,7 +86,7 @@ Now that we have our basic building blocks, we can go ahead and re-write our fil
 struct MyFastFilter : public FilterBaseT<MyFastFilter>
 {
 	static constexpr const char* name = "MyFastFilter";
-        unsigned priority() const { return 10; }
+    unsigned priority() const { return 10; }
 
 	std::unordered_map<unsigned, ConfigSet> data;
 
