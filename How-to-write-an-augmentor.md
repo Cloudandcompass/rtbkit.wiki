@@ -93,7 +93,7 @@ getCap( const string& augmentor,
 }
 ```
 
-Here we read an agent's configuration and extract the cap we want to apply on the frequency count. Since we have to deal with agent configurations, it's entirely possible that our augmentor doesn't yet have an entry in the agent's configuration. We therefor need a sane default to fall back on; in this case we simply return a cap of 0 which will filter out all bid requests until we receive a proper configuration.
+Here we read an agent's configuration and extract the cap we want to apply on the frequency count. Since we have to deal with agent configurations, it's entirely possible that our augmentor doesn't yet have an entry in the agent's configuration. We therefore need a sane default to fall back on; in this case we simply return a cap of 0 which will filter out all bid requests until we receive a proper configuration.
 
 # Frequency Counting #
 
