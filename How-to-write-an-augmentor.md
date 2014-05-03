@@ -130,7 +130,7 @@ Once the information is extracted out of the post auction event, we can register
 }
 ```
 
-Finally, we connect our subscriber to the [post auction loop](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/post_auction/post_auction_loop.h) through our [zookeeper](http://zookeeper.apache.org/) service discovery and we set a filter on `MATCHWIN` events which will be sent every time and auction wins an auction on a particular spot. The call to `addSource` registers our subscriber with the [`SyncAugmentor`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/augmentor/augmentor_base.h) [`MessageLoop`](https://github.com/rtbkit/rtbkit/blob/master/soa/service/message_loop.h) which will poll the zmq endpoint for new post auction events.
+Finally, we connect our subscriber to the [post auction loop](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/post_auction/post_auction_loop.h) through our [zookeeper](http://zookeeper.apache.org/) service discovery and we set a filter on `MATCHEDWIN` events which will be sent every time and auction wins an auction on a particular spot. The call to `addSource` registers our subscriber with the [`SyncAugmentor`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/augmentor/augmentor_base.h) [`MessageLoop`](https://github.com/rtbkit/rtbkit/blob/master/soa/service/message_loop.h) which will poll the zmq endpoint for new post auction events.
 
 # Putting It All Together #
 
