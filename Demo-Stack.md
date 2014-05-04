@@ -33,7 +33,8 @@ This step is optional but recommended. RTBkit components use Graphite to report 
 
 Graphite requires:
 
-pip  install pycairo mod_python django python-ldap python-memcached python-sqlite2 bitmap bitmap-fonts
+pip  install pycairo mod_python django python-ldap \ 
+python-memcached python-sqlite2 bitmap bitmap-fonts
 
 The first step is to install the required components:
 
