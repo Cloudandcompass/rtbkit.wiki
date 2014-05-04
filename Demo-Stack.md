@@ -29,7 +29,13 @@ If you already have an instance running, you will be able to specify it later.
 
 #[Graphite](http://graphite.wikidot.com/)
 
-This step is optional but recommended. RTBkit components use Graphite to report various metrics and events that are happening within the system in real-time. Without a tool like this, the system is pretty opaque and it's really hard to tell what is going on. The first step is to install the required components:
+This step is optional but recommended. RTBkit components use Graphite to report various metrics and events that are happening within the system in real-time. Without a tool like this, the system is pretty opaque and it's really hard to tell what is going on. 
+
+Graphite requires:
+
+pip  install pycairo mod_python django python-ldap python-memcached python-sqlite2 bitmap bitmap-fonts
+
+The first step is to install the required components:
 
 	pip install carbon
 	pip install whisper
