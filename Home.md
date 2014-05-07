@@ -4,4 +4,4 @@ Pull-requests are encouraged and issues can be reported in the [GitHub Issue Tra
 
 [Automatically generated doxygen documentation for 0.9](http://rtbkit.org/dox/0.9/) also exists.
 
-General questions about RTBkit should find answers on the [RTBkit website](http://rtbkit.org/).
+Answers to general questions about RTBkit can be found on the [RTBkit website](http://rtbkit.org/).
