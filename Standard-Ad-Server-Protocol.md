@@ -7,17 +7,13 @@ The format for the Impression Win data source is:
 ```
 {
     "timestamp":NUMBER,    // Floating pt, secs since epoch GMT, event ts
-    "bidTimestamp":NUMBER, // Floating pt, optional, ts of the bid
-    "auctionId":STRING,
-    "adSpotId":STRING,
-    "accountId":STRING,    // To help match bid requests to wins
-    "winPrice":NUMBER,     // Floating point
-    "userIds":             // Optional
-    {
-        "prov" : STRING
+    "bidRequestId":STRING,
+    "impid":STRING,
+    "price":NUMBER         // Floating point
+    "userIds": {           // Optional
+            STRING_ARRAY
     }
-    "dataCost":NUMBER,     // Floating point, optional, default: 0.0
-    "winMeta":OBJECT        // JSON Container for additional fields
+    "passback":STRING      // Optional
 }
 ```
 
@@ -26,21 +22,14 @@ An example:
 ```
 {
     "timestamp":1365517883.9742889404,
-    "bidTimestamp":1365517882.6742439502,
-    "auctionId":"4BZkWjMDeAWZ",
-    "adSpotId":"604356",
-    "accountId":"5",
-    "winPrice":0.8493150684931507,
-    "userIds": 
-    {
-        "prov" : "27978154­a122­11e2­74b7­6cea00000002"
-    }
-    "dataCost":0.0,
-    "winMeta":{}
+    "bidRequestId":"4BZkWjMDeAWZ",
+    "impid":"604356",
+    "price":0.8493150684931507
 }
 ```
 
-With the exception of `bidTimestamp`, the above fields are required. You can include additional fields if they are available, by making them the key/value pairs in the nested JSON value for the `winMetakey`. A `bidTimestamp` is shown here because it is desirable to include if available. This way, the RTBkit stack can use it to de­dupe event data and as an additional attribute to assist with matching wins, clicks and conversions to bid requests. It is more important for wins than for clicks and conversions.
+The above fields are required. The userIds field is optional and only require an array of string. The passback value is also optional and will take a string.
+
 ##Click Integration
 
 The format for the Click data source is:
@@ -48,14 +37,9 @@ The format for the Click data source is:
 ```
 {
     "timestamp":NUMBER,    // Floating pt, secs since epoch GMT, event ts
-    "bidTimestamp":NUMBER, // Floating pt, optional, ts of the bid
-    "auctionId":STRING,
-    "adSpotId":STRING,
-    "userIds":             // Optional
-    {
-        "prov" : STRING
-    }
-    "event":STRING         // Value is always "CLICK"
+    "bidRequestId":STRING,
+    "impid":STRING,
+    "type":STRING         // Value is always "CLICK"
 }
 ```
 
@@ -64,14 +48,9 @@ An example:
 ```
 {
     "timestamp":1365517883.9742889404,
-    "bidTimestamp":1365517882.6742439502,
-    "auctionId":"4BZkWjMDeAWZ",
-    "adSpotId":"604356",
-    "userIds": 
-    {
-         "prov" : "27978154­a122­11e2­74b7­6cea00000002"
-    }
-    "event":"CLICK"
+    "bidRequestId":"4BZkWjMDeAWZ",
+    "impid":"604356",
+    "type":"CLICK"
 }
 ```
 
@@ -81,19 +60,14 @@ Conversions should be collected for campaigns that have conversion ­related goa
 
 For auction-matched conversions, RTBkit will attempt to resolve attribution of the conversion, associating the conversion with a particular auction and ad impression win. 
 
-The format for an auction-matched Conversion data source, using `auctionId` and `spotId` for attribution, is:
+The format for an auction-matched Conversion data source, using `bidRequestId` and `impd` for attribution, is:
 
 ```
 {
     "timestamp":NUMBER,    // Floating pt, secs since epoch GMT, event ts
-    "bidTimestamp":NUMBER, // Floating pt, optional, ts of the bid
-    "auctionId":STRING,
-    "adSpotId":STRING,
-    "userIds":             // Optional
-    {
-        "prov" : STRING
-    }
-    "event":STRING         // Value is always "conversion"
+    "bidRequestId":STRING,
+    "impid":STRING,
+    "type":STRING         // Value is always "conversion"
 }
 ```
 
@@ -101,15 +75,10 @@ An example:
 
 ```
 {
-    "timestamp":1365517883.9742889404,
-    "bidTimestamp":1365517882.6742439502,
-    "auctionId":"4BZkWjMDeAWZ",
-    "adSpotId":"604356",
-    "userIds": 
-    {
-        "prov" : STRING
-    }
-    "event":"CONVERSION"
+    "timestamp":1365517883.9742889404,\
+    "bidRequestId":"4BZkWjMDeAWZ",
+    "impid":"604356",
+    "type":"CONVERSION"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
 }
 ```
 
