@@ -18,7 +18,7 @@ The tool provides 4 endpoints.
 2. An endpoint for wins
 3. An endpoint for campaign events
 
-By default, they are configured to run on ports 18142 to 18145.
+By default, they are configured to run on ports 18142 to 18144.
 
 #Examples
 
@@ -64,4 +64,4 @@ This will start the endpoint.
 
 #Configuration
 
-To configure the endpoints, edit the file `example/integration-config.json`.
+To configure the endpoints, edit the file `examples/integration-config.json`.
