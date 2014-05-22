@@ -39,7 +39,7 @@ curl -d '{"id":"f4093ca4834dfd750452aba7ce0ca00c2705a80a","at":2,"tmax":893,"imp
 By default, this endpoint is on port `18143` and will accept only `POST` requests. Here is an example of a win message accepted by the endpoint:
 
 ```
-curl -d '{"timestamp":1365517883.9742889404,"bidTimestamp":1365517882.6742439502,"auctionId":"4BZkWjMDeAWZ","adSpotId":"604356","accountId":"5","winPrice":0.8493150684931507,"userIds":["27978154­a122­11e2­74b7­6cea00000002"],"dataCost":0.0,"winMeta":{}}' http://localhost:18143 -vv -H "Content-Type:application/json"
+curl -d '{"timestamp":1365517883.9742889404,"bidRequestId":"4BZkWjMDeAWZ","impid":"604356","price":0.8493150684931507,"userIds":["27978154­a122­11e2­74b7­6cea00000002"]}' http://localhost:18143 -vv -H "Content-Type:application/json"
 ```
 
 ##Campaign event
@@ -47,7 +47,7 @@ curl -d '{"timestamp":1365517883.9742889404,"bidTimestamp":1365517882.6742439502
 By default, this endpoint is on port `18144` and will accept only `POST` requests. Here is an example of a click message accepted by the endpoint:
 
 ```
-curl -d '{"timestamp":1365517883.9742889404,"bidTimestamp":1365517882.6742439502,"auctionId":"4BZkWjMDeAWZ","adSpotId":"604356","userIds":["27978154­a122­11e2­74b7­6cea00000002"],"event":"click"}' http://localhost:18144 -vv -H "Content-Type:application/json"
+curl -d '{"timestamp":1365517883.9742889404,"bidRequestId":"4BZkWjMDeAWZ","impid":"604356","event":"click"}' http://localhost:18144 -vv -H "Content-Type:application/json"
 ```
 
 #Preparation
