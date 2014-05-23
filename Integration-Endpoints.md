@@ -12,7 +12,7 @@ The AMI is updated periodically and is currently: ami-31acd858
 
 #Integration endpoints
 
-The tool provides 4 endpoints.
+The tool provides 3 endpoints.
 
 1. An endpoint for bid requests
 2. An endpoint for wins
@@ -47,7 +47,7 @@ curl -d '{"timestamp":1365517883.9742889404,"bidRequestId":"4BZkWjMDeAWZ","impid
 By default, this endpoint is on port `18144` and will accept only `POST` requests. Here is an example of a click message accepted by the endpoint:
 
 ```
-curl -d '{"timestamp":1365517883.9742889404,"bidRequestId":"4BZkWjMDeAWZ","impid":"604356","event":"click"}' http://localhost:18144 -vv -H "Content-Type:application/json"
+curl -d '{"timestamp":1365517883.9742889404,"bidRequestId":"4BZkWjMDeAWZ","impid":"604356","type":"CLICK"}' http://localhost:18144 -vv -H "Content-Type:application/json"
 ```
 
 #Preparation
