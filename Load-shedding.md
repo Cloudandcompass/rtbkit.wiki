@@ -16,7 +16,7 @@ In more concrete terms, our load stabilizer aims to maintain a load of 0.9 at al
     else if (load > 0.9) shedProbability +=  5%
     else if (load < 0.9) shedProbability -=  1%
 
-Note how the probability raises faster then it falls. This is because a system that is overloaded will start to fall behind and slowly snowball out of control which is why it's important that we react quickly. Once our system starts to recover we can slowly ease back into a more stable level.
+Note how the probability raises faster than it falls. This is because a system that is overloaded will start to fall behind and slowly snowball out of control which is why it's important that we react quickly. Once our system starts to recover we can slowly ease back into a more stable level.
 
 The shed probability is also published to carbon in various ways depending on the components being monitored:
 
