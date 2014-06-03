@@ -209,7 +209,7 @@ Generating bid request can be intensive. We'll use `st4` for that.
 
 For convenience, this node is also present in the file `sample.launch.scale.json`.
 
-The Mock Exchange has its own configuration file. An exemple of such a configuration file
+The Mock Exchange has its own configuration file. An example of such a configuration file
 is present in the examples/mock-exchange-config.json.
 
 ```
