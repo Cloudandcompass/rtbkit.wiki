@@ -24,7 +24,8 @@ An example:
     "timestamp":1365517883.9742889404,
     "bidRequestId":"4BZkWjMDeAWZ",
     "impid":"604356",
-    "price":0.8493150684931507
+    "price":0.8493150684931507,
+    "userIds" : ["some-user-id", "another-user-id"]
 }
 ```
 
