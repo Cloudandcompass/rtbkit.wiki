@@ -10,9 +10,9 @@ The format for the Impression Win data source is:
     "bidRequestId":STRING,
     "impid":STRING,
     "price":NUMBER         // Floating point
-    "userIds": {           // Optional
+    "userIds": [           // Optional
             STRING_ARRAY
-    }
+    ]
     "passback":STRING      // Optional
 }
 ```
