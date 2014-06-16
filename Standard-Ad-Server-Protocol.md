@@ -29,7 +29,7 @@ An example:
 }
 ```
 
-The above fields are required. The userIds field is optional and only require an array of string. The passback value is also optional and will take a string.
+The above fields are required. The userIds field is optional and only require an array of strings. The passback value is also optional and will take a string.
 
 ##Click Integration
 
