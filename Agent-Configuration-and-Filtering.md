@@ -186,10 +186,10 @@ Here's an example:
 <pre>
 {
     ...
-    "locationFilter": { "include": { "^CA", "^US" }, "exclude": { "^US:NY" } },
+    "locationFilter": { "include": [ "^CA", "^US" ], "exclude": [ "^US:NY" ] },
     "creatives": [
-        { ... "locationFilter": { "include": { "^US" } },
-        { ... "locationFilter": { "include": { "^CA" } }
+        { ... "locationFilter": { "include": [ "^US" ] },
+        { ... "locationFilter": { "include": [ "^CA" ] }
     ],
     ...
 }
