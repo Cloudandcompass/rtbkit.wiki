@@ -43,6 +43,7 @@
 * [[Monitoring Using tmux]]
 
 ###Internals
+* [[Post Auction Loop State Machine]]
 * [[ZMQ Endpoints]]
 
 ###Design Proposals
