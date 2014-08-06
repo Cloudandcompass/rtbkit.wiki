@@ -1,0 +1,17 @@
+The PAL has several timeouts for various state of the auction so here's a quick rundown of the logic:
+
+* When receiving a bid, it receives a 15sec timeout.
+* When receiving a win with no matching bid, it receives a 15min timeout.
+* When receiving a win with a matching bid, the 15sec timeout is reset to 1hour. We also generate a MATCHEDWIN event and adjust the using the account in the bid.
+* When receiving a win with a matching loss, we re-commit the money in the banker, generate a LATEWIN event and reset the timeout to 1 hour.
+* When receiving a campaign event with no matching bid, win or loss, it's dropped.
+* When receiving a campaign event with a matching bid, a MATCHEDCAMPAIGNEVENT is generated.
+* If a bid timeout with no matching win, a loss is assumed, a MATCHEDLOSS event is generated, the money is recycled in the banker and the timeout is reset to 15min.
+* If a win timeout with no matching bid, we assume it is late and use the account in the passback if present to adjust the banker before dropping the event.
+* If a loss timeout with no matching bid, it is dropped.
+
+So in a nutshell, there's 3 timeout window, 15sec, 15min and 1 hour.
+
+* The 15 second window is used to infer losses if a bid is submitted with no matching wins.
+* The 15 minute window is used to detect late wins while still allowing the budget to be spent.
+* The 1 hour window is used to match bids to long term events like clicks. Note that this is not guaranteed to catch all long term events and you should therefor also have an ETL process that runs out-of-band to ensure that no events are missed. That being said, it's still useful to get quick feedback for your agents so that they're better able to adapt in real-time.
