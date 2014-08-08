@@ -3,8 +3,6 @@ The `MultiBidderInterface` can be used to multiplex a number N of BidderInterfac
 
 That way, for a given stream of BidRequests, some would be sent to the agents through the `AgentsBidderInterface` (over zeromq) and to an external Bid Optimization System through the `HttpBidderInterface` (over HTTP). Any combination of `AgentsBidderInterface` and/or `HttpBidderInterface` targets is supported.
 
-Below is a representation of such a setup
-
 # Configuration Interface
 The `MultiBidderInterface` has its own configuration file, usually called `bidder-config.json`. Below is an example of such a configuration file:
 
