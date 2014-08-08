@@ -1,6 +1,3 @@
-# Presentation
-The presentation that I gave on Friday, July 25th is available here
-
 # Overview
 The `MultiBidderInterface` can be used to multiplex a number N of BidderInterfaces. For example, you might want to configure an upstream stack to use both Bidding Agents as found in RTBkit 0.9 and another bid system exposing the new HTTP interface. 
 
