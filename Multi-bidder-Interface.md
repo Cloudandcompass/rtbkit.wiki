@@ -39,7 +39,7 @@ Every `BiddingInterface` that the `MultiBidderInterface` owns must be identified
 Each `BidderInterface` must also be configured as usual. For example, for the `HttpBidderInterface`, you should provide both the endpoints of the router (exchange connector) and the adserver. No specific configuration is needed for the `AgentsBidderInterface`.
 
 # AgentConfig
-To be able to use the `MultiBidderInterface`, one last thing needs to be done: pushing some configs to the Agent Configuration Service. A new field has been added to the `AgentConfig` called `bidderInterface`, which is a string used to identify the `BidderInterface` that this particular should use.
+To be able to use the `MultiBidderInterface`, one last thing needs to be done: pushing some configs to the Agent Configuration Service. A new field has been added to the `AgentConfig` called `bidderInterface`, which is a string used to identify the `BidderInterface` that this particular config should use.
 
 Let's suppose for now that you only want to forward your traffic over HTTP to an external Bid Optimization System before booting some agents. To do that, after configuring the `MultiBidderInterface` like above. you should push a configuration to the AgentConfigurationService, indicating that you want to use the `HttpBidderInterface` for that config. 
 
