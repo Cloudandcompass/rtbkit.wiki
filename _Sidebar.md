@@ -24,6 +24,8 @@
     * [[REST API|Banker-JSON-API]]
     * [[Banker Database|Banker-Database]]
     * [[Pacing]]
+* [[HttpBidderInterface]]
+* [[Multi bidder Interface]]
 
 ###Tutorials
 * [[How to write an exchange connector]]
