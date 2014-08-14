@@ -15,7 +15,8 @@ There are currently two implementations of the bidder interface in RTBkit. By de
 To configure it, it needs to be added to the router and the post auction loop. Both components take a new parameter `--bidder=<filename>` where the `filename` is the configuration file for the bidder interface. There is an example in `rtbkit/examples/bidder-config.json` that is used by default if no configuration file is specified.
 
 Here is an example of the json object that configures the HttpBidderInterface:
-
+```json
+{
     "type": "http",
     "router": {
         "host": "http://downstream-host:8950",
@@ -26,6 +27,8 @@ Here is an example of the json object that configures the HttpBidderInterface:
           "winPort": 18143,
           "eventPort": 18144
     }
+}
+```
 
 ## Validation
 
@@ -35,6 +38,7 @@ The bidder interface will send an OpenRTB bid request augmented with a list of a
 
 Here is a complete example bid request with the field set ...
 
+```json
     {
       "wseat": [
         "43"
@@ -92,4 +96,5 @@ Here is a complete example bid request with the field set ...
         ]
       }
     }
+```
     
