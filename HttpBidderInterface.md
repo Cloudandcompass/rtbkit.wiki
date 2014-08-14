@@ -16,7 +16,16 @@ To configure it, it needs to be added to the router and the post auction loop. B
 
 Here is an example of the json object that configures the HttpBidderInterface:
 
-  { "type":"http", "host":"http://your.domain.com:port", "path":"/auctions" }
+    "type": "http",
+    "router": {
+        "host": "http://downstream-host:8950",
+        "path": "/auctions"
+    },
+    "adserver": {
+          "host": "http://downstream-host",
+          "winPort": 18143,
+          "eventPort": 18144
+    }
 
 ## Validation
 
