@@ -22,4 +22,65 @@ Here is an example of the json object that configures the HttpBidderInterface:
 
 For the `HttpBidderInterface` to work, the agent configuration must be added to the agent configuration service using the proper REST calls. It must contain an account name, the proper filters and an external id. Budget also needs to be allocated for this account using the proper banker REST calls.
 
-The bidder interface will send an OpenRTB bid request augmented with a list of allowed ids for each impression. This list of ids is the list made from the external id of each agent configuration that passed the filtering process for this bid request. The id list must be put into the `ext` field of every impression as the value for the `ext` child field `allowed_ids`. The expected answer to the HTTP request is either 200 with a valid OpenRTB bid response object or a 204, meaning there is no bid. Any other return status will be treated as an error.
+The bidder interface will send an OpenRTB bid request augmented with a list of allowed ids for each impression. This list of ids is the list made from the external id of each agent configuration that passed the filtering process for this bid request. The id list must be put into the `ext` field of every `imp` as the value for the `ext` child field `external_ids`. The expected answer to the HTTP request is either 200 with a valid OpenRTB bid response object or a 204, meaning there is no bid. Any other return status will be treated as an error.
+
+Here is a complete example bid request with the field set ...
+
+    {
+      "wseat": [
+        "43"
+      ],
+      "user": {
+        "id": "ABCD1234"
+      },
+      "at": 2,
+      "bcat": [
+        "IAB26",
+        "IAB25",
+        "IAB25-3"
+      ],
+      "cur": [
+        "USD"
+      ],
+      "device": {
+        "ua": "USER_AGENT_STRING",
+        "language": "en",
+        "ip": "0.0.0.0",
+        "geo": {
+          "zip": "00000",
+          "region": "STATE",
+          "country": "COUNTRY",
+          "city": "City"
+        }
+      },
+      "id": "ABCD1234",
+      "imp": [
+        {
+          "id": 1,
+          "ext": {
+            "external-ids": [
+              5
+            ]
+          },
+          "banner": {
+            "w": 300,
+            "topframe": 0,
+            "pos": 0,
+            "h": 250
+          }
+        }
+      ],
+      "site": {
+        "publisher": {
+          "id": "openx_"
+        },
+        "page": "URL",
+        "id": "ID",
+        "domain": "www.somesite.com",
+        "cat": [
+          "IAB2",
+          "IAB2-1"
+        ]
+      }
+    }
+    
