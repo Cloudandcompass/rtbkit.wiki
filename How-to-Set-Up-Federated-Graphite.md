@@ -28,11 +28,11 @@ An example:
 
 The following metrics can be aggregated like so:
 
-    sum(mybudder.new-york.server*.router.bids)
+    sum(mybidder.new-york.server*.router.bids)
 
 The graphite-web frontend node, which is configured by the `CLUSTER_SERVERS` value, works like this:
 
-* A call for a metric comes in like `sum(mybudder.new-york.server*.router.bids)`
+* A call for a metric comes in like `sum(mybidder.new-york.server*.router.bids)`
 * The frontend node asks the backend servers for a list of keys matching `mybidder.new-york.server*.router.bids`
 
 The backend servers return a list of maching keys:
