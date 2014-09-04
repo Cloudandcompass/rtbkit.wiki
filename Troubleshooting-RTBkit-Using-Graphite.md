@@ -54,32 +54,38 @@ The next are to investigate is the Bid Request filtering pipeline. By looking at
 Each of these steps can be checked with the following graphite keys:
 
 Exchange Connectors:
-   \<install\>.router.\<exchange-connector\>.auctionReceived
-   \<install\>.router.\<exchange-connector\>.auctionStart
+
+   <install>.router.<exchange-connector>.auctionReceived
+   <install>.router.<exchange-connector>.auctionStart
 
 Slow Mode:
-    drawAsInfinite(\<install\>.router.monitor.systemInSlowMode)
-    \<install\>.router.monitor.ignoredAuctions
+
+    drawAsInfinite(<install>.router.monitor.systemInSlowMode)
+    <install>.router.monitor.ignoredAuctions
 
 Static Filters:
-    sumSeries(\<install\>.router.accounts.\*.filter.intoStaticFilters)
-    sumSeries(\<install\>.router.accounts.\*.filter.passedStaticFilters)
-    \<install\>.router.auctionPassedPreprocessing
+
+    sumSeries(<install>.router.accounts.*.filter.intoStaticFilters)
+    sumSeries(<install>.router.accounts.*.filter.passedStaticFilters)
+    <install>.router.auctionPassedPreprocessing
 
 Augmenters:
-    \<install\>.augmentationLoop.augmentation.request
-    \<install\>.augmentationLoop.augmentation.response
-    \<install\>.augmentationLoop.augmentation.unknown
+
+    <install>.augmentationLoop.augmentation.request
+    <install>.augmentationLoop.augmentation.response
+    <install>.augmentationLoop.augmentation.unknown
 
 Dynamic Filters:
-    sumSeries(\<install\>.router.accounts.\*.filter.intoDynamicFilters)
-    sumSeries(\<install\>.router.accounts.\*.filter.passedDynamicFilters)
+
+    sumSeries(<install>.router.accounts.*.filter.intoDynamicFilters)
+    sumSeries(<install>.router.accounts.*.filter.passedDynamicFilters)
 
 Response from the agents:
-    \<install\>.router.bid
-    sumSeries(\<install\>.router.accounts.\*.bids)
-    sumSeries(\<install\>.router.accounts.\*.bidErrors.\*)
-    sumSeries(\<install\>.agents.bids)
+
+    <install>.router.bid
+    sumSeries(<install>.router.accounts.*.bids)
+    sumSeries(<install>.router.accounts.*.bidErrors.*)
+    sumSeries(<install>.agents.bids)
 
 All the keys that are in CAPS represent messages from the router. drawAsInfinite and sumSeries are functions you can call in the graphite interface by clicking on the "data" button.
 
