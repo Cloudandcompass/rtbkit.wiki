@@ -42,7 +42,7 @@
 * [[How to Set Up Federated Graphite]]
 * [[Monitoring using graphite]]
     * [[Graphite Keys]]
-    * [[Using Graphite Keys to Trace Traffic]]
+    * [[Troubleshooting RTBkit Using Graphite]]
 * [[Monitoring Using tmux]]
 
 ###Internals
