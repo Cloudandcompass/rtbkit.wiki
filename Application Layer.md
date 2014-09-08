@@ -11,7 +11,7 @@ The MasterBanker itself provides a REST API that can be used to manipulate the a
 This means that the MasterBanker API can be accessed through a standard HTTP client, for example a browser, or a zeromq connection. One thing about the zeromq connection is that it needs ZooKeeper to be properly discovered, whereas the http endpoint can be accessed with a standard well-known URI.
 
 
-Knowing that, it is possible to configure the SlaveBanker and SlaveBudgetController objects to talk to the MasterBanker through either HTTP or ZeroMQ. This abstraction layer is represented by the [https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/banker/application_layer.h#L29](ApplicationLayer) interface. RTBKIT ships with two concrete implementations of this interface:
+Knowing that, it is possible to configure the SlaveBanker and SlaveBudgetController objects to talk to the MasterBanker through either HTTP or ZeroMQ. This abstraction layer is represented by the [ApplicationLayer](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/banker/application_layer.h#L29) interface. RTBKIT ships with two concrete implementations of this interface:
 
 * [HttpLayer](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/banker/application_layer.h#L85) that uses the **http** endpoint ;
 * [ZmqLayer](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/banker/application_layer.h#L138) that uses the **zeromq* endpoint.
