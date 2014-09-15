@@ -25,7 +25,7 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <tr><td>adap.tv</td><td>In demand</td><td>4</td><td></td></tr>
 <tr><td>BRX</td><td>In demand</td><td>3</td><td></td></tr>
 <tr><td>SpotXchange</td><td>In demand</td><td>4</td><td></td></tr>
-<tr><td>Smaato</td><td>In demand</td><td>1</td><td></td></tr>
+<tr><td>Smaato</td><td>In demand</td><td>2</td><td></td></tr>
 <tr><td>AdX.vn</td><td>In demand</td><td>1</td><td></td></tr>
 
 
