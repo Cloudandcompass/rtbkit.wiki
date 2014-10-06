@@ -14,7 +14,9 @@ The `MultiBidderInterface` has its own configuration file, usually called `bidde
         "type": "multi",
         "interfaces": [
          {
-             "iface.agents": { "type": "agent" },
+             "iface.agents": { "type": "agents" }
+         },
+         {
              "iface.http": {
                    "type": "http",
                    "router": {
