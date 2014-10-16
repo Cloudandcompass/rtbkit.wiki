@@ -6,15 +6,15 @@ The format for the Impression Win data source is:
 
 ```
 {
-    "timestamp":NUMBER,         // REQUIRED Win timestamp in
+    "timestamp":FLOAT,          // REQUIRED Win timestamp in
                                 // seconds since epoch GMT
     "bidRequestId":STRING,      // REQUIRED Must match a bidRequestId 
                                 // (auctionId from the exchange)
                                 // that the system has bidded on
     "impid":STRING,             // REQUIRED Must match the corresponding
-                                // impId that the system has bidder on
+                                // impId that the system had bid on
                                 // for that particular bidRequestId
-    "price":NUMBER,             // REQUIRED Price paid for the 
+    "price":FLOAT,              // REQUIRED Price paid for the 
                                 // corresponding bid request
     "userIds":ARRAY of STRING,  // OPTIONAL Array of strings of the
                                 // userIds related to this win
@@ -43,7 +43,7 @@ The format for the Click data source is:
 
 ```
 {
-    "timestamp":NUMBER,         // REQUIRED Click timestamp in
+    "timestamp":FLOAT,          // REQUIRED Click timestamp in
                                 // seconds since epoch GMT
     "bidRequestId":STRING,      // REQUIRED Must match a bidRequestId
                                 // (auctionId from the exchange)
@@ -76,7 +76,7 @@ The format for an auction-matched Conversion data source, using `bidRequestId` a
 
 ```
 {
-    "timestamp":NUMBER,         // REQUIRED Conversion timestamp :
+    "timestamp":FLOAT,          // REQUIRED Conversion timestamp :
                                 // seconds since epoch GMT
     "bidRequestId":STRING,      // REQUIRED Must match a bidRequestId
                                 // (auctionId from the exchange)
