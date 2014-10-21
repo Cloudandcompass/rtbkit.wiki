@@ -32,7 +32,7 @@ Here is an example of the json object that configures the HttpBidderInterface:
 
 ## Validation
 
-For the `HttpBidderInterface` to work, the agent configuration must be added to the agent configuration service using the proper REST calls. It must contain an account name, the proper filters and an external id. Budget also needs to be allocated for this account using the proper banker REST calls.
+For the `HttpBidderInterface` to work, the agent configuration must be added to the agent configuration service using the proper REST calls. It must contain an account name, the proper filters and an external id. Budget also needs to be allocated for this account using the proper banker REST calls. When the configuration is not needed anymore, it can be removed from the AgentConfigurationService by using an HTTP DELETE call on the given route: `/v1/<agentName>/config`
 
 The bidder interface will send an OpenRTB bid request augmented with a list of allowed ids for each impression. This list of ids is the list made from the external id of each agent configuration that passed the filtering process for this bid request. The id list must be put into the `ext` field of every `imp` as the value for the `ext` child field `external_ids`. The expected answer to the HTTP request is either 200 with a valid OpenRTB bid response object or a 204, meaning there is no bid. Any other return status will be treated as an error.
 
