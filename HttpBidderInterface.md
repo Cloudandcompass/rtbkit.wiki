@@ -36,7 +36,7 @@ For the `HttpBidderInterface` to work, the agent configuration must be added to 
 
 **Note:** this is the responsibility of the user to handle the lifetime of the configurations that are manually pushed to the ACS through the REST calls.
 
-The bidder interface will send an OpenRTB bid request augmented with a list of allowed ids for each impression. This list of ids is the list made from the external id of each agent configuration that passed the filtering process for this bid request. The id list must be put into the `ext` field of every `imp` as the value for the `ext` child field `external_ids`. The expected answer to the HTTP request is either 200 with a valid OpenRTB bid response object or a 204, meaning there is no bid. Any other return status will be treated as an error.
+The HttpBidderInterface will send an OpenRTB bid request augmented with a list of allowed ids for each impression. This list of ids is the list made from the external id of each agent configuration that passed the filtering process for this bid request and is put as an `ext` field in the BidRequest impression, called `external-ids` . The expected answer to the HTTP request is either 200 with a valid OpenRTB bid response object or a 204, meaning there is no bid. Any other return status will be treated as an error.
 
 Here is a complete example bid request with the field set ...
 
