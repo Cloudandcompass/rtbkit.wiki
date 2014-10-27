@@ -101,4 +101,3 @@ Here is a complete example bid request with the field set ...
       }
     }
 ```
-    
