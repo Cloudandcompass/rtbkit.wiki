@@ -30,6 +30,8 @@ Here is an example of the json object that configures the HttpBidderInterface:
 }
 ```
 
+`router` describes the endpoint to which bid requests will be forwarded by the interface. `adserver` describes the endpoint to which wins and campaign events will be forwarded. The `router` configuration part is used by the router whereas the `adserver` part is used by the PostAuctionLoop.
+
 ## Validation
 
 For the `HttpBidderInterface` to work, the agent configuration must be added to the agent configuration service using the proper REST calls. It must contain an account name, the proper filters and an external id. Budget also needs to be allocated for this account using the proper banker REST calls. When the configuration is not needed anymore, it can be removed from the AgentConfigurationService by using an HTTP DELETE call on the given route: `/v1/<agentName>/config`.
