@@ -10,7 +10,7 @@ There are three levels of setup:
 
 **Important note: if you are using Amazon instances for this, please do not use a Micro instance, as it will have insufficient RAM to compile. Amazon Small instances should be sufficient to build RTBKit. To run RTBKit or its tests, you'll need at least a xlarge instance.**
 
-This step and the next one (user-level setup) can be skipped by launching an Amazon instance based on **ami-7b531a12** available in the **US East (N. Virginia)** region: the right packages are installed and the user-level setup has already been done for the _rtbkit_ user. Note that the last up to date AMI is dated 2013-09-11.
+This step and the next one (user-level setup) can be skipped by launching an Amazon instance based on **ami-7b531a12** available in the **US East (N. Virginia)** region: the right packages are installed and the user-level setup has already been done for the _rtbkit_ user. Note that the last up to date AMI is dated 2013-09-11. NOTE: This AMI doesn't employ the more recent EC2 HVM instance type and doesn't use the more recent option of SSD-backed EBS volumes, making it appropriate for development but less appropriate for production at anything above low qps.
 
 RTBkit was developed and is tested to run on [Ubuntu 12.04.2 LTS (Precise Pangolin)](http://releases.ubuntu.com/precise/) **64-bit** and to be compiled with **gcc 4.6**. Note that a 64-bit system is currently required because of the 4GB memory limit of 32-bit systems. 
 
