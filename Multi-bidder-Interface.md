@@ -47,7 +47,7 @@ Let's suppose for now that you only want to forward your traffic over HTTP to an
 
 An easy way to test that is to use a curl command:
 
-    curl -H "Accept: application/json" -X POST -d @http_config.json http://127.0.0.1:9986/v1/agents/my_http_config
+    curl -H "Accept: application/json" -X POST -d @http_config.json http://127.0.0.1:9986/v1/agents/my_http_config/config
 
 The http_config.json should look like so:
 
