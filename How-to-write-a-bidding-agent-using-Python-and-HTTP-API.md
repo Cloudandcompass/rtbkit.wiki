@@ -19,7 +19,7 @@ For further details about this workflow please refer to [OpenRTB](http://openrtb
 
 # Implementation
 
-Here we will discuss the implementation details of the implementation of a bidding agent in python. A example implementation can be found at RTBKit examples folder (rtbkit/examples/httpapi/htt_bid_agent_ex.py)
+Here we will discuss the implementation details of the implementation of a bidding agent in python. A example implementation can be found at RTBKit examples folder (rtbkit/examples/httpapi/http_bid_agent_ex.py)
 
 ### Framework
 
