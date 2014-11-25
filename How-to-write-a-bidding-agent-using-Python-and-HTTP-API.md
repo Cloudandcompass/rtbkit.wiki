@@ -265,7 +265,21 @@ def tornado_bidder_run():
 
 ### Stack Bootstrap
 
-
+sample.http_bidder-config.json
+```json
+{
+    "type": "http",
+    "router": {
+        "host": "http://localhost:7654",
+        "path": "/"
+    },
+    "adserver": {
+          "host": "http://localhost",
+          "winPort": 7653,
+          "eventPort": 7652
+    }
+}
+```
 
 ### Agent Configuration
 
@@ -291,20 +305,6 @@ Where `http_config.json` is for example:
 }
 ```
 
-sample.http_bidder-config.json
-```json
-{
-    "type": "http",
-    "router": {
-        "host": "http://localhost:7654",
-        "path": "/"
-    },
-    "adserver": {
-          "host": "http://localhost",
-          "winPort": 7653,
-          "eventPort": 7652
-    }
-}
-```
 
-### Banker Account Creation
+### Banker Account Funding
+
