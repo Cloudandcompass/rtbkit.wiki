@@ -185,7 +185,11 @@ class FixedPriceBidderMixIn():
 
 ```
 
+Then after the message is processed, the response is returned to the HTTP request handler which sends it back to the router.
+
 ### Ad Server Events
+
+
 
 ### Budget Pacing 
 
