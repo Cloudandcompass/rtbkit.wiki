@@ -187,10 +187,6 @@ class FixedPriceBidderMixIn():
 
 Then after the message is processed, the response is returned to the HTTP request handler which sends it back to the router.
 
-### Ad Server Events
-
-
-
 ### Budget Pacing 
 
 The bidding agent needs budget to bid, but the account for the campaign has to be paced to distribute the budget expenditure over time.
@@ -227,12 +223,43 @@ Notice that an asynchronous http client is being used for this request to avoid 
 The pacer is called every few minutes by the main IO loop of the server
 
 ```python
+def tornado_bidder_run():
+    ...
     # start budget pacer
     pacer = BudgetPacer()
     pacer.config((banker_ip, banker_port), budget, account)
     # add periodic event to call pacer
     PeriodicCallback(pacer.http_request, period).start()
+    ...
 ```
+
+### Ad Server Events
+
+Since this is a minimalist bidding agent that does not have any inherent intelligence, the ad server events are just being received and acknowledged, but no further action is taken on them.
+
+So we just need to add two extra HTTP servers to listen to the specified ad server ports and answer HTTP 200 to every message.
+
+```python
+class TornadoDummyRequestHandler(RequestHandler):
+    def post(self):
+        self.set_status(200)
+        self.write("")
+
+    def get(self):
+        self.set_status(200)
+        self.write("")
+
+...
+
+def tornado_bidder_run():
+    ...
+    adserver_win = Application([url(r"/", TornadoDummyRequestHandler)])
+    adserver_win.listen(win_port)
+    adserver_evt = Application([url(r"/", TornadoDummyRequestHandler)])
+    adserver_evt.listen(evt_port)
+    ...
+```
+
 
 # Deploying
 
@@ -241,4 +268,3 @@ The pacer is called every few minutes by the main IO loop of the server
 ### Agent Configuration
 
 ### Banker Account Creation
-
