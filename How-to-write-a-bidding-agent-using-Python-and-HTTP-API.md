@@ -33,8 +33,8 @@ The workflow of the bidding agent can be understood as:
 ```
 router -> 
    (HTTP / POST : OpenRTB / Request) -> 
-      BiddingAgent : {HttpServer -> Process OpenRTB JSON -> 
-         (HTTP / HEADER 200 : OpenRTB / Response)} -> 
+      BiddingAgent : { *HttpServer -> Process OpenRTB JSON -> 
+         (HTTP / HEADER 200 : OpenRTB / Response) } -> 
             router
 ```
 
@@ -43,12 +43,12 @@ Simultaneously the bidding agent can listen to answers (win/loss) event:
 (win-event) -> BiddingAgent
 ```
 
-And lastly, the bidding agent need to send requests to the banker to top up the campaign budget. In such a way to pace the budget expenditure while allowing the payment of the bids submitted.
+And lastly, the bidding agent needs to send requests to the banker to top up the campaign budget. In such a way as to pace the budget expenditure while allowing the payment of the bids submitted.
 ```
 BiddingAgent -> (HTTP:REST request/JSON) -> Banker
 ``` 
 
-The details of the implementation of such flow are described in the following paragraphs. All code shown are from the python bidding agent example from RTBKit, but it can be extrapolated to use other python frameworks.
+The details of the implementation of such flow are described in the following paragraphs. All code shown are from the python bidding agent example from RTBKit, but it can be extrapolated to use any other python frameworks.
 
 ### Handling HTTP Requests
 
