@@ -265,7 +265,11 @@ def tornado_bidder_run():
 
 ### Stack Bootstrap
 
-sample.http_bidder-config.json
+To have the HTTP Bidding Agent working on the RTBKit Stack it is necessary to configure the stack to send bid requests to the agent via HTTP request.
+
+The [HTTPBiderInterface](https://github.com/rtbkit/rtbkit/wiki/HttpBidderInterface#configuration) wiki page describe this process in detail.
+
+The RTBKit has a sample JSON config file to facilitate this process: sample.http_bidder-config.json
 ```json
 {
     "type": "http",
