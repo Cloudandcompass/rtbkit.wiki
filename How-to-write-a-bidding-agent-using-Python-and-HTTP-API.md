@@ -6,7 +6,7 @@ In the context of RTBKit a bidding agent receives bid requests from the router a
 
 The usual way to implement a bid request is to do so in C++ using message queue to receive and send requests and responses. 
 
-As described in [HttpBidderInterface](https://github.com/rtbkit/rtbkit/wiki/HttpBidderInterface) it is now also possible to receive and answer to bids through HTTP interface.
+As described in wiki at [HttpBidderInterface](https://github.com/rtbkit/rtbkit/wiki/HttpBidderInterface), it is now also possible to receive and answer to bids through HTTP interface.
 
 ### HTTP API
 
@@ -52,7 +52,138 @@ The details of the implementation of such flow are described in the following pa
 
 ### Handling HTTP Requests
 
+To handle the HTTP API bid requests from the router the bidding agent must truly implement an specialized web server. Luckily this is currently a very common application, and almost every language has some kind of HTTP Server abstraction either in the language core or as a library or framework. As previously stated this article discuss an example implementation in python/Tornado.
+
+The  bidding agent will be be listening on an arbitrary TCP port and will receive HTTP POST requests with a JSON message on the request body that specifies a bid request.
+
+Upon receiving this request the agent must dispatch the request to a request handler that asynchronously should process the request and prepare the answer that will be send back to the router.
+
+In python using tornado, we simply implement a dispatch handler and add it to an web application that is attached to a http server.
+
+So lets take a look at each one of these parts. That is only one possible solution used as example.
+
+This are the classes implementing the request handlers
+```python
+
+class TornadoBaseBidAgentRequestHandler(RequestHandler):
+    def post(self):
+        result_body = self.process_req()
+        self.write(result_body)
+
+    def get(self):
+        result_body = self.process_req()
+        self.write(result_body)
+
+    def process_req(self):
+        ...
+        if self.request.headers["Content-Type"].startswith("application/json"):
+            req = json.loads(self.request.body)
+        else:
+            req = None
+
+        if (req is not None):
+            resp = self.process_bid(req)
+        ...
+
+        return resp
+
+
+    def process_bid(self, req):
+        ...
+
+class TornadoFixPriceBidAgentRequestHandler(TornadoBaseBidAgentRequestHandler,
+                                            FixedPriceBidderMixIn):
+    def __init__(self, application, request, **kwargs):
+        super(TornadoBaseBidAgentRequestHandler, self).__init__(application, request, **kwargs)
+        if (self.bid_config is None):
+            self.do_config()
+
+    def process_bid(self, req):
+        resp = self.do_bid(req)
+        return resp
+
+
+```
+
+The class `FixedPriceBidderMixIn` used as mixin by `TornadoFixPriceBidAgentRequestHandler` is a strategy class that actually contains the bid logic and decides how much one bid request is worth paying for. In the case of the example it is a fixed price bidding, which pays the same value for every and all bid request. It has to implements just 2 methods "do_bid()" and "do_config" 
+
+```python
+class FixedPriceBidderMixIn():
+    def do_config(self):
+        ...
+
+    def do_bid(self, req):
+        ...
+
+``` 
+
+Then finally the web application is created with this request handler and attached to the web server.
+
+```python
+
+def tornado_bidder_run():
+    # bind tcp port to launch processes on requests
+    sockets = netutil.bind_sockets(bid_port)
+
+    # Tornado app implementation
+    app = Application([url(r"/", TornadoFixPriceBidAgentRequestHandler)])
+
+    # start http servers and attach the web app to it
+    server = httpserver.HTTPServer(app)
+    server.add_sockets(sockets)
+
+    # main io loop. it will loop waiting for requests
+    IOLoop.instance().start()
+
+```
+
+So there it is. The http server socket will listen to the specified port and dispatch every request to a instance of `TornadoFixPriceBidAgentRequestHandler`, which will process each request and generate a response.
+
 ### Processing OpenRTB messages
+
+The request handler receives JSON messages according to OpenRTB standard.
+
+So a simple class called `OpenRtb_response` was implemented, which deals with these request messages and process then into partially empty standard responses that are further processed by `FixedPriceBidderMixIn` to compose the final response to the bid.
+
+```python
+
+class OpenRtb_response():
+    # template obejcts
+    bid_object = {key_id: "1",
+                  key_impid: "1",
+                  key_price: 1.0,
+                  key_crid: "",
+                  key_ext: {key_priority: 1.0}}
+    seat_bid_object = {key_bid: [deepcopy(bid_object)]}
+    bid_response_object = {key_id: "1",
+                           key_seatbid: [deepcopy(seat_bid_object)]}
+
+    def get_empty_response(self):
+        ...
+
+    def get_default_response(self, req):
+        ...
+
+
+class FixedPriceBidderMixIn():
+    openRtb = OpenRtb_response()
+
+    def do_config(self):
+        ...
+
+    def do_bid(self, req):
+        # assemble defaul response
+        resp = self.openRtb.get_default_response(req)
+
+        # update bid with price and creatives
+        crndx = 0
+        ref2seatbid0 = resp[OpenRtb_response.key_seatbid][0]
+        for bid in ref2seatbid0[OpenRtb_response.key_bid]:
+            ...
+
+        return resp
+
+```
 
 ### Ad Server Events
 
