@@ -193,6 +193,47 @@ Then after the message is processed, the response is returned to the HTTP reques
 
 ### Budget Pacing 
 
+The bidding agent needs budget to bid, but the account for the campaign has to be paced to distribute the budget expenditure over time.
+
+To do so the agent has to pace the budget by toping up its account from the bank periodically. This is accomplished by making REST requests to the banker from time to time. The REST API to the banker is described in the wiki at [Banker JSON API](https://github.com/rtbkit/rtbkit/wiki/Banker-JSON-API).
+
+On the bidding agent it is only necessary to add a call to the proper banker REST API every few minutes. So a simple pacer class was implemented:
+
+```python
+class BudgetPacer(object):
+    def config(self, banker_address, amount, account):
+        self.body = '{"USD/1M": '+str(amount)+'}'
+        self.headers = {"Accept": "application/json"}
+        self.url = "http://" + banker_address[0]
+        self.url = self.url + ":" + str(banker_address[1])
+        self.url = self.url + "/v1/accounts/"+account+"/balance"
+        self.http_client = AsyncHTTPClient()
+
+    def http_request(self):
+        print("pacing budget!")
+        try:
+            self.http_client.fetch(self.url, 
+                                   callback=handle_async_request, 
+                                   method='POST',
+                                   headers=self.headers,
+                                   body=self.body)
+        except:
+            print("pacing - Failed!")
+
+```
+
+Notice that an asynchronous http client is being used for this request to avoid blocking the bidding agent service waiting for the bank response.
+
+The pacer is called every few minutes by the main IO loop of the server
+
+```python
+    # start budget pacer
+    pacer = BudgetPacer()
+    pacer.config((banker_ip, banker_port), budget, account)
+    # add periodic event to call pacer
+    PeriodicCallback(pacer.http_request, period).start()
+```
+
 # Deploying
 
 ### Stack Bootstrap
