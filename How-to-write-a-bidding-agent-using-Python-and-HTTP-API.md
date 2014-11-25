@@ -285,9 +285,15 @@ The RTBKit has a sample JSON config file to facilitate this process: sample.http
 }
 ```
 
+
+### Banker Account Funding
+
+It is also necessary to fund the bidding agent account. For details on how to do that check the [Demo Stack](https://github.com/rtbkit/rtbkit/wiki/Demo-Stack#rtbkit) wiki page.
+
+
 ### Agent Configuration
 
-A REST call to the Agent Configuration Server might look like:
+And finally after the HTTP bidding is running one has to set its configuration in the Agent Configuration Server. A REST call to the Agent Configuration Server might look like:
 ```shell
 curl -H "Accept: application/json" -X POST -d @http_config.json http://127.0.0.1:9986/v1/agents/my_http_config/config
 ```
@@ -308,7 +314,3 @@ Where `http_config.json` is for example:
     ]
 }
 ```
-
-
-### Banker Account Funding
-
