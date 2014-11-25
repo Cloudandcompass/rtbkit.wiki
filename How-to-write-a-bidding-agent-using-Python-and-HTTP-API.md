@@ -33,7 +33,7 @@ The workflow of the bidding agent can be understood as:
 ```
 router -> 
    (HTTP / POST : OpenRTB / Request) -> 
-      BiddingAgent : { *HttpServer -> Process OpenRTB JSON -> 
+      BiddingAgent : { HttpServer -> Process OpenRTB JSON -> 
          (HTTP / HEADER 200 : OpenRTB / Response) } -> 
             router
 ```
