@@ -103,6 +103,8 @@ $ make test
 
 For the test suite to pass it is currently required that you do not have a `bootstrap.json` in your project root and that you do not try to run `make test` in parallel mode (`-jX` option).
 
+Note that make should be invoked from the root directory of RTBKit.
+
 ## Now what?
 
 The best entry-points into the RTBkit source are in the /examples directory, especially the rtbkit_integration_test, which can be run with `make rtbkit_integration_test`
