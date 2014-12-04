@@ -12,6 +12,16 @@ Some keys are recorded by account and is signified in the following table using 
 
 <table>
 <tr><th>Graphite Key</th><th>Help</th></tr>
+<tr><td>agents.*.AUCTION</td>
+    <td>Number of bid requests received by the fixed-price-agent-ex
+(post filters).</td></tr>
+<tr><td>agents.*.bids</td>
+    <td>The number of bids submitted by the agent.</td></tr>
+<tr><td>agents.*.WIN</td>
+    <td>The number of wins that have been received by the agent.</td></tr>
+<tr><td>router.*.auctionsReceived</td>
+    <td>Total number of bid requests received by the exchange connector
+before load shedding.</td></tr>
 <tr><td>router.accounts.*.bidResponseTimeMs</td>
     <td>Time (in milliseconds) taken by the agent to provide a bid response.</td></tr>
 <tr><td>router.accounts.*.bids
@@ -98,6 +108,8 @@ Some keys are recorded by account and is signified in the following table using 
     <td>Number of spot for this auction.</td></tr>
 <tr><td>router.numTimesCouldSleep
     <td>Number of times the router thread was able to process all its messages and go to sleep over the last 10 seconds.</td></tr>
+<tr><td>PostAuctionLoop.processedWin
+    <td>The total number of wins that have been received and processed by the post auction service.</td></tr>
 <tr><td>router.preprocessAuctionTimeMs
     <td>Time (in milliseconds) taken to perform the preprocessing stage that filter auctions to find potential bidders and request bids.</td></tr>
 <tr><td>router.routerDown
