@@ -4,6 +4,9 @@ See also:
 * [[Getting Started]]
 * [[Pull Request Guidelines]]
 
+External References:
+* [ISO C++ FAQ](https://isocpp.org/faq)
+
 ## Informal Guidelines
 
 * Follow local conventions
@@ -13,4 +16,6 @@ See also:
 
 ## Formal Rules
 
-* Any?
+* Macros are acceptable.  Multi-statement macros should be wrapped with `do { ... } while(false)`.
+  * [GCC - Swallowing the Semicolon](https://gcc.gnu.org/onlinedocs/gcc-4.6.3/cpp/Swallowing-the-Semicolon.html#Swallowing-the-Semicolon)
+  * [ISO C++ FAQ - What should be done with macros that have multiple lines?](https://isocpp.org/wiki/faq/misc-technical-issues#macros-with-multi-stmts)
