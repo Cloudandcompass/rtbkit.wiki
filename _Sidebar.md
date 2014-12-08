@@ -6,6 +6,7 @@
 ###Developer Documentation
 * [[Getting Started]]
 * [[Pull Request Guidelines]]
+* [[Coding Standards]]
 * [[Demo Stack]]
     * [[How to scale the demo stack]]
 * [[Integration Endpoints]]
