@@ -8,4 +8,5 @@ Less than ideal design and implementation that could be improved. Further detail
 ## Smaller improvements
 * Allow a bidding agent to specify an account at bid time.
 * Allow a bidding agent to only connect to a subset of routers to reduce cross-talk between servers.
+* Unify and improve the configuration for the various RTBkit components.
 
