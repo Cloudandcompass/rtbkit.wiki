@@ -21,7 +21,7 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <tr><td>Pubmatic</td><td>In demand</td><td>7</td><td></td></tr>
 <tr><td>OpenX</td><td>In demand</td><td>14</td><td></td></tr>
 <tr><td>AOL Marketplace</td><td>In demand</td><td>5</td><td></td></tr>
-<tr><td>CasaleX</td><td>In demand</td><td>2</td><td></td></tr>
+<tr><td>Casale</td><td>Available</td><td>2</td><td>casale</td></tr>
 <tr><td>adap.tv</td><td>In demand</td><td>4</td><td></td></tr>
 <tr><td>BRX</td><td>In demand</td><td>3</td><td></td></tr>
 <tr><td>SpotXchange</td><td>In demand</td><td>4</td><td></td></tr>
