@@ -22,8 +22,19 @@ This page will help you to integrate your  RTBKIT with rubicon exchange for test
 
 >RTB Endpoint: http://111.111.111.111:10002/auctions
 
-5) Now create Rubicon based Bidding agent.We are using node.js for it.This is the code.
+5) Now create Rubicon based Bidding agent.We are using node.js for it.
 
 a) Download bidding agent node based for rubicon from here.
->https://www.dropbox.com/sh/1ljgteouajnke8s/AACDSdhcpiNTo9h-CmB6QzmEa?dl=0
+>https://www.dropbox.com/sh/0gm7g85b3vtk7uv/AAAqqjvVkTH-oR_oGtmHzGqwa?dl=0
+
+b) Here we have all the configuration in **agent-config.json**.This particular bidding agent is created for 300 x 250 addvertisement.You are free to modift it accordingly.
+
+c) Copy this inside rtbkit/rtbkit
+
+d) Run command node node_300_250/nodebidagent.js 
+
+6) Now send request from rubicon integration page.After sending some request it will get passed for some cases.
+
+
+
    
