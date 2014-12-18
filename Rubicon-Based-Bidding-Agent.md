@@ -1,1 +1,0 @@
-This page will help you to integrate your  Rtb Kit with rubicon exchange for testing mode.
