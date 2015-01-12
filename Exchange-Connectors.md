@@ -18,14 +18,14 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <tr><td>Nexage</td><td>Available(4)</td><td></td><td>nexage</td></tr>
 <tr><td>Zenovia Digital Exchange</td><td>In development by dringdahl@zenoviaexchange.com</td><td>   </td><td></td></tr>
 <tr><td>Facebook</td><td> Available(2)</td><td></td><td>fbx</td></tr>
+<tr><td>Smaato</td><td>Available(2)</td><td></td><td>smaato</td></tr>
+<tr><td>Casale</td><td>Available(2)</td><td></td><td>casale</td></tr>
 <tr><td>Pubmatic</td><td>In demand</td><td>7</td><td></td></tr>
 <tr><td>OpenX</td><td>In demand</td><td>14</td><td></td></tr>
 <tr><td>AOL Marketplace</td><td>In demand</td><td>5</td><td></td></tr>
-<tr><td>Casale</td><td>Available</td><td>2</td><td>casale</td></tr>
 <tr><td>adap.tv</td><td>In demand</td><td>4</td><td></td></tr>
 <tr><td>BRX</td><td>In demand</td><td>3</td><td></td></tr>
 <tr><td>SpotXchange</td><td>In demand</td><td>4</td><td></td></tr>
-<tr><td>Smaato</td><td>In demand</td><td>2</td><td></td></tr>
 <tr><td>ANTS.vn</td><td>In demand</td><td>1</td><td></td></tr>
 
 
