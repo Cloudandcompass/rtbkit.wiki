@@ -30,7 +30,7 @@ For reference in the rest of this section, here is a sample JSON-ified agent con
 		"freq-rec": {
 			"required": true,
 			"config": {"maxPerDay": 10},
-			"filter": { "include": [], "exclude": ["too-many"] }
+			"filters": { "include": [], "exclude": ["too-many"] }
 		}
 	},
 	"maxInFlight": 10
