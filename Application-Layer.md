@@ -1,6 +1,6 @@
 RTBKIT ships with two components that can talk to the MasterBanker:
 
-* the **SlaveBanker**, an object that implemennts the **Banker** interface and acts as a slave of the master banker.
+* the **SlaveBanker**, an object that implements the **Banker** interface and acts as a slave of the master banker.
 * the **SlaveBudgetController** that simply acts as a proxy to the master banker.
 
 The MasterBanker itself provides a REST API that can be used to manipulate the accounts tree and the budget associated with a given account. The class that is used to expose the REST API is the [RestServiceEndpoint](https://github.com/rtbkit/rtbkit/blob/master/soa/service/rest_service_endpoint.h#L69) class. The interesting part about this class is that it exposes two endpoints to access the underlying REST API:
