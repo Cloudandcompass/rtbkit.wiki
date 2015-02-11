@@ -9,12 +9,12 @@ We tested this release on:
 
 You should run the following command to ensure you have all of the required dependencies which can be installed via apt:
 
-<pre>$ sudo apt-get install linux-tools-generic libbz2-dev python-dev \
+<pre>$ sudo apt-get install linux-tools-generic libbz2-dev python-dev scons\
                        libtool liblzma-dev libblas-dev make automake \
                        ccache ant openjdk-7-jdk libcppunit-dev doxygen \
                        libcrypto++-dev libACE-dev gfortran liblapack-dev \
-                       liblzma-dev libevent-dev libssh2-1-dev scons g++ \
-                       libicu-dev google-perftools libgoogle-perftools-dev \
+                       liblzma-dev libevent-dev libssh2-1-dev libicu-dev \
+                       g++ google-perftools libgoogle-perftools-dev \
                        zlib1g-dev git pkg-config valgrind autoconf
 </pre>
 
