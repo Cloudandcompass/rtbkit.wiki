@@ -5,6 +5,7 @@
 
 ###Developer Documentation
 * [[Getting Started]]
+* [[RTBkit Deps and Ubuntu 14.04]]
 * [[Pull Request Guidelines]]
 * [[Coding Standards]]
 * [[Demo Stack]]
