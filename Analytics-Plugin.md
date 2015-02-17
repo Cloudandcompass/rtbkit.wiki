@@ -55,25 +55,34 @@ With this you now know how to launch an endpoint.
 
 # Channels
 
-In the analytics_runner.cc you may find some channels we have already included in the router, post_auction_service, and adserver. Notice they are all initially set to false and will be flipped to true based on the arguments provided in the launch.json. You may also use `--ALL` to simply enable all the channels.
+In the analytics_runner.cc you may find some channels we have already included which will receive messages from the router, post_auction_service, and adserver. Notice they are all initially set to false and will be flipped to true based on the arguments provided in the launch.json. You may also use `--ALL` to simply enable all the channels.
 
 <pre>
-        ChannelFilter channels(
-                { {"AUCTION",       false},
-                  {"BID",           false},
-                  {"CLICK",         false},
-                  {"CONFIG",        false},
-                  {"ERROR",         false},
-                  {"MATCHEDCLICK",  false},
-                  {"MATCHEDLOSS",   false},
-                  {"MATCHEDWIN",    false},
-                  {"NOBUDGET",      false},
-                  {"PAERROR",       false},
-                  {"TOOLATE",       false},
-                  {"UNMATCHEDWIN",  false},
-                  {"UNMATCHEDLOSS", false},
-                  {"UNMATCHEDCLICK",false},
-                  {"USAGE",         false},
-                  {"WIN",           false}
-                } );
+         ChannelFilter channels(
+                 { {"AUCTION",       false},
+                   {"ADSERVER_ERROR",false},
+                   {"BID",           false},
+                   {"CLICK",         false},
+                   {"CONFIG",        false},
+                   {"CONVERSION",    false},
+                   {"ERROR",         false},
+                   {"EXCHANGE_ERROR",false},
+                   {"MATCHEDCLICK",  false},
+                   {"MATCHEDLOSS",   false},
+                   {"MATCHEDWIN",    false},
+                   {"NOBUDGET",      false},
+                   {"PAERROR",       false},
+                   {"SUBMITTED",     false},
+                   {"TOOLATE",       false},
+                   {"UNMATCHEDWIN",  false},
+                   {"UNMATCHEDLOSS", false},
+                   {"UNMATCHEDCLICK",false},
+                   {"USAGE",         false},
+                   {"WIN",           false}
+                 } );
 </pre>
+
+If you wish to add a new channel that you want to receive a message on, you simply need to add your channel name into this ChannelFilter and this will enable the endpoint to receive on that channel.
+
+The analytics_publisher is a simple HTTP client that POSTs to the route /v1/event on the analytics endpoint. The post contains a json payload that is composed of a channel and an event: `{"channel": "A_CHANNEL_NAME", "event": "the message that is sent"}`.
+
