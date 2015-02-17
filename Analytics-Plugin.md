@@ -1,3 +1,52 @@
 # Overview
 
-We developed an Analytics plugin in line with the RTBkit 2.0 specification which will be flexible to use since we made it as an HTTP endpoint. In the common there is also a analytics publisher object that can be easily used to send any message to that Analytics endpoint.
+We developed an Analytics plugin in line with the RTBkit 2.0 specification, which we set up as an HTTP endpoint that will receive messages on certain channels that can be dynamically enabled or disabled through a REST api. The analytics endpoint can be found in the plugins folder, whereas the analytics publisher that can be easily used to send any message to that Analytics endpoint.
+
+In the following sections we will show how to configure and use the current messages/channels, and how to add new messages/channels one may wish to use.
+
+# Launching an Endpoint
+
+Fist one needs to add the port and address of the analytics endpoint to the bootstrap.json.
+The address is set with `"analytics-uri": "http://127.0.0.1:37495",` then under the portRanges you need to add the port using `"analytics": "37495",`.
+
+Your bootstrap.json should then look like:
+<pre>
+    ...
+    "zookeeper-uri": "localhost:2181",
+    "analytics-uri": "http://127.0.0.1:37495",
+    "portRanges": {
+        "analytics":              37495
+        "logs":                   [16000, 17000],
+        "router":                 [17000, 18000],
+    ...
+</pre>
+
+Next to launch the endpoint you should add in the launch.json the analytics plugin like this:
+<pre>
+    ...
+    {
+        "name": "analytics",
+        "root": ".",
+        "path": "build/x86_64/bin/analytics_runner",
+        "arg": [
+            "-B", "rtbkit/sample.bootstrap.json",
+            "--AUCTIONS",
+            "--SUBMITTED",
+            "--MATCHEDWIN",
+            "--MATCHEDCLICK"
+        ],
+        "log": true
+    }
+    ...
+</pre>
+
+Finally you need to add the arguments to all the components that can send messages to the analytics endpoint, and those components are: router_runner, post_auction_runner, and adserver_runner. This means adding three arguments to each in the launch.json. The `"--analytics"` argument will enable sending the messages, whereas `"--analytics-connections"` followed by a number like `"12"` will determine the number of connections used to send these messages. Therefore in the launch.json the arg field for router, post-auction, and ad-server should look like:
+<pre>
+        ...
+        "arg": [
+            "-B", "rtbkit/sample.bootstrap.json",
+            "--analytics",
+            "--analytics-connections", "12"
+        ],
+        ...
+</pre>
