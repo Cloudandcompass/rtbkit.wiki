@@ -21,7 +21,7 @@ Your bootstrap.json should then look like:
     ...
 </pre>
 
-Next to launch the endpoint you should add in the launch.json the analytics plugin like this:
+Next to launch the endpoint you should add in the launch.json the analytics plugin. In the arguments to the plugin you can pass it some channel names that can be enabled on launch. An explanation of these channels will be given in the next section. Your launch.json should contain something similar to this:
 <pre>
     ...
     {
@@ -50,3 +50,5 @@ Finally you need to add the arguments to all the components that can send messag
         ],
         ...
 </pre>
+
+With this you know know how to launch an endpoint and 
