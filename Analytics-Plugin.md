@@ -99,14 +99,17 @@ If you wish to add a new channel that you want to receive a message on, you simp
   Will disable receiving on a certain channel.
 
 * **PUT,POST**
+  
   **/v1/enableAll**
   Will enable receiving on all channels.
 
 * **PUT,POST** 
+  
   **/v1/disableAll**
   Will disable receiving on all channels.
 
 * **PUT,POST**
+  
   **/v1/event**
   Will receive a JSON message containing a channel name the event.
 
