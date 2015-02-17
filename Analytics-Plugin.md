@@ -86,23 +86,28 @@ If you wish to add a new channel that you want to receive a message on, you simp
 
 # REST API
 
-* GET /v1/channels
+* **GET** 
+  **/v1/channels**
   Returns a list of channels and their state (enabled or disabled).
 
-* PUT,POST /v1/enable?channel=CHANNEL_NAME
+* **PUT,POST** 
+  **/v1/enable?channel=CHANNEL_NAME**
   Will enable receiving on a certain channel.
 
-* PUT,POST /v1/disable=CHANNEL_NAME
+* **PUT,POST**
+  **/v1/disable=CHANNEL_NAME**
   Will disable receiving on a certain channel.
 
-* PUT,POST /v1/enableAll
+* **PUT,POST**
+  **/v1/enableAll**
   Will enable receiving on all channels.
 
-* PUT,POST /v1/disableAll
+* **PUT,POST** 
+  **/v1/disableAll**
   Will disable receiving on all channels.
 
-* PUT,POST /v1/event
+* **PUT,POST**
+  **/v1/event**
   Will receive a JSON message containing a channel name the event.
 
 In fact the analytics_publisher described above is a simple HTTP client that POSTs to the route /v1/event on the analytics endpoint. The post contains a json payload that is composed of a channel and an event which looks like: `{"channel": "A_CHANNEL_NAME", "event": "the message that is sent"}`.
-
