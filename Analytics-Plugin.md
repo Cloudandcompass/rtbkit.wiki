@@ -1,6 +1,6 @@
 # Overview
 
-We developed an Analytics plugin in line with the RTBkit 2.0 specification, which we set up as an HTTP endpoint that will receive messages on certain channels that can be dynamically enabled or disabled through a REST api. The analytics endpoint can be found in the plugins folder, whereas the analytics publisher that can be easily used to send any message to that Analytics endpoint.
+We developed an Analytics plugin in line with the RTBkit 2.0 specification, which  we set up as an HTTP endpoint. One big advantage is that it is a dynamic tool where once it is configured and launched one can use the REST API to enable or disable different message channels. This can be very useful when you want to debug the flow of events for a short period of time. Another big part of this was to allow people to write data loggers in any language, by complying to the REST API. The analytics endpoint can be found in the plugins folder, whereas the analytics publisher is in the common folder and can be used to send messages to the analytics endpoint.
 
 In the following sections we will show how to configure and use the current messages/channels, and how to add new messages/channels one may wish to use.
 
@@ -90,7 +90,7 @@ Once everything is running one can simply use the REST API to dynamically enable
 
 * **GET** 
   **/v1/channels**
-  Returns a list of channels and their state (enabled or disabled).
+  Returns a JSON object that lists channels and their state (enabled or disabled).
 
 * **PUT,POST** 
   **/v1/enable?channel=CHANNEL_NAME**
