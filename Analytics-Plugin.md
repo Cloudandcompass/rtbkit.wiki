@@ -51,4 +51,29 @@ Finally you need to add the arguments to all the components that can send messag
         ...
 </pre>
 
-With this you know know how to launch an endpoint and 
+With this you now know how to launch an endpoint.
+
+# Channels
+
+In the analytics_runner.cc you may find some channels we have already included in the router, post_auction_service, and adserver. Notice they are all initially set to false and will be flipped to true based on the arguments provided in the launch.json. You may also use `--ALL` to simply enable all the channels.
+
+<pre>
+        ChannelFilter channels(
+                { {"AUCTION",       false},
+                  {"BID",           false},
+                  {"CLICK",         false},
+                  {"CONFIG",        false},
+                  {"ERROR",         false},
+                  {"MATCHEDCLICK",  false},
+                  {"MATCHEDLOSS",   false},
+                  {"MATCHEDWIN",    false},
+                  {"NOBUDGET",      false},
+                  {"PAERROR",       false},
+                  {"TOOLATE",       false},
+                  {"UNMATCHEDWIN",  false},
+                  {"UNMATCHEDLOSS", false},
+                  {"UNMATCHEDCLICK",false},
+                  {"USAGE",         false},
+                  {"WIN",           false}
+                } );
+</pre>
