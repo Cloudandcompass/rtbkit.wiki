@@ -86,6 +86,8 @@ If you wish to add a new channel that you want to receive a message on, you simp
 
 # REST API
 
+Once everything is running one can simply use the REST API to dynamically enable and disable channels through the routes listed:
+
 * **GET** 
   **/v1/channels**
   Returns a list of channels and their state (enabled or disabled).
