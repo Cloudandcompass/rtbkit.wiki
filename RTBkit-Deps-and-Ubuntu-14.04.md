@@ -80,7 +80,6 @@ $ sudo su - rtbkit
 $ git clone https://github.com/rtbkit/rtbkit.git
 $ cd rtbkit
 $ cp jml-build/sample.local.mk local.mk
-$ make dependencies
 </pre>
 
 If you are compiling on **Ubuntu14** you need to change branches to use the ubuntu14 branch of rtbkit:
@@ -95,6 +94,7 @@ Again here you will have to use the NODEJS_ENABLED flag depending on which OS yo
 **Ubuntu 14** you will have to use `NODEJS_ENABLED=0`
 
 <pre>
+$ make dependencies
 $ make compile NODEJS_ENABLED=0
 $ make test
 </pre>
