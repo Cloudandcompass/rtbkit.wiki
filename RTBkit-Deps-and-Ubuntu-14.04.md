@@ -5,6 +5,8 @@ We tested this release on:
 * [Ubuntu 12.04.2 LTS (Precise Pangolin)](http://releases.ubuntu.com/precise/) **64-bit** and compiled with **gcc 4.6**.
 * [Ubuntu 14.04.1 LTS (Trusty Tahr)] (http://releases.ubuntu.com/trusty/) **64-bit** and compiled with **gcc 4.8**.
 
+An Ubuntu 14.04 AMI (ami-c6d485ae) is available in US East(N. Virginia).
+
 ### Machine Setup
 
 You should run the following command to ensure you have all of the required dependencies which can be installed via apt:
