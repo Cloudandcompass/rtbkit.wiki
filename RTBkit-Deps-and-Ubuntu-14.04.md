@@ -92,11 +92,14 @@ $ git checkout ubuntu14
 Again here you will have to use the NODEJS_ENABLED flag depending on which OS you're building.
 
 **Ubuntu 12** you may choose either `NODEJS_ENABLED=1` or `NODEJS_ENABLED=0`
+<pre>
+$ make dependencies NODEJS_ENABLED=1
+$ make compile NODEJS_ENABLED=1
+$ make test
+</pre>
 
 **Ubuntu 14** you will have to use `NODEJS_ENABLED=0`
-
 <pre>
-$ make dependencies
 $ make compile NODEJS_ENABLED=0
 $ make test
 </pre>
