@@ -30,7 +30,7 @@ Next to launch the endpoint you should add in the launch.json the analytics plug
         "path": "build/x86_64/bin/analytics_runner",
         "arg": [
             "-B", "rtbkit/sample.bootstrap.json",
-            "--AUCTIONS",
+            "--AUCTION",
             "--SUBMITTED",
             "--MATCHEDWIN",
             "--MATCHEDCLICK"
