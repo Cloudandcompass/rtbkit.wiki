@@ -110,6 +110,6 @@ Once everything is running one can simply use the REST API to dynamically enable
 
 * **PUT,POST**
   **/v1/event**
-  Will receive a JSON message containing a channel name the event.
+  Will receive a JSON message containing a channel name and event.
 
 In fact the analytics_publisher described above is a simple HTTP client that POSTs to the route /v1/event on the analytics endpoint. The post contains a json payload that is composed of a channel and an event which looks like: `{"channel": "A_CHANNEL_NAME", "event": "the message that is sent"}`.
