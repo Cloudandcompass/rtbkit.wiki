@@ -29,6 +29,7 @@
     * [[Application layer]]
 * [[HttpBidderInterface]]
 * [[Multi bidder Interface]]
+* [[Analytics Plugin]]
 
 ###Tutorials
 * [[How to write an exchange connector]]
