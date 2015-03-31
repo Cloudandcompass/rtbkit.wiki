@@ -22,8 +22,8 @@
         “include” :{“STRING"},
             “exclude” :{“STRING"}
     }</td></tr></tbody></table><p>e.g:</p><p>&nbsp;</p><table    ><tbody><tr><td >{
-        “include” :{“com”,”google.com”,”bob.org"},
-            “exclude” :{}
+        "include" :["com","google.com","bob.org"],
+            "exclude" :[]
     }</td></tr></tbody></table></td><td colspan="1" ><p>Include/Exclude list of strings for matching domains and subdomains</p><p>The provided example, numbering the items as (1),(2) and (3) would match as follows for the domains:</p><p><span>“site.google.com” -&gt; (1) and (2)</span></p><p><span><span>“google.com” -&gt; (1) and (2)</span></span></p><p><span><span><span>“com” -&gt; (1)</span></span></span></p><p><span><span><span><span>“blah.com” -&gt; (1)</span></span></span></span></p><p><span><span><span><span><span>“bob.org” -&gt; (3)</span></span></span></span></span></p></td></tr><tr><td colspan="1" >locationFilter</td><td colspan="1" ><table    ><tbody><tr><td >{
         “include” :{“REGEX"},
             “exclude” :{“REGEX"}
