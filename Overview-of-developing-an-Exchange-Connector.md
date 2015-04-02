@@ -9,7 +9,7 @@ This documentation assumes that you are an exchange or SSP who wants to create a
 For this tutorial, we make the following additional assumptions about how your system will integrate with RTBKit:
 
 * Your exchange communicates via HTTP and will connect to a URL of an HTTP server on the internet to make inventory available
-* Your exchange sends bid requests and receives bid responses in JSON format
+* Your exchange sends bid requests and receives bid responses in either JSON or Google protocol buffers format
 * Your exchange can create a limited number of connections per seat so as to avoid overloading a single system
 
 Finally, we assume you have a working knowledge of Linux and C++ development, because these are the technologies used to create and deploy an RTBKit Exchange Connector.
@@ -19,6 +19,14 @@ Exchange Connectors must be implemented in C++, because exchange connectors live
 ### Creating a Development Environment
 
 To create a local development environment and a working test instances of RTBKit, follow the instructions [here](https://github.com/rtbkit/rtbkit/wiki/Getting%20Started).
+
+### Using Google protocol buffers to communicate with an exchange 
+
+The adx exchange connector was the first exchange connector built with support for Google protocol buffers.
+
+The adx protobuf definition file rtbkit/rtbkit/plugins/exchange/realtime-bidding.proto was obtained from https://developers.google.com/ad-exchange/rtb/downloads/realtime-bidding-proto.txt. The protobuf definition file defines some data structures with fairly generic names like BidRequest and BidResponse. Unfortunately this protobuf definition file does not use a package declaration as suggested in https://developers.google.com/protocol-buffers/docs/cpptutorial. This means that if you add another protobuf definition file for a different exchange, and if it also happens to use the same generic names like BidRequest and BidResponse without a package declaration, you will have a name conflict.
+
+Since the adx protobuf definition file was the first one added, it should be left alone and a package declaration statement should be added to the protobuf definition file for any new exchange that has a name conflict with adx. It will then be necessary to merge this package declaration statement into any updated version of the protobuf definition file.
 
 ### Generating Bid Requests to Work With
 
