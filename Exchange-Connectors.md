@@ -22,7 +22,7 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <tr><td>Smaato</td><td>Available(2)</td><td></td><td>smaato</td></tr>
 <tr><td>Casale</td><td>Available(2)</td><td></td><td>casale</td></tr>
 <tr><td>Pubmatic</td><td>In demand</td><td>7</td><td></td></tr>
-<tr><td>E-planing</td><td>In development by ---@e-planning.net</td><td>1</td><td></td></tr>
+<tr><td>E-planning</td><td>In development by ---@e-planning.net</td><td>1</td><td></td></tr>
 <tr><td>OpenX</td><td>In demand</td><td>14</td><td></td></tr>
 <tr><td>AOL Marketplace</td><td>In demand</td><td>5</td><td></td></tr>
 <tr><td>adap.tv</td><td>In demand</td><td>4</td><td></td></tr>
