@@ -10,8 +10,8 @@ As described in [this page](https://github.com/rtbkit/rtbkit/wiki/Architecture),
 
 The complete source code for our RedisAugmentor, is available in the rtbkit repository under the following 3 files:
 
-* [rtbkit/plugins/augmentor/redis_augmentor.h](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugin/augmentor/redis_augmentor.h)
-* [rtbkit/plugins/augmentor/redis_augmentor.cc](hhttps://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugin/augmentor/redis_augmentor.cc)
+* [rtbkit/plugins/augmentor/redis_augmentor.h](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/augmentor/redis_augmentor.h)
+* [rtbkit/plugins/augmentor/redis_augmentor.cc](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/augmentor/redis_augmentor.cc)
 * [rtbkit/plugins/testing/redis_augmentor_test.cc](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/augmentor/testing/redis_augmentor_test.cc)
 
 [This page](https://github.com/rtbkit/rtbkit/wiki/How_to_write_an_augmentor) describes how to write an Augmentor as an instance of the [SyncAugmentor](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/augmentor/augmentor_base.h).  We shall also assume that [accounts](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/account_key. h) follow the `<campaign>.<strategy>` pattern. For more information on accounts, see the [banker's documentation](https://github.com/rtbkit/rtbkit/wiki/Accounts).
