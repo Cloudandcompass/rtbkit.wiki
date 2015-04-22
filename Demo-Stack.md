@@ -60,6 +60,12 @@ Now, to setup Graphite itself, follow the installation instructions on the web s
 
 Then, don't forget to edit the file `sample.bootstrap.json` and add the location of your carbon service accordingly e.g. `localhost:2003`. This will enable all services to start logging metrics to the Carbon database. More information about this can be found [here](Monitoring-using-graphite).
 
+Notice that when configuring wsgi file in graphite (/opt/graphite/conf/graphite.wsgi) , You should replace this:
+`sys.path.append('/opt/graphite/webapp')`
+with this:
+`sys.path.insert(1,'/opt/graphite/webapp')`
+This will make sure you are using the right graphite web folder as it will put this folder as first option on graphite.
+
 #Mock Exchange
 
 In RTBkit, we have added a simple mock exchange to validate the stack before going into production. We'll be using that to begin with and we will make sure that the whole thing works before pointing to a real exchange. The mock exchange simply generates a number of synthetic bid requests and randomly returns wins.
