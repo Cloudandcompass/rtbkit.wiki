@@ -64,7 +64,7 @@ Notice that when configuring wsgi file in graphite (/opt/graphite/conf/graphite.
 `sys.path.append('/opt/graphite/webapp')`
 with this:
 `sys.path.insert(1,'/opt/graphite/webapp')`
-This will make sure you are using the right graphite web folder as it will put this folder as first option on graphite.
+This will make sure you are using the right graphite web folder as it will put this folder as first option on system PATH.
 
 #Mock Exchange
 
