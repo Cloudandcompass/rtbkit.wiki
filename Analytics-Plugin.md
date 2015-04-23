@@ -15,7 +15,7 @@ Your bootstrap.json should then look like:
     "zookeeper-uri": "localhost:2181",
     "analytics-uri": "http://127.0.0.1:37495",
     "portRanges": {
-        "analytics":              37495
+        "analytics":              37495,
         "logs":                   [16000, 17000],
         "router":                 [17000, 18000],
     ...
