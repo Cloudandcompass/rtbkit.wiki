@@ -10,6 +10,8 @@ Notice that this should be run from rtbkit download root path.
 
 Make sure that you have the boost library installed by having the libboost so files (at my installation they were on the ~/local/bin/ directory.
 
+Second notice is that the output of the compilation goes to /tmp/testing . So check there for compilation errors.
+
 Another indication that the rtbkit installation went ok is that you have in ~/local/include the city.h file. This command assumes this is the case.
 
 In order to run the object run ./static_filters_testing from the same directory.
