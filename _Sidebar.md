@@ -49,6 +49,7 @@
     * [[Graphite Keys]]
     * [[Troubleshooting RTBkit Using Graphite]]
 * [[Monitoring Using tmux]]
+* [[Post-Auction-Loop-Sharding]]
 
 ###Internals
 * [[Post Auction Loop State Machine]]
@@ -56,9 +57,6 @@
 
 ###Design Proposals
 * [[Filtering Framework Proposal]]
-* [[Sparse Matrix Filtering]]
-* [[Improve support for UTF-8]]
-
 
 ###Utilities
 * [[Tools and Scripts]]
