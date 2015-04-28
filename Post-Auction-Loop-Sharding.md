@@ -13,7 +13,7 @@ Next, you'll need to start your various PAL instances by specifying the `shard` 
 ## Example
 
 Assuming we want to run 4 PAL shards then you'll have to start by adding the following to the bootstrap.json:
-```json
+```
 {
     ...
     "postAuctionShards": 4,
