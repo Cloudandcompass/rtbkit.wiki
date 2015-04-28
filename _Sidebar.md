@@ -49,7 +49,7 @@
     * [[Graphite Keys]]
     * [[Troubleshooting RTBkit Using Graphite]]
 * [[Monitoring Using tmux]]
-* [[Post-Auction-Loop-Sharding]]
+* [[Post-Auction Loop Sharding]]
 
 ###Internals
 * [[Post Auction Loop State Machine]]
