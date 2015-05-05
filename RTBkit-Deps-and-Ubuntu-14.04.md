@@ -11,8 +11,8 @@ An Ubuntu 14.04 AMI (ami-c6d485ae) is available in US East(N. Virginia).
 
 You should run the following command to ensure you have all of the required dependencies which can be installed via apt:
 
-<pre>$ sudo apt-get install linux-tools-generic libbz2-dev python-dev scons libtool\
-                       libtool-bin liblzma-dev libblas-dev make automake \
+<pre>$ sudo apt-get install linux-tools-generic libbz2-dev python-dev scons\
+                       libtool liblzma-dev libblas-dev make automake \
                        ccache ant openjdk-7-jdk libcppunit-dev doxygen \
                        libcrypto++-dev libACE-dev gfortran liblapack-dev \
                        libevent-dev libssh2-1-dev libicu-dev \
