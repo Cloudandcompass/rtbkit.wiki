@@ -15,7 +15,7 @@ You should run the following command to ensure you have all of the required depe
                        libtool liblzma-dev libblas-dev make automake \
                        ccache ant openjdk-7-jdk libcppunit-dev doxygen \
                        libcrypto++-dev libACE-dev gfortran liblapack-dev \
-                       libevent-dev libssh2-1-dev libicu-dev \
+                       libevent-dev libssh2-1-dev libicu-dev libv8-dev \
                        g++ google-perftools libgoogle-perftools-dev \
                        zlib1g-dev git pkg-config valgrind autoconf
 </pre>
