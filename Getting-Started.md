@@ -28,7 +28,7 @@ python-numpy python-numpy-dev python-matplotlib libcppunit-dev \
 python-setuptools ant openjdk-7-jdk doxygen \
 libfreetype6-dev libpng-dev python-tk tk-dev python-virtualenv \
 sshfs rake ipmitool mm-common libsigc++-2.0-dev \
-libcairo2-dev libcairomm-1.0-dev
+libcairo2-dev libcairomm-1.0-dev cmake
 </pre>
 
 Followed by this command to remove system packages that are known to cause problems with platform-deps:
