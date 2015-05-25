@@ -43,7 +43,7 @@ Here is the configuration needed by the BidSwitch Exchange Connector
     {
         "adid" : "BigBox",
         "adomain" : [ "rtbkit.org" ],
-        "nurl" : "<img src=\"http://dev2.dev.datacratic.com:15002/creative.png?width=300&height=250&price=${AUCTION_PRICE}&account=%{response.account}&brtimestamp=%{bidreque
+        "nurl" : "<img src=\"http://adserver-host/creative.png?width=300&height=250&price=${AUCTION_PRICE}&account=%{response.account}&brtimestamp=%{bidreque
 st.timestamp}&brid=%{bidrequest.id}\"/>"
     }
 }
