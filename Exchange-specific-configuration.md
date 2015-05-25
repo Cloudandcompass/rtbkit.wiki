@@ -14,6 +14,18 @@ Here is the configuration needed by the BidSwitch Exchange Connector
 | iurl             | string    | Sample image URL (without cache busting) for content checking |
 | seat             | string    | ID of the bidder seat on whose behalf this bid is made        |
 
+**Example**
+
+```json
+"providerConfig" : 
+{
+     "bidswitch" : 
+      {
+          "iurl" : "http://www.gnu.org"
+      }
+}
+```
+
 ### Creative
 
 | Field            | Type            | Description                                                      |
@@ -21,3 +33,18 @@ Here is the configuration needed by the BidSwitch Exchange Connector
 | nurl             | string          | Win notice URL. The url should contain ${AUCTION_PRICE} macro    |
 | adid             | string          | ID that references the ad to be served if the bid wins           |
 | adomain          | array of string | Advertiser’s primary or top-level domain for advertiser checking |
+
+**Example**
+
+```json
+"providerConfig" : 
+{
+    "bidswitch" : 
+    {
+        "adid" : "BigBox",
+        "adomain" : [ "rtbkit.org" ],
+        "nurl" : "<img src=\"http://dev2.dev.datacratic.com:15002/creative.png?width=300&height=250&price=${AUCTION_PRICE}&account=%{response.account}&brtimestamp=%{bidreque
+st.timestamp}&brid=%{bidrequest.id}\"/>"
+    }
+}
+```
