@@ -1,0 +1,4 @@
+When configuring agents in RTBKit, some exchanges require some specific configuration. This configuration **MUST** be put in the `providerConfig` field of the agent and the creative. If the configuration is not correct or incomplete, RTBKit will then reject the configuration for the Exchange and will declare it as "incompatible". This section describes the complete configuration that are needed by the exchanges available in RTBKit. Every section is broken down in two sub-sections:
+
+* Agent describes the configuration that must be filled in the `providerConfig` field of the `AgentConfig` ;
+* Creative describes the configuration that must be filled in the `providerConfig` field of the Creative.
