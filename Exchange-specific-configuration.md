@@ -12,5 +12,12 @@ Here is the configuration needed by the BidSwitch Exchange Connector
 | Field            | Type      | Description                                                   |
 | ---------------- | --------- | ------------------------------------------------------------- |
 | iurl             | string    | Sample image URL (without cache busting) for content checking |
+| seat             | string    | ID of the bidder seat on whose behalf this bid is made        |
 
 ### Creative
+
+| Field            | Type            | Description                                                      |
+| ---------------- | --------------  | ---------------------------------------------------------------- |
+| nurl             | string          | Win notice URL. The url should contain ${AUCTION_PRICE} macro    |
+| adid             | string          | ID that references the ad to be served if the bid wins           |
+| adomain          | array of string | Advertiser’s primary or top-level domain for advertiser checking |
