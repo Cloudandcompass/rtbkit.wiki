@@ -14,6 +14,9 @@
     * [[Standard Ad Server Protocol]]
 * [[RTBkit Binary Package]]
 
+###User Documentation
+ * [[Exchange specific configuration]]
+
 ###System Description
 * [[Architecture]]
 * [[Bid Request Lifecycle]]
