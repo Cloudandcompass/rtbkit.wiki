@@ -9,9 +9,8 @@ Here is the configuration needed by the BidSwitch Exchange Connector
 
 ### Agent
 
-| Field            | Type      | Description                              |
-| ---------------- | --------- | ---------------------------------------- |
-| iurl             | string    | Sample image URL (without cache busting) |
-|                  |           | for content checking                     |
-| ---------------- | --------- | ---------------------------------------- |
+| Field            | Type      | Description                                                   |
+| ---------------- | --------- | ---------------------------------------- -------------------- |
+| iurl             | string    | Sample image URL (without cache busting) for content checking |
+
 ### Creative
