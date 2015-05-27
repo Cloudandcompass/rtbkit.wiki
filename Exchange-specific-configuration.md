@@ -21,7 +21,8 @@ Here is the configuration needed by the BidSwitch Exchange Connector
 {
      "bidswitch" : 
       {
-          "iurl" : "http://www.gnu.org"
+          "iurl" : "http://www.gnu.org",
+          "seat": "12345"
       }
 }
 ```
