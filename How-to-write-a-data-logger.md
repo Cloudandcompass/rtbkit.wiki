@@ -23,9 +23,9 @@ Note that the brunt of the setup work is handled in the `setupOutputs` function 
 ```
 
 Here we make use of the [zookeeper](http://zookeeper.apache.org/) to discover and connect to the various services we want to receive logging events from. In order, these are the:
-* [Ad server connector]() which is in charge of receiving win/loss events as well as post-auction events (impressions, clicks, etc.).
+* [Ad server connector](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-ad-server-connector) which is in charge of receiving win/loss events as well as post-auction events (impressions, clicks, etc.).
 * The [router](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/router.h) which processes bid requests and their associated bid responses.
-* The [post-auction loop](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/post_auction/post_auction_loop.h) which processes ad server events forwarded from the ad server connector.
+* The [post-auction loop](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/post_auction/post_auction_service.h) which processes ad server events forwarded from the ad server connector.
 
 Each events we receive through one of these endpoints will be filtered and funnelled into the outputs that we'll setup in the `setupOutputs` function.
 
