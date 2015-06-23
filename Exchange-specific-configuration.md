@@ -29,11 +29,34 @@ Here is the configuration needed by the BidSwitch Exchange Connector
 
 ### Creative
 
-| Field            | Type            | Description                                                      |
-| ---------------- | --------------  | ---------------------------------------------------------------- |
-| nurl             | string          | Win notice URL. The url should contain ${AUCTION_PRICE} macro    |
-| adid             | string          | ID that references the ad to be served if the bid wins           |
-| adomain          | array of string | Advertiser’s primary or top-level domain for advertiser checking |
+| Field            | Type            | Description                                                              | Required |
+| ---------------- | --------------  | ------------------------------------------------------------------------ | -------- |
+| nurl             | string          | Win notice URL. The url should contain ${AUCTION_PRICE} macro            | Yes      |
+| adid             | string          | ID that references the ad to be served if the bid wins                   | Yes      |
+| adomain          | array of string | Advertiser’s primary or top-level domain for advertiser checking         | Yes      |
+| adm              | string          | Creative markup for banner ads                                           | No       |
+| advertiser_name  | string          | The name of the advertiser serving the creative                          | No       |
+| agency_name      | string          | The name of the agency representing the advertiser                       | No       |
+| lpdomain         | array of string | The actual landing page domain of the creative if different from adomain | No       |
+| language         | string          | Alpha-2/ISO 639-1 code of creative language                              | No       |                            
+| vast_url         | string          | The url pointing to the location the VAST document for the bid response  | No       |
+| duration         | integer         | Video ad duration in seconds                                             | No       |
+| google           | object          | Contains additional information for Google bids                          | No       |
+| yieldone         | object          | Contains additional information for YieldOne bids                        | No       |
+
+*Google Object*
+
+| Field            | Type             | Description                                                              | Required |
+| ---------------- | ---------------  | ------------------------------------------------------------------------ | -------- |
+| attribute        | array of integer | List of creative attributes as defined by Google                         | No       |
+| vendor_ty0e      | array of integer | List of creative vendor types as defined by Google                       | No       |
+
+*YieldOne Object*
+
+| Field                | Type             | Description                                                              | Required |
+| -------------------- | ---------------  | ------------------------------------------------------------------------ | -------- |
+| creative_type        | string           | Creative type as defined by YieldOne                                     | Yes      |
+| creative_category_id | integer          | Creative category as defined by YieldOne                                 | No       |
 
 **Example**
 
