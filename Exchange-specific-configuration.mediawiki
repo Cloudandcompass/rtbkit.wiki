@@ -3,6 +3,8 @@ When configuring agents in RTBKit, some exchanges require some specific configur
 * Agent describes the configuration that must be filled in the `providerConfig` field of the `AgentConfig`
 * Creative describes the configuration that must be filled in the `providerConfig` field of the Creative
 
+__TOC__
+
 ## AdX
 
 Here is the configuration needed by the [Adx Exchange Connector](http://www.google.com/intl/en/doubleclick/)
