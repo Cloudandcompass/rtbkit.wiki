@@ -3,6 +3,27 @@ When configuring agents in RTBKit, some exchanges require some specific configur
 * Agent describes the configuration that must be filled in the `providerConfig` field of the `AgentConfig`
 * Creative describes the configuration that must be filled in the `providerConfig` field of the Creative
 
+## AdX
+
+Here is the configuration needed by the Adx Exchange Connector
+
+### Agent
+
+No specific configuration required
+
+### Creative
+
+| Field                  | Type             | Description                                                              | Required |
+| ---------------------- | ---------------- | ------------------------------------------------------------------------ | -------- |
+| externalId             | string           | A unique identifier chosen by you for the creative in this response      | No       |
+| htmlTemplate           | string           | The HTML snippet that will be placed on the web page to display the ad   | No       |
+| clickThroughUrl        | string           | The destination URL for the creative                                     | No       |
+| agencyId               | integer          | The Agency associated with this ad                                       | No       |
+| vendorType             | array of integer | The allowed vendor types                                                 | No       |
+| attribute              | array or integer | The attribute ids for the ads that can show this slot                    | No       |
+| sensitiveCategory      | array of integer | The sensitive ad categories                                              | No       |
+| adGroupId              | integer          | Id of the adgroup to attribute this impression to                        | No       |
+
 ## BidSwitch
 
 Here is the configuration needed by the BidSwitch Exchange Connector
