@@ -16,6 +16,7 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <tr><td>BidSwitch</td><td>Available(3)</td><td></td><td>bidswitch</td></tr>
 <tr><td>AppNexus</td><td>Available(3) </td><td></td><td>appnexus</td></tr>
 <tr><td>Nexage</td><td>Available(4)</td><td></td><td>nexage</td></tr>
+<tr><td>Adap.tv</td><td>In development</td><td>1</td><td></td></tr>
 <tr><td>Zenovia Digital Exchange</td><td>In development by dringdahl@zenoviaexchange.com</td><td>   </td><td></td></tr>
 <tr><td>Facebook</td><td> Available(2)</td><td></td><td>fbx</td></tr>
 <tr><td>Smaato</td><td>Available(4)</td><td></td><td>smaato</td></tr>
