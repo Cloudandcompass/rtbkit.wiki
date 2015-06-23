@@ -93,3 +93,20 @@ st.timestamp}&brid=%{bidrequest.id}\"/>"
     }
 }
 ```
+
+## Casale
+
+Here is the configuration needed by the [Casale Exchange Connector](http://www.indexexchange.com/)
+
+### Agent
+
+| Field                  | Type             | Description                                                              | Required |
+| ---------------------- | ---------------- | ------------------------------------------------------------------------ | -------- |
+| seat                   | integer          |  ID of the Casale exchange seat if DSP is used by multiple agencies      | Yes      |
+
+### Creative
+
+| Field                  | Type             | Description                                                                              | Required |
+| ---------------------- | ---------------- | ---------------------------------------------------------------------------------------- | -------- |
+| adm                    | string           | Code to render for ad. This value must include the notification macro                    | Yes      |
+| adomain                | array of string  | Single-element array of the domain/landing page/brand to identify the advertiser (buyer) | Yes      |
