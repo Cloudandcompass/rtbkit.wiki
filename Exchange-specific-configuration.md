@@ -5,7 +5,7 @@ When configuring agents in RTBKit, some exchanges require some specific configur
 
 ## AdX
 
-Here is the configuration needed by the Adx Exchange Connector
+Here is the configuration needed by the [Adx Exchange Connector](http://www.google.com/intl/en/doubleclick/)
 
 ### Agent
 
@@ -26,7 +26,7 @@ No specific configuration required
 
 ## BidSwitch
 
-Here is the configuration needed by the BidSwitch Exchange Connector
+Here is the configuration needed by the [BidSwitch Exchange Connector](http://www.iponweb.com/bidswitch/what-is-it/)
 
 ### Agent
 
