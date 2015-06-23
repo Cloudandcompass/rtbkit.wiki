@@ -16,7 +16,6 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <tr><td>BidSwitch</td><td>Available(3)</td><td></td><td>bidswitch</td></tr>
 <tr><td>AppNexus</td><td>Available(3) </td><td></td><td>appnexus</td></tr>
 <tr><td>Nexage</td><td>Available(4)</td><td></td><td>nexage</td></tr>
-<tr><td>Adap.tv</td><td>In development</td><td>1</td><td></td></tr>
 <tr><td>Zenovia Digital Exchange</td><td>In development by dringdahl@zenoviaexchange.com</td><td>   </td><td></td></tr>
 <tr><td>Facebook</td><td> Available(2)</td><td></td><td>fbx</td></tr>
 <tr><td>Smaato</td><td>Available(4)</td><td></td><td>smaato</td></tr>
@@ -25,7 +24,6 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <tr><td>E-planning</td><td>In development by ---@e-planning.net</td><td>1</td><td></td></tr>
 <tr><td>OpenX</td><td>In demand</td><td>14</td><td></td></tr>
 <tr><td>AOL Marketplace</td><td>In demand</td><td>5</td><td></td></tr>
-<tr><td>adap.tv</td><td>In demand</td><td>4</td><td></td></tr>
 <tr><td>BRX</td><td>In demand</td><td>3</td><td></td></tr>
 <tr><td>SpotXchange</td><td>Available(2)</td><td>4</td><td></td></tr>
 <tr><td>ANTS.vn</td><td>In demand</td><td>1</td><td></td></tr>
