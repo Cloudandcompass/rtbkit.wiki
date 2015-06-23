@@ -9,10 +9,10 @@ Here is the configuration needed by the BidSwitch Exchange Connector
 
 ### Agent
 
-| Field            | Type      | Description                                                   |
-| ---------------- | --------- | ------------------------------------------------------------- |
-| iurl             | string    | Sample image URL (without cache busting) for content checking |
-| seat             | string    | ID of the bidder seat on whose behalf this bid is made        |
+| Field            | Type      | Description                                                   | Required |
+| ---------------- | --------- | ------------------------------------------------------------- | ------- |
+| iurl             | string    | Sample image URL (without cache busting) for content checking | Yes
+| seat             | string    | ID of the bidder seat on whose behalf this bid is made        | Yes
 
 **Example**
 
