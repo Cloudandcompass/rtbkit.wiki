@@ -50,7 +50,7 @@ struct MyIterativeFilter : public IterativeFilter<MyIterativeFilter>
 
 Note that creating an iterative creative filter is generally the same but you'll need to override the [`filterCreative`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/generic_creative_filters.h#L70) function instead which also provides the impression and the creative that is being filtered on.
 
-For RTBKit to know about your filter, you'll need to register it with the [`FilterRegistry`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L435) like so:
+For RTBKit to know about your filter, you'll need to register it with the [`FilterRegistry`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/filter.h#L520) like so:
 
 ```c++
 namespace {
