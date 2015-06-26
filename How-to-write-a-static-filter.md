@@ -63,7 +63,8 @@ struct InitFilter
 } initFilter;
 } // namespace anonymous
 ```
-This code has to be added in the filter source file, such as RTBkit's own [`CreativeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/creative_filters.cc#L75) code.
+This code has to be added in the filter source file, such as in RTBkit's own [`CreativeFilter`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/creative_filters.cc#L75) code.
+
 As you can see, iterative filters are pretty easy to create. The downside is that it needs to apply the filter for every single configuration and creative which means that it doesn't scale too well when dealing with hundreds of configurations. That being said, it's still a good idea to start with a simple iterative filter and move on to an optimized filter (described below) if you notice performance problems.
 
 
