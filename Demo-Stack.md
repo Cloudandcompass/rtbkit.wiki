@@ -155,7 +155,7 @@ First, specify what kind of exchange connector will be used to connect to the ex
 
 So, set the name of the exchange connector based on the [[Exchange-Connectors]] page. Note that the parameters are specific for each type of exchange connector.
 
-The second thing that needs to be done is setup win notifications. Just like the exchange connector, it needs to match the protocol used by your ad server. If this is not done, the stack monitor will detect that no wins are getting in and will simply raise a flag saying that this is an abnormal situation. The router will then enter what we call slow mode and will only accept a very small amount of auctions. This is a protection mechanism to avoid losing track of how much money was actually spent.
+The second thing that needs to be done is setup win notifications. Just like the exchange connector, it needs to match the protocol used by your ad server. If this is not done, the stack monitor will detect that no wins are getting in and will simply raise a flag saying that this is an abnormal situation. The router will then enter what we call _slow mode_ and will engage in an austerity strategy and only bid a few amount of money per second. This is a protection mechanism to avoid losing track of how much money was actually spent.
 
 So, either supply your own ad server and add it to the launch sequence or use the one supplied with RTBkit documented here: [[Standard-Ad-Server-Protocol]].
 
