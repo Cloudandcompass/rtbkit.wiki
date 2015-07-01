@@ -185,7 +185,7 @@ For example, you can specify 8 threads for the mock exchange connector like so:
 
 # Mock Exchange
 
-The last piece of the puzzle is the mock exchange. Unless you have an existing endpoint that produces bid requests, this is required to make the stack run. Note that the mock exchange has a built-in ad server that sends an occasional win. If the stack doesn't receive wins for some time, it will enter slow mode and process less than 100 bid requests per second. When using a bid request source other than the mock exchange, make sure there is a way to send win notifications.
+The last piece of the puzzle is the mock exchange. Unless you have an existing endpoint that produces bid requests, this is required to make the stack run. Note that the mock exchange has a built-in ad server that sends an occasional win. If for some amount of time, bid requests are being processed, but no wins are received, then there might be a problem somewhere. Therefore the stack will enter in _slow mode_ and apply the austerity strategy of reducing the budget spent per second to a very low amount (by default 10 cents). When using a bid request source other than the mock exchange, make sure there is a way to send win notifications.
 
 Generating bid request can be intensive. We'll use `st4` for that.
 
