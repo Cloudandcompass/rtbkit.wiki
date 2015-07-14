@@ -1,4 +1,4 @@
-With the `HTTPBidderInterface` RTBkit has introduced a new abstraction to give more freedom in the implementation of the bidding logic. This effor is still ongoing but the main pieces are in place. 
+With the `HTTPBidderInterface` RTBkit has introduced a new abstraction to give more freedom in the implementation of the bidding logic. This effort is still ongoing but the main pieces are in place. 
 
 In the past, the router class was essentially processing the auction, sending bid requests to selected agents subscribed to it and processing their response. Now, the router defers most of the management to a bidder interface plug-in. The router still has list of subscribers, and still filters the bid request and performs the augmentation. Then, it requests a single bid response from the bidder interface given a list of potential bidders for the bid request. Thus, the notion of subscriber persists (and is still called an agent configuration) but the notion of having a Bidding Agent process connected to the router (and the post auction loop) is not an assumption anymore.
 
