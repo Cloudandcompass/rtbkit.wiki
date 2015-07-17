@@ -19,7 +19,7 @@ For any questions or difficulty updating this page, please contact info@rtbkit.o
 <tr><td>Nexage</td><td>Available(4)</td><td></td><td>nexage</td></tr>
 <tr><td>Rubicon</td><td>Available(4)</td><td></td><td>rubicon</td></tr>
 <tr><td>Smaato</td><td>Available(4)</td><td></td><td>smaato</td></tr>
-<tr><td>SpotXchange</td><td>Available(2)</td><td></td><td>spotx</td></tr>
+<tr><td>SpotXchange</td><td>Available(3)</td><td></td><td>spotx</td></tr>
 <tr><td>AOL Marketplace</td><td>In demand</td><td>5</td><td></td></tr>
 <tr><td>ANTS.vn</td><td>In demand</td><td>1</td><td></td></tr>
 <tr><td>BRX</td><td>In demand</td><td>3</td><td></td></tr>
