@@ -152,4 +152,6 @@ before load shedding.</td></tr>
     <td>Number of active commitments.</td></tr>
 <tr><td>masterBanker.accounts
     <td>Number of accounts loaded into memory by the MasterBanker.</td></tr>
+<tr><td>masterBanker.save.totalTimeMs
+    <td>Time take in milliseconds to synchronize the contents of the redis database with the in memory accounts contained in the MasterBanker.</td></tr>
 </table>
