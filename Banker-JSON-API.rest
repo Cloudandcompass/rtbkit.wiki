@@ -80,7 +80,7 @@ GET /v1/accounts/<accountName>/subtree
       sought (default: unlimited)
 
 GET /v1/accounts/<accountName>/close
-  This command closes an account and all of it's child accounts. When an account is closed it returns the remainder of its balance to its parent account.
+  This command closes an account and all of its child accounts. When an account is closed it returns the remainder of its balance to its parent account.
 
 GET /v1/accounts/<accountName>/summary
   This command returns a JSON-encoded and aggregated summary of the given
