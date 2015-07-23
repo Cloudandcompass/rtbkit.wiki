@@ -3,6 +3,9 @@ This is a description of the data format used by the Banker process to store its
 banker:accounts (SET)
   This set contains all the names of the banker accounts.
 
+banker:archive (SET)
+  This set contains all the names of archived (closed) banker accounts.
+
 banker-xxx[:xxx] (STRING)
   A json representation of the accounts:
 
