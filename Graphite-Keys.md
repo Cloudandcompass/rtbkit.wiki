@@ -150,4 +150,6 @@ before load shedding.</td></tr>
     <td>Number of bids commited or cancelled over a period of 10 seconds.</td></tr>
 <tr><td>postAuction.banker.total.pendingCommitments
     <td>Number of active commitments.</td></tr>
+<tr><td>masterBanker.accounts
+    <td>Number of accounts loaded into memory by the MasterBanker.</td></tr>
 </table>
