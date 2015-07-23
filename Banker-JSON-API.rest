@@ -80,7 +80,7 @@ GET /v1/accounts/<accountName>/subtree
       sought (default: unlimited)
 
 GET /v1/accounts/<accountName>/close
-  This command closes an account and all of its child accounts. When an account is closed it returns the remainder of its balance to its parent account.
+  This command closes an account and all of its child accounts. When an account is closed it returns the remainder of its balance to its parent account. Closed accounts are archived under the banker:archive set in the redis database and will not be loaded into memory on the next MasterBanker restart. One can check on the number of accounts in the MasterBanker by looking under the masterBanker.accounts key in graphite.
 
 GET /v1/accounts/<accountName>/summary
   This command returns a JSON-encoded and aggregated summary of the given
