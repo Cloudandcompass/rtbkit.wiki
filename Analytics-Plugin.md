@@ -97,7 +97,7 @@ Once everything is running one can simply use the REST API to dynamically enable
   Will enable receiving on a certain channel.
 
 * **PUT,POST**
-  **/v1/disable=CHANNEL_NAME**
+  **/v1/disable?channel=CHANNEL_NAME**
   Will disable receiving on a certain channel.
 
 * **PUT,POST**
