@@ -35,6 +35,7 @@
 * [[Analytics Plugin]]
 
 ###Tutorials
+* [[How to launch the demo stack with the AWS CloudFormation Template]]
 * [[How to write an exchange connector]]
     * [[Overview of Developing an Exchange Connector]]
     * [[How to configure an Exchange Connector]]
