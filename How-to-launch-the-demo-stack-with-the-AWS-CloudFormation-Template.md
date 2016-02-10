@@ -1,8 +1,8 @@
 In this document, we will launch an demo RTBkit stack using an Amazon Web Services (AWS) Cloud Formation Template. This template can demonstrate the basic functionality of an RTBkit instance listening to a mock exchange that produces synthetic bid requests.
 ## AWS CloudFormation Template
-AWS CloudFormation is a method that allows you to launch service or application architectures using a predetermined template. Once a user fills in a set of pre-determined, you can have a fully functioning stack using AWS machines and services within merely minutes. For more on AWS CloudFormation, please read here.
+AWS CloudFormation is a method that allows you to launch service or application architectures using a predetermined template. Once a user fills in a set of pre-determined, you can have a fully functioning stack using AWS machines and services within merely minutes. For more on AWS CloudFormation, please read [here](https://aws.amazon.com/cloudformation/aws-cloudformation-templates/).
 
-To that end, an RTBkit CloudFormation template has been developed to launch an RTBkit demo stack with the selection of a few settings. The demo stack is composed of all of the RTBkit components with a fixed price bidding agent connected to a mock exchange. Compilation takes roughly 45 minutes, after which a user can access a Graphite dashboard to monitor the health of their demo RTBkit instance.
+To that end, an RTBkit CloudFormation template has been developed to launch [an RTBkit demo stack](https://github.com/rtbkit/rtbkit/wiki/Demo-Stack) with the selection of a few settings. The demo stack is composed of all of the RTBkit components with a fixed price bidding agent connected to a mock exchange. Compilation takes roughly 45 minutes, after which a user can access a Graphite dashboard to monitor the health of their demo RTBkit instance.
 
 ## Launching Demo Stack from AWS Console
 Upon logging into the AWS Console, select “Create New Stack.”
