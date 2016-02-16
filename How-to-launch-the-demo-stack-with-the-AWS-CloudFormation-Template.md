@@ -30,11 +30,14 @@ This will start compiling the RTBkit code and create all requisite directories &
 ![](http://content.screencast.com/users/mnazir_datacratic/folders/Default/media/2fe5b3f3-3dbd-4a2a-b3e4-03e61ca25638/CloudFormation%20Management%20Console-07.png)
 
 When the stack has been completed, you can verify the bid requests and the health of the mock bidder using the Graphite dashboard. You can access this dashboard by navigating to the IP Address produced in the AWS Console after the creation is completed. You can obtain a pulse of the following metrics:
-* Bid request volume
-* QPS
-* Core Duty Cycles
-* Augmentors (not as relevant for the demo stack)
-* Filters
+* Bid Request Volume - The bid request volume coming from the mock exchange.
+* Monitor - The number of bid requests that are being captured by the bidder. In a functioning stack that isn’t being load balanced, this should be roughly equal to the QPS displayed in the Bid Request Volume graph.
+* Core Duty Cycles - The utilization rate of the various components of RTBkit -- essentially the fraction of time these components are processing vs. being idle.
+* Timing - The timing of various components in RTBkit, in milliseconds
+* Augmentors - The number of bid requests that are being augmented with additional information
+* Pipeline: Filters - The number of traffic events that are passing through to the agent
+* Pipeline: Bids - The number of bid responses the agent is sending back to the router
+
 ![](http://content.screencast.com/users/mnazir_datacratic/folders/Default/media/088b7168-71d0-4a51-837b-f07277c854a6/CloudFormation%20Management%20Console-graphite01.png)
 
 ## Next Steps
