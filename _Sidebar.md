@@ -35,7 +35,7 @@
 * [[Analytics Plugin]]
 
 ###Tutorials
-* [[How to launch the demo stack with the AWS CloudFormation Template]]
+* [[How to launch the demo stack with the AWS CloudFormation Template]] :cloud:
 * [[How to write an exchange connector]]
     * [[Overview of Developing an Exchange Connector]]
     * [[How to configure an Exchange Connector]]
@@ -58,9 +58,6 @@
 ###Internals
 * [[Post Auction Loop State Machine]]
 * [[ZMQ Endpoints]]
-
-###Design Proposals
-* [[Filtering Framework Proposal]]
 
 ###Utilities
 * [[Tools and Scripts]]
