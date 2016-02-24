@@ -58,7 +58,8 @@ This section describes the components that users of RTBKit must supply in order 
 * Receives a series of bid requests and will add information to them in the form of tags or data. This information can be either per account or global to all accounts.
 * Subscribes to the Agent Configuration Service to know the augmentation for each client(bidding agent)
 
-## Bid Request
+## Bid Request Parser
+[rtbkit/plugins/bid_requests](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/bid_request)
 
 ## Bidder Interface
 
@@ -79,3 +80,4 @@ An exchange connector is an exchange-specific C++ component that lives inside th
 * It is responsible for sending back a bid response to the exchange within the maximum response time set by the exchange
 
 ## Filter
+Those are the filters to be applied to bid requests, on top of already built-in filters
