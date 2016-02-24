@@ -10,6 +10,7 @@
 * [[Coding Standards]]
 * [[Demo Stack]]
     * [[How to scale the demo stack]]
+    * [[How to launch the demo stack with the AWS CloudFormation Template]] :cloud:
 * [[Integration Endpoints]]
     * [[Standard Ad Server Protocol]]
 * [[RTBkit Binary Package]]
@@ -37,7 +38,6 @@
 * [[Analytics Plugin]]
 
 ###Tutorials
-* [[How to launch the demo stack with the AWS CloudFormation Template]] :cloud:
 * [[How to write an exchange connector]]
     * [[Overview of Developing an Exchange Connector]]
     * [[How to configure an Exchange Connector]]
