@@ -30,6 +30,8 @@
     * [[Banker Database|Banker-Database]]
     * [[Pacing]]
     * [[Application layer]]
+* [[Post Auction Loop State Machine]]
+* [[ZMQ Endpoints]]
 * [[HttpBidderInterface]]
 * [[Multi bidder Interface]]
 * [[Analytics Plugin]]
@@ -54,10 +56,6 @@
     * [[Troubleshooting RTBkit Using Graphite]]
 * [[Monitoring Using tmux]]
 * [[Post-Auction Loop Sharding]]
-
-###Internals
-* [[Post Auction Loop State Machine]]
-* [[ZMQ Endpoints]]
 
 ###Utilities
 * [[Tools and Scripts]]
