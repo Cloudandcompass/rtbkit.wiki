@@ -50,26 +50,32 @@ This is the component that manages budgets associated with campaigns
 # User-supplied Plugins
 This section describes the components that users of RTBKit must supply in order to have a fully functional bidder.
 
-## Exchange Connector
-An exchange connector is an exchange-specific C++ component that lives inside the router. It implements the exchange-specific logic that is needed to parse bid requests. It performs the following functions:
+## Adserver Connector
 
-* Parses and normalizes bid requests
-* It is responsible for sending back a bid response to the exchange within the maximum response time set by the exchange
+## Analytics
 
-## Augmenter
-
+## Augmentor
 * Receives a series of bid requests and will add information to them in the form of tags or data. This information can be either per account or global to all accounts.
 * Subscribes to the Agent Configuration Service to know the augmentation for each client(bidding agent)
 
-## Bidding Agent
+## Bid Request
 
+## Bidder Interface
+
+## Bidding Agent
 * Subscribes to a filtered stream of bid requests from the router
 * Calculates the bidding price and priority for each bid
 * Implements a bidding strategy
 
-
-## Logger
+## Data Logger
 * A separate process that each component uses to save logs
 * Will perform required compression and rotation
 * Will also transfer logfiles to the cloud(coming soon)
 * Currently the logger process is connected to both the router and the post auction service
+
+## Exchange Connector
+An exchange connector is an exchange-specific C++ component that lives inside the router. It implements the exchange-specific logic that is needed to parse bid requests. It performs the following functions:
+* Parses and normalizes bid requests
+* It is responsible for sending back a bid response to the exchange within the maximum response time set by the exchange
+
+## Filter
