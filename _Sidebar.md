@@ -47,7 +47,7 @@
 * [[How to write a bidding agent using Python and HTTP API]]
 * [[How to write an augmentor]]
 * [[How to write a data logger]]
-* [[How to write a static filter]]
+* [[How to write a filter]]
 * [[How to Set Up Federated Graphite]]
 * [[Monitoring using graphite]]
     * [[Graphite Keys]]
