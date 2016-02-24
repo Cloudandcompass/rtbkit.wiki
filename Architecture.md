@@ -97,5 +97,5 @@ An exchange connector is an exchange-specific C++ component that lives inside th
 
 ## Filter
 [rtbkit/plugins/filter](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/filter)   
-[How to write a filter](https://github.com/rtbkit/rtbkit/wiki/How-to-write-a-static-filter)   
+[How to write a filter](https://github.com/rtbkit/rtbkit/wiki/How-to-write-a-filter)   
 Those are the filters to be applied to bid requests, on top of already built-in filters
