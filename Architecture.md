@@ -5,8 +5,7 @@ The following page describes the architecture of RTBKit. The following diagram s
 This section provides a brief description of each of the RTBKit-supplied core components
 
 ## Router
-This is the central component of the RTB stack. It performs the following functions:
-
+This is the central component of the RTB stack. It performs the following functions:   
 * Receives bid requests from the various exchanges
 * Filters them for the bidding agents
 * Augments them with extra information (by calling the augmentors)
@@ -15,11 +14,11 @@ This is the central component of the RTB stack. It performs the following functi
 * Guarantees we do not overspend
 
 ## Post-Auction Service
-
 * Receives bids from the router that have been submitted to the exchange
 * Receives notifications of wins, impressions, clicks and visits
 
 ## Master Banker
+[Banker](https://github.com/rtbkit/rtbkit/wiki/Banker)   
 This is the component that manages budgets associated with campaigns
 
 * Authorizes spend given by bidding agents
@@ -27,7 +26,6 @@ This is the component that manages budgets associated with campaigns
 * Tallies up the spend for each campaign
 
 ## Agent Configuration Service
-
 * Responsible for broadcasting each bidding agent's configuration to everything that needs to know about it
 * The type of information that they broadcast
     * What bid requests to send
@@ -39,7 +37,6 @@ This is the component that manages budgets associated with campaigns
 * AgentConfigurationListener class provides a way to automatically stay up to date
 
 ## Service Monitor
-
 * Checks that all processes are working correctly and provides authorization to the router for bidding on auctions at regular intervals
 * Without an explicit authorization the router will drop nearly all bid requests
 * Will cut off bids under the following conditions
@@ -52,12 +49,15 @@ This section describes the components that users of RTBKit must supply in order 
 
 ## Adserver Connector
 [rtbkit/plugins/adserver](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/adserver)   
+[How to write an adserver connector](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-ad-server-connector)   
 
 ## Analytics
 [rtbkit/plugins/analytics](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/analytics)   
+[Analytics Plugin](https://github.com/rtbkit/rtbkit/wiki/Analytics-Plugin)
 
 ## Augmentor
 [rtbkit/plugins/augmentor](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/augmentor)   
+[How to write an augmentor](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-augmentor)   
 * Receives a series of bid requests and will add information to them in the form of tags or data. This information can be either per account or global to all accounts.
 * Subscribes to the Agent Configuration Service to know the augmentation for each client(bidding agent)
 
@@ -65,7 +65,9 @@ This section describes the components that users of RTBKit must supply in order 
 [rtbkit/plugins/bid_requests](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/bid_request)
 
 ## Bidder Interface
-[rtbkit/plugins/bidder_interface](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/bidder_interface)   
+[rtbkit/plugins/bidder_interface](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/bidder_interface)  
+[Http bidder interface](https://github.com/rtbkit/rtbkit/wiki/HttpBidderInterface)   
+[Multi bidder interface](https://github.com/rtbkit/rtbkit/wiki/Multi-bidder-Interface)
 
 ## Bidding Agent
 [rtbkit/plugins/bidding_agent](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/bidding_agent)   
@@ -87,6 +89,7 @@ This section describes the components that users of RTBKit must supply in order 
 [rtbkit/plugins/exchange](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/exchange)   
 [How to write an exchange connector](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-exchange-connector)   
 [How to write a win cost model](https://github.com/rtbkit/rtbkit/wiki/How-to-write-a-win-cost-model)   
+[Exchange connectors](https://github.com/rtbkit/rtbkit/wiki/Exchange-Connectors)   
 [Exchange specific configuration](https://github.com/rtbkit/rtbkit/wiki/Exchange-specific-configuration)   
 An exchange connector is an exchange-specific C++ component that lives inside the router. It implements the exchange-specific logic that is needed to parse bid requests. It performs the following functions:
 * Parses and normalizes bid requests
