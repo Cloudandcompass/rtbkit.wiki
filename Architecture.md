@@ -85,8 +85,9 @@ This section describes the components that users of RTBKit must supply in order 
 
 ## Exchange Connector
 [rtbkit/plugins/exchange](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/exchange)   
-[How to write an exchange connector](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-exchange-connector) 
-[How to write a win cost model](https://github.com/rtbkit/rtbkit/wiki/How-to-write-a-win-cost-model)  
+[How to write an exchange connector](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-exchange-connector)   
+[How to write a win cost model](https://github.com/rtbkit/rtbkit/wiki/How-to-write-a-win-cost-model)   
+[Exchange specific configuration](https://github.com/rtbkit/rtbkit/wiki/Exchange-specific-configuration)   
 An exchange connector is an exchange-specific C++ component that lives inside the router. It implements the exchange-specific logic that is needed to parse bid requests. It performs the following functions:
 * Parses and normalizes bid requests
 * It is responsible for sending back a bid response to the exchange within the maximum response time set by the exchange
