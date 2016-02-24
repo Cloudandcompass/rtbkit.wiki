@@ -51,10 +51,13 @@ This is the component that manages budgets associated with campaigns
 This section describes the components that users of RTBKit must supply in order to have a fully functional bidder.
 
 ## Adserver Connector
+[rtbkit/plugins/adserver](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/adserver)   
 
 ## Analytics
+[rtbkit/plugins/analytics](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/analytics)   
 
 ## Augmentor
+[rtbkit/plugins/augmentor](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/augmentor)   
 * Receives a series of bid requests and will add information to them in the form of tags or data. This information can be either per account or global to all accounts.
 * Subscribes to the Agent Configuration Service to know the augmentation for each client(bidding agent)
 
@@ -62,8 +65,10 @@ This section describes the components that users of RTBKit must supply in order 
 [rtbkit/plugins/bid_requests](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/bid_request)
 
 ## Bidder Interface
+[rtbkit/plugins/bidder_interface](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/bidder_interface)   
 
 ## Bidding Agent
+[rtbkit/plugins/bidding_agent](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/bidding_agent)   
 * Subscribes to a filtered stream of bid requests from the router
 * Calculates the bidding price and priority for each bid
 * Implements a bidding strategy
