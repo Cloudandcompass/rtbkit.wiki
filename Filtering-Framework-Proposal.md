@@ -1,4 +1,4 @@
-**This proposal has been implemented into RTBKit with the exception of the dynamic configuration scheme. A [tutorial](https://github.com/rtbkit/rtbkit/wiki/How-to-write-a-static-filter) is available to get you up and running with filtering in RTBKit.**
+**This proposal has been implemented into RTBKit with the exception of the dynamic configuration scheme. A [tutorial](https://github.com/rtbkit/rtbkit/wiki/How-to-write-a-filter) is available to get you up and running with filtering in RTBKit.**
 
 This proposal is one of two aimed at improving the filtering mechanism within RTBKit. This proposal is focused on laying some ground work which will eventually be useful to implement the [sparse matrix filtering proposal](https://github.com/rtbkit/rtbkit/wiki/Sparse-Matrix-Filtering).
 
