@@ -69,12 +69,14 @@ This section describes the components that users of RTBKit must supply in order 
 * Implements a bidding strategy
 
 ## Data Logger
+[rtbkit/plugins/data_logger](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/data_logger)  
 * A separate process that each component uses to save logs
 * Will perform required compression and rotation
 * Will also transfer logfiles to the cloud(coming soon)
 * Currently the logger process is connected to both the router and the post auction service
 
 ## Exchange Connector
+[rtbkit/plugins/exchange](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/exchange)   
 An exchange connector is an exchange-specific C++ component that lives inside the router. It implements the exchange-specific logic that is needed to parse bid requests. It performs the following functions:
 * Parses and normalizes bid requests
 * It is responsible for sending back a bid response to the exchange within the maximum response time set by the exchange
