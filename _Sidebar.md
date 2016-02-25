@@ -32,9 +32,9 @@
 * [[ZMQ Endpoints]]
 * [[HttpBidderInterface]]
 * [[Multi bidder Interface]]
-* [[Analytics Plugin]]
 
 ###Tutorials
+* [[Analytics Plugin]]
 * [[How to write an exchange connector]]
     * [[Overview of Developing an Exchange Connector]]
     * [[How to configure an Exchange Connector]]
