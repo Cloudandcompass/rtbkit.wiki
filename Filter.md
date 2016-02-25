@@ -133,3 +133,29 @@ Finally, testing is an important part of writing a filter and RTBKit also provid
 
 * [static filters](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/testing/static_filters_test.cc)
 * [creative filters](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/filters/testing/creative_filters_test.cc)
+
+# Filters as plugins #
+
+Any custom filter can now be added to RTBkit as a plugin without changing its code base. An example on how to create a filter plugin is given at [filter plugin folder](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/filter). In order to create a filter as a plugin, you need to create one (or multiple) file containing the filters. In the example given above, the file [custom_filter.h](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/filter/custom_filter.h) contains two filters ([MyFilter](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/filter/custom_filter.h#L29) and [YourFilter](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/filter/custom_filter.h#L62)). In order to dynamically load the filters, one needs to register the filters inside .cc file as [follows](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/filter/custom_filter.cc#L129-L140):
+```c++
+namespace {
+
+struct AtInit {
+    AtInit()
+    {
+        RTBKIT::FilterBase::registerFactory<RTBKIT::MyFilter>();
+        RTBKIT::FilterBase::registerFactory<RTBKIT::YourFilter>();
+    }
+
+} AtInit;
+
+} // namespace anonymous
+```
+
+Once this is done, the filter library should be built as a dynamic library (.so) and the library name should be `lib[filter-file-name].so` (see [filter.mk](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/filter/filter.mk)) 
+
+Now left to tell to the router that we want to add extra filters to the filter pool. First we need to define a json [filter configuration file](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/filter/testing/test-filter-config.json). This file contains two fields:
+* `extraFilterFiles` : A list that contains all custom filter files to be loaded dynamically
+* `filterMask` : A list of filter names that will be loaded to filter pool (if this field is not present then all custom filters and all [default filters](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/core/router/filters) will be applied). Note that this section may also contain the name of default filters, for example if you want to use only Segments filter and your custom filter.
+ 
+Now we have to tell the router that we want to use some custom filters. This is done by passing the the configuration file to the router-runner as the command line option [`filters-configuration`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/router_runner.cc#L117). If this option is not given, router only loads the default filters
