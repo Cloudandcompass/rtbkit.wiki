@@ -28,14 +28,14 @@
     * [[Application layer]]
 * [[Post Auction Loop State Machine]]
 * [[ZMQ Endpoints]]
-* [[Integration Endpoints]]
-    * [[Standard Ad Server Protocol]]
 
 ###Tutorials
 * [[Analytics Plugin]]
 * [[Bidder Interface]]
     * [[HttpBidderInterface]]
     * [[Multi bidder Interface]]
+* [[Integration Endpoints]]
+    * [[Standard Ad Server Protocol]]
 * [[How to write an exchange connector]]
     * [[Overview of Developing an Exchange Connector]]
     * [[How to configure an Exchange Connector]]
