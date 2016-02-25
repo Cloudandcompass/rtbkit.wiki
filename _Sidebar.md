@@ -11,8 +11,6 @@
 * [[Demo Stack]]
     * [[How to scale the demo stack]]
     * [[How to launch the demo stack with the AWS CloudFormation Template]] :cloud:
-* [[Integration Endpoints]]
-    * [[Standard Ad Server Protocol]]
 * [[RTBkit Binary Package]] 
 
 ###System Description
@@ -30,6 +28,8 @@
     * [[Application layer]]
 * [[Post Auction Loop State Machine]]
 * [[ZMQ Endpoints]]
+* [[Integration Endpoints]]
+    * [[Standard Ad Server Protocol]]
 * [[HttpBidderInterface]]
 * [[Multi bidder Interface]]
 
@@ -44,7 +44,7 @@
 * [[How to write a bidding agent]]
     * [[NodeJS Bidding Agents]]
     * [[Agent Configuration and Filtering]]
-* [[How to write a bidding agent using Python and HTTP API]]
+    * [[How to write a bidding agent using Python and HTTP API]]
 * [[How to write an augmentor]]
 * [[How to write a data logger]]
 * [[How to write a filter]]
