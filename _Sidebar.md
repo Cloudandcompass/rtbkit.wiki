@@ -50,15 +50,15 @@
 * [[Data logger]]
 * [[Filter]]
     * [[How to compile static filters test]]
+* [[Post-Auction Loop Sharding]]
+
+###Tools and Scripts :wrench:
+* [[Description]]
 * [[Monitoring using graphite]] :chart_with_upwards_trend:
     * [[Graphite Keys]]
     * [[Troubleshooting RTBkit Using Graphite]]
     * [[How to Set Up Federated Graphite]]
 * [[Monitoring Using tmux]]
-* [[Post-Auction Loop Sharding]]
-
-###Tools and Scripts :wrench:
-* [[Description]]
 * [[Agent Gateway]]
 * [[Data Sync]]
 * [[RTBKit Quickboard]]
