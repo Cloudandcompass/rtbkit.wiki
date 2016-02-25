@@ -16,7 +16,6 @@
 ###System Description
 * [[Architecture]]
 * [[Bid Request Lifecycle]]
-* [[Exchange Connectors]]
 * [[ZooKeeper Nodes]]
 * [[Load Shedding]]
 * [[Banker]]
@@ -40,6 +39,7 @@
     * [[Overview of Developing an Exchange Connector]]
     * [[How to configure an Exchange Connector]]
     * [[Exchange specific configuration]]
+    * [[Exchange Connectors]]
 * [[How to write a win cost model]]
 * [[Ad server connector]]
 * [[Bidding agent]]
