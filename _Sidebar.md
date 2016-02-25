@@ -28,7 +28,7 @@
 * [[Post Auction Loop State Machine]]
 * [[ZMQ Endpoints]]
 
-###Tutorials
+###Tutorials :mortar_board: 
 * [[Analytics Plugin]]
 * [[Bidder Interface]]
     * [[HttpBidderInterface]]
