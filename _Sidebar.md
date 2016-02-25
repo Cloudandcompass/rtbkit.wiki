@@ -50,10 +50,10 @@
 * [[How to write a data logger]]
 * [[How to write a filter]]
     * [[How to compile static filters test]]
-* [[How to Set Up Federated Graphite]]
 * [[Monitoring using graphite]] :chart_with_upwards_trend:
     * [[Graphite Keys]]
     * [[Troubleshooting RTBkit Using Graphite]]
+    * [[How to Set Up Federated Graphite]]
 * [[Monitoring Using tmux]]
 * [[Post-Auction Loop Sharding]]
 
