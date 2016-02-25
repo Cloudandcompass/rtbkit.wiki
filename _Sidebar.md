@@ -55,7 +55,7 @@
 * [[Monitoring Using tmux]]
 * [[Post-Auction Loop Sharding]]
 
-###Tools and Scripts
+###Tools and Scripts :wrench:
 * [[Description]]
 * [[Agent Gateway]]
 * [[Data Sync]]
