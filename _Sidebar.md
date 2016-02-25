@@ -13,7 +13,7 @@
     * [[How to launch the demo stack with the AWS CloudFormation Template]] :cloud:
 * [[Integration Endpoints]]
     * [[Standard Ad Server Protocol]]
-* [[RTBkit Binary Package]]
+* [[RTBkit Binary Package]] :package: 
 
 ###System Description
 * [[Architecture]]
