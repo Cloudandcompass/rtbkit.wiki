@@ -49,7 +49,7 @@ This section describes the components that users of RTBKit must supply in order 
 
 ## Adserver Connector
 [rtbkit/plugins/adserver](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/adserver)   
-[How to write an adserver connector](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-ad-server-connector)   
+[How to write an adserver connector](https://github.com/rtbkit/rtbkit/wiki/Ad-server-connector)   
 
 ## Analytics
 [rtbkit/plugins/analytics](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/analytics)   
@@ -57,7 +57,7 @@ This section describes the components that users of RTBKit must supply in order 
 
 ## Augmentor
 [rtbkit/plugins/augmentor](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/augmentor)   
-[How to write an augmentor](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-augmentor)   
+[How to write an augmentor](https://github.com/rtbkit/rtbkit/wiki/Augmentor)   
 * Receives a series of bid requests and will add information to them in the form of tags or data. This information can be either per account or global to all accounts.
 * Subscribes to the Agent Configuration Service to know the augmentation for each client(bidding agent)
 
@@ -71,7 +71,7 @@ This section describes the components that users of RTBKit must supply in order 
 
 ## Bidding Agent
 [rtbkit/plugins/bidding_agent](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/bidding_agent)   
-[How to write a bidding agent](https://github.com/rtbkit/rtbkit/wiki/How-to-write-a-bidding-agent)     
+[How to write a bidding agent](https://github.com/rtbkit/rtbkit/wiki/Bidding-agent)     
 [How to write a bidding agent using Python and HTTP API](https://github.com/rtbkit/rtbkit/wiki/How-to-write-a-bidding-agent-using-Python-and-HTTP-API)   
 * Subscribes to a filtered stream of bid requests from the router
 * Calculates the bidding price and priority for each bid
@@ -79,7 +79,7 @@ This section describes the components that users of RTBKit must supply in order 
 
 ## Data Logger
 [rtbkit/plugins/data_logger](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/data_logger)   
-[How to write a data logger](https://github.com/rtbkit/rtbkit/wiki/How-to-write-a-data-logger)
+[How to write a data logger](https://github.com/rtbkit/rtbkit/wiki/Data-logger)
 * A separate process that each component uses to save logs
 * Will perform required compression and rotation
 * Will also transfer logfiles to the cloud(coming soon)
@@ -87,7 +87,7 @@ This section describes the components that users of RTBKit must supply in order 
 
 ## Exchange Connector
 [rtbkit/plugins/exchange](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/exchange)   
-[How to write an exchange connector](https://github.com/rtbkit/rtbkit/wiki/How-to-write-an-exchange-connector)   
+[How to write an exchange connector](https://github.com/rtbkit/rtbkit/wiki/Exchange-connector)   
 [How to write a win cost model](https://github.com/rtbkit/rtbkit/wiki/How-to-write-a-win-cost-model)   
 [Exchange connectors](https://github.com/rtbkit/rtbkit/wiki/Exchange-Connectors)   
 [Exchange specific configuration](https://github.com/rtbkit/rtbkit/wiki/Exchange-specific-configuration)   
@@ -97,5 +97,5 @@ An exchange connector is an exchange-specific C++ component that lives inside th
 
 ## Filter
 [rtbkit/plugins/filter](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/filter)   
-[How to write a filter](https://github.com/rtbkit/rtbkit/wiki/How-to-write-a-filter)   
+[How to write a filter](https://github.com/rtbkit/rtbkit/wiki/Filter)   
 Those are the filters to be applied to bid requests, on top of already built-in filters
