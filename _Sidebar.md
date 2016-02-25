@@ -30,11 +30,12 @@
 * [[ZMQ Endpoints]]
 * [[Integration Endpoints]]
     * [[Standard Ad Server Protocol]]
-* [[HttpBidderInterface]]
-* [[Multi bidder Interface]]
 
 ###Tutorials
 * [[Analytics Plugin]]
+* [[Bidder Interface]]
+    * [[HttpBidderInterface]]
+    * [[Multi bidder Interface]]
 * [[How to write an exchange connector]]
     * [[Overview of Developing an Exchange Connector]]
     * [[How to configure an Exchange Connector]]
