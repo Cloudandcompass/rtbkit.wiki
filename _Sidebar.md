@@ -15,9 +15,6 @@
     * [[Standard Ad Server Protocol]]
 * [[RTBkit Binary Package]]
 
-###User Documentation
- * [[Exchange specific configuration]]
-
 ###System Description
 * [[Architecture]]
 * [[Bid Request Lifecycle]]
@@ -41,6 +38,7 @@
 * [[How to write an exchange connector]]
     * [[Overview of Developing an Exchange Connector]]
     * [[How to configure an Exchange Connector]]
+    * [[Exchange specific configuration]]
 * [[How to write an ad server connector]]
 * [[How to write a win cost model]]
 * [[How to write a bidding agent]]
