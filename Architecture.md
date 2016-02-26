@@ -63,6 +63,7 @@ This section describes the components that users of RTBKit must supply in order 
 
 ## Bid Request Parser
 [```rtbkit/plugins/bid_requests```](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/bid_request)
+* Used to convert a given type of bid request into RTBkit internal bid request format ([RTBKIT::BidRequest](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/bid_request.h))  
 
 ## Bidder Interface
 [```rtbkit/plugins/bidder_interface```](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/bidder_interface)  
