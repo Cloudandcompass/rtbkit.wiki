@@ -68,7 +68,7 @@ Used to convert a given type of bid request into RTBkit internal bid request for
 ## Bidder Interface
 [```rtbkit/plugins/bidder_interface```](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/plugins/bidder_interface)  
 [Http bidder interface](https://github.com/rtbkit/rtbkit/wiki/HttpBidderInterface)   
-[Multi bidder interface](https://github.com/rtbkit/rtbkit/wiki/Multi-bidder-Interface)
+[Multi bidder interface](https://github.com/rtbkit/rtbkit/wiki/Multi-bidder-Interface)   
 Define a specific interface to communicate with given bidders (ie: which messages will be sent, how they will be formatted)  
 
 ## Bidding Agent
