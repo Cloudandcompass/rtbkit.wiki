@@ -30,9 +30,6 @@
 
 ###Tutorials :mortar_board: 
 * [[Analytics Plugin]]
-* [[Bidder Interface]]
-    * [[HttpBidderInterface]]
-    * [[Multi bidder Interface]]
 * [[Integration Endpoints]]
     * [[Standard Ad Server Protocol]]
 * [[Exchange connector]]
@@ -42,6 +39,9 @@
     * [[Exchange Connectors]]
 * [[How to write a win cost model]]
 * [[Ad server connector]]
+* [[Bidder Interface]]
+    * [[HttpBidderInterface]]
+    * [[Multi bidder Interface]]
 * [[Bidding agent]]
     * [[NodeJS Bidding Agents]]
     * [[Agent Configuration and Filtering]]
