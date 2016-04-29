@@ -11,6 +11,7 @@
 * [[Demo Stack]]
     * [[How to scale the demo stack]]
     * [[How to launch the demo stack with the AWS CloudFormation Template]] :cloud:
+* [[How to compile static filters test]]
 * [[RTBkit Binary Package]] 
 
 ###System Description
@@ -26,12 +27,11 @@
     * [[Pacing]]
     * [[Application layer]]
 * [[Post Auction Loop State Machine]]
+* [[Post-Auction Loop Sharding]]
 * [[ZMQ Endpoints]]
 
-###Tutorials :mortar_board: 
+###Plugins :electric_plug: : 
 * [[Analytics Plugin]]
-* [[Integration Endpoints]]
-    * [[Standard Ad Server Protocol]]
 * [[Exchange connector]]
     * [[Overview of Developing an Exchange Connector]]
     * [[How to configure an Exchange Connector]]
@@ -39,6 +39,7 @@
     * [[Exchange Connectors]]
 * [[How to write a win cost model]]
 * [[Ad server connector]]
+    * [[Standard Ad Server Protocol]]
 * [[Bidder Interface]]
     * [[HttpBidderInterface]]
     * [[Multi bidder Interface]]
@@ -49,11 +50,10 @@
 * [[Augmentor]]
 * [[Data logger]]
 * [[Filter]]
-    * [[How to compile static filters test]]
-* [[Post-Auction Loop Sharding]]
 
 ###Tools and Scripts :wrench:
 * [[Description]]
+* [[Integration Endpoints]]
 * [[Monitoring using graphite]] :chart_with_upwards_trend:
     * [[Graphite Keys]]
     * [[Troubleshooting RTBkit Using Graphite]]
