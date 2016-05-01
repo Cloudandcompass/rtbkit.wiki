@@ -154,8 +154,13 @@ struct AtInit {
 
 Once this is done, the filter library should be built as a dynamic library (.so) and the library name should be `lib[filter-file-name].so` (see [filter.mk](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/filter/filter.mk)) 
 
-Now left to tell to the router that we want to add extra filters to the filter pool. First we need to define a json [filter configuration file](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/filter/testing/test-filter-config.json). This file contains two fields:
-* `extraFilterFiles` : A list that contains all custom filter files to be loaded dynamically
-* `filterMask` : A list of filter names that will be loaded to filter pool (if this field is not present then all custom filters and all [default filters](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/core/router/filters) will be applied). Note that this section may also contain the name of default filters, for example if you want to use only Segments filter and your custom filter.
- 
-Now we have to tell the router that we want to use some custom filters. This is done by passing the the configuration file to the router-runner as the command line option [`filters-configuration`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/router_runner.cc#L117). If this option is not given, router only loads the default filters
+Now left to tell to the router that we want to add extra filters to the filter pool. First we need to define a json [filter configuration file](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/plugins/filter/testing/test-filter-config.json). This file contains three fields:
+* `extraFilterLibs` : A list that contains all custom filter files to be loaded dynamically
+* `filter-activate` : A list of filter names that will be loaded to filter pool (if this field is empty or not present then all custom filters (contained by the libs given in extraFilterLibs) and all [default filters](https://github.com/rtbkit/rtbkit/tree/master/rtbkit/core/router/filters) will be applied). Note that this section may also contain the name of default filters, for example if you want to use only Segments filter and your custom filter. Make sure that the filter names given here exists either in a file given as extraFilterLibs or in static filters or in creative filters 
+* `filter-deactivate` : A list of filter names that will be deleted from activated filter list. If left empty or not present, all activated filters will be used
+
+Note: In general a filter configuration file contains either filter_activate or filter_deactivate field. You can use:
+* `filter_activate`: if you want to use only few filters 
+* `filter_deactivate`: if you want to exclude few filters
+
+Now we have to tell the router that we want to use some custom filters. This is done by passing the the configuration file to the router-runner as a command line option [`filters-configuration`](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/router/router_runner.cc#L117). If this option is not given, router only loads the default filters
