@@ -30,7 +30,7 @@
 * [[Post-Auction Loop Sharding]]
 * [[ZMQ Endpoints]]
 
-###Plugins :electric_plug: : 
+###Plugins :electric_plug:
 * [[Analytics Plugin]]
 * [[Exchange connector]]
     * [[Overview of Developing an Exchange Connector]]
@@ -50,6 +50,7 @@
 * [[Augmentor]]
 * [[Data logger]]
 * [[Filter]]
+* [[Bid request pipeline]] :new:
 
 ###Tools and Scripts :wrench:
 * [[Description]]
