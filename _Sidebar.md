@@ -51,6 +51,7 @@
 * [[Data logger]]
 * [[Filter]] :repeat: 
 * [[Bid request pipeline]] :new:
+* [[Extension]] :new:
 
 ###Tools and Scripts :wrench:
 * [[Description]]
