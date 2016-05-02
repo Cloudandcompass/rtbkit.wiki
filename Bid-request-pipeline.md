@@ -89,4 +89,6 @@ The json configuration file used to configure different exchanges is given to ro
 }
 ```
 
-#How to load the custom pipeline
+# How to load the custom pipeline
+Once the plug-in library libmy_custom_pipeline.so is compiled under `build/x86_64/bin` directory, the plug-in will be automatically loaded during run-time 
+
