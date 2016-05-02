@@ -52,7 +52,7 @@ namespace {
 struct AtInit {
     AtInit()
     {
-      PluginInterface<BidRequestPipeline>::registerPlugin("custom",
+      PluginInterface<BidRequestPipeline>::registerPlugin("my_custom",
           [](std::string serviceName,
              std::shared_ptr<ServiceProxies> proxies,
              Json::Value const &json)
@@ -68,7 +68,7 @@ Once the plugin is ready, you can add it to [local .mk file] (https://github.com
 
 ### Example: request_pipeline.mk
 ```
-$(eval $(call library,my_custom_pipeline,my_custom_pipeline.cc,rtb))
+$(eval $(call library,my_custom_pipeline,custom_pipeline.cc,rtb))
 ```
 
 # How to configure the custom bid request pipeline
