@@ -11,6 +11,36 @@ You can create a new bid request pipeline under the folder `rtbkit/plugins/reque
 - overload the the `preBidRequest` and `postBidRequest` functions
 - provide an `AtInit` structure, so it can be loaded dynamically
 
+### Example: custom_pipeline.h
+```
+#pragma once
+
+#include "rtbkit/common/bid_request_pipeline.h"
+
+namespace CUSTOM {
+
+class CustomPipeline : public RTBKIT::BidRequestPipeline {
+public:
+    CustomPipeline(
+            std::shared_ptr<Datacratic::ServiceProxies> proxies, std::string serviceName,
+            const Json::Value& json);
+
+    RTBKIT::PipelineStatus
+    preBidRequest(
+            const RTBKIT::ExchangeConnector* exchange,
+            const Datacratic::HttpHeader& header,
+            const std::string& payload);
+
+    RTBKIT::PipelineStatus
+    postBidRequest(
+            const RTBKIT::ExchangeConnector* exchange,
+            const std::shared_ptr<RTBKIT::Auction>& auction);
+
+};
+
+} // namespace CUSTOM
+```
+
 ### Example: custom_pipeline.cc
 ```
 #include "custom_pipeline.h"
