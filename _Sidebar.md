@@ -10,7 +10,7 @@
 * [[Coding Standards]]
 * [[Demo Stack]]
     * [[How to scale the demo stack]]
-    * [[How to launch the demo stack with the AWS CloudFormation Template]] :cloud:
+    * :cloud: [[How to launch the demo stack with the AWS CloudFormation Template]] 
 * [[How to compile static filters test]]
 * [[RTBkit Binary Package]] 
 
@@ -30,7 +30,7 @@
 * [[Post-Auction Loop Sharding]]
 * [[ZMQ Endpoints]]
 
-###Plugins :electric_plug:
+###:electric_plug: Plugins
 * [[Analytics Plugin]]
 * [[Exchange connector]]
     * [[Overview of Developing an Exchange Connector]]
@@ -49,14 +49,15 @@
     * [[How to write a bidding agent using Python and HTTP API]]
 * [[Augmentor]]
 * [[Data logger]]
-* [[Filter]] :repeat: 
-* [[Bid request pipeline]] :new:
-* [[Extension]] :new:
+* :repeat: [[Filter]] 
+* :new: [[Bid request pipeline]]
+* :new: [[Extension]]
+* :soon: [[Expanders]]
 
-###Tools and Scripts :wrench:
+###:wrench: Tools and Scripts
 * [[Description]]
 * [[Integration Endpoints]]
-* [[Monitoring using graphite]] :chart_with_upwards_trend:
+* :chart_with_upwards_trend: [[Monitoring using graphite]] 
     * [[Graphite Keys]]
     * [[Troubleshooting RTBkit Using Graphite]]
     * [[How to Set Up Federated Graphite]]
