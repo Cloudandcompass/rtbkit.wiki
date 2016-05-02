@@ -49,7 +49,7 @@
     * [[How to write a bidding agent using Python and HTTP API]]
 * [[Augmentor]]
 * [[Data logger]]
-* [[Filter]]
+* [[Filter]] :repeat: 
 * [[Bid request pipeline]] :new:
 
 ###Tools and Scripts :wrench:
