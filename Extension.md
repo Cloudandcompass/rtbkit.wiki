@@ -97,7 +97,8 @@ void AgentConfigExtension::doSomethingElse() {
 namespace {
     struct Init {
         Init() {
-            RTBKIT::ExtensionRegistry::registerFactory<CUSTOM::AgentConfigExtension>();
+            RTBKIT::ExtensionRegistry::
+                          registerFactory<CUSTOM::AgentConfigExtension>();
         }
     } init;
 } // namespace anonymous
@@ -232,8 +233,10 @@ CustomBiddingAgent::aRandomFunction()
 {
     ext->doSomething();
     ext->doSomethingElse();
-    std::cout << "My extension int variable: " << ext->extension_variable_int << std::endl;    
-    std::cout << "My extension string variable: " << ext->extension_variable_string << std::endl;    
+    std::cout << "My extension int variable: " 
+                               << ext->extension_variable_int << std::endl;    
+    std::cout << "My extension string variable: " 
+                               << ext->extension_variable_string << std::endl;    
 }
 
 }
