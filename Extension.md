@@ -112,7 +112,7 @@ $(eval $(call library,my_custom_extension,custom_agent_config_extension.cc,rtb))
 ```
 # How to load an extension
 
-To load the extension, you can use the [preload](https://github.com/rtbkit/master/soa/service/service_utils.h#L155) option of `ServiceProxyArguments`. You can add this option to all processes supporting `preload` option. In this example, the option to add is `--preload build/x86_64/bin/libmy_custom_extension.so`. This option will register your extension to PluginTable<Extension>
+To load the extension, you can use the [preload](https://github.com/rtbkit/rtbkit/blob/master/soa/service/service_utils.h#L155) option of `ServiceProxyArguments`. You can add this option to all processes supporting `preload` option. In this example, the option to add is `--preload build/x86_64/bin/libmy_custom_extension.so`. This option will register your extension to PluginTable<Extension>
 
 ### Example: launch-sequence.json
 ```
