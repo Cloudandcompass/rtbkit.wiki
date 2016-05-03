@@ -18,7 +18,7 @@ Steps to follow to create and use an extension are:
 * Implement an extension 
 * Load dynamically the extension into the PluginTable<Extension>
 * Load the extension from PluginTable into the ExtensionPool contained inside the component that needs to be extended and initialize the extension. 
-Note: The struct [Creative](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_config.h#L139) and [AgentConfig](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_config.h#L435) both contain an ExtensionPool data member. This ExtensionPool is filled with extensions that the name is given in Creative or AgentConfig configuration file (see [Creative::fromJson](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_config.cc#L122) 
+Note: The struct [Creative](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_config.h#L139) and [AgentConfig](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_config.h#L435) both contain an ExtensionPool data member. This ExtensionPool is filled with extensions that the name is given in Creative or AgentConfig configuration file (see [Creative::fromJson](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_config.cc#L122)) 
 * Use the extension
 
 In the rest of this document, we will describe the above steps by generating and using an AgentConfig extension.
