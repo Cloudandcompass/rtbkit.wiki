@@ -166,7 +166,7 @@ Hence, in our example, the Json::Value passed to createFromJson should be of the
 } 
 ```
 
-Note that [toJson](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_config.cc#L934-L935) function of all the extensions registered to ExtensionPool is called inside toJson function of AgentConfig.
+Note that [toJson](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_config.cc#L934-L935) function of all extensions registered to ExtensionPool, is called inside `toJson` function of AgentConfig
 
 # How to use an extension
 
