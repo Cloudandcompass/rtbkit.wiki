@@ -251,7 +251,8 @@ int main(int argc, char** argv) {
     options_description options = globalArgs.makeProgramOptions();
     options.add_options()
         ("help,h", "Print this message")
-        ("agent-configuration", value<std::string>(&filename), "Configuration filename");
+        ("agent-configuration", value<std::string>(&filename), 
+                                        "Configuration filename");
     options.add(bankerArgs.makeProgramOptions());
 
     variables_map vm;
