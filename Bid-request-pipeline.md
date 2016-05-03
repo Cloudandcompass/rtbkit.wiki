@@ -22,7 +22,8 @@ namespace CUSTOM {
 class CustomPipeline : public RTBKIT::BidRequestPipeline {
 public:
     CustomPipeline(
-            std::shared_ptr<Datacratic::ServiceProxies> proxies, std::string serviceName,
+            std::shared_ptr<Datacratic::ServiceProxies> proxies,
+            std::string serviceName,
             const Json::Value& json);
 
     RTBKIT::PipelineStatus
@@ -87,7 +88,9 @@ struct AtInit {
              std::shared_ptr<ServiceProxies> proxies,
              Json::Value const &json)
           {
-              return new CUSTOM::CustomPipeline(std::move(proxies), std::move(serviceName), json);
+              return new CUSTOM::CustomPipeline(std::move(proxies),
+                                                std::move(serviceName),
+                                                json);
           });
     }
 } atInit;
