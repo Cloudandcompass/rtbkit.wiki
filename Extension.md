@@ -6,7 +6,6 @@ Extension plug-in is a templated system to extend some core components. By "exte
 
 File [extension.h](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/extension.h) defines the extension mechanism and contains following classes:
 * [struct Extension](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/extension.h#L24) is the base class that all other extensions derive from
-* [struct IsExtension](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/extension.h#L39) is used internally to check if a given object is an Extension
 * [struct ExtensionPool](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/extension.h#L55) is built to contain a sub set of all the extensions registered to [PluginTable<Extension>](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/plugin_table.h)
 * [struct ExtensionRegistry](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/common/extension.h#L103) is used register extensions to PluginTable<Extension> and to retrieve extensions from that same table
 
