@@ -1,6 +1,6 @@
 # Overview
 
-Extension plug-in is a templated system ro extend some core components. By "extend", we mean adding new data members and member functions without having to change the core code. For now, extension plugin is used to extend the [AgentConfig](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_config.h#L290) and [Creative](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_config.h#L41).  
+Extension plug-in is a templated system to extend some core components. By "extend", we mean adding new data members and member functions without having to change the core code. For now, extension plugin is used to extend the [AgentConfig](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_config.h#L290) and [Creative](https://github.com/rtbkit/rtbkit/blob/master/rtbkit/core/agent_configuration/agent_config.h#L41).  
 
 # Architecture
 
