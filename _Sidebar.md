@@ -49,10 +49,11 @@
     * [[How to write a bidding agent using Python and HTTP API]]
 * [[Augmentor]]
 * [[Data logger]]
-* [[Filter]] :repeat: 
-* [[Bid request pipeline]] :new: 
-* [[Extension]] :new: 
-* [[Expanders]] :soon:
+* [[Filter]]
+* [[Bid request pipeline]]
+* [[Extension]]
+* [[Creative Configuration]]
+    * [[Custom macros]]
 
 ###:wrench: Tools and Scripts
 * [[Description]]
