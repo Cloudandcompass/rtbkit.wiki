@@ -108,3 +108,18 @@ You will find below the list of all the macros provided by RTBKit and what they 
 | %{bidrequest.timestamp}    | The timestamp (seconds since epoch) of the bidrequest | 1462802300               |
 | %{response.account}        | The account used to bid                               | hello:world              |
 | %{imp.id}                  | The id of the impression                              | 1                        |
+
+### Filters
+
+In addition to macros, RTBKit provides a bunch of filters to "transform" the output of the macro:
+
+| Filter    | Description                        | Example                         |
+|-----------|------------------------------------|---------------------------------|
+| lower     | Lowercase the content of the macro | rubicon                         |
+| upper     | Uppercase the content of the macro | RUBICON                         |
+| urlencode | Encode a string like an URL        | http%3A%2F%2Fnews.google.com%2F |
+
+Filters are specified after the macro of the macro, separated by `#`:
+```
+%{exchange#upper}
+```
