@@ -48,6 +48,7 @@ public:
         configuration.addExpanderVariable(...);
     }
 };
+```
 
 # Plugin registration
 
