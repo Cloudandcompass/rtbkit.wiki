@@ -95,16 +95,16 @@ All the macros are then expanded by the `ExchangeConnector` when sending the res
 
 You will find below the list of all the macros provided by RTBKit and what they expand to at runtime:
 
-| Macro | Expansion | Example |  |  |
-|----------------------------|-------------------------------------------------------|--------------------------|---|---|
-| %{exchange} | Name of the exchange connector | rubicon |  |  |
-| %{creative.id} | ID of the creative | 1 |  |  |
-| %{creative.name} | Name of the creative | android_300x200 |  |  |
-| %{creative.width} | Width of the creative | 300 |  |  |
-| %{creative.height} | Height of the creative | 200 |  |  |
-| %{bidrequest.id} | ID of the bidrequest | 164208 |  |  |
-| %{bidrequest.user.id} | ID of the user | VpC0f8AoJ64AAA..PIIAAABZ |  |  |
-| %{bidrequest.publisher.id} | ID of the publisher | 178697 |  |  |
-| %{bidrequest.timestamp} | The timestamp (seconds since epoch) of the bidrequest | 1462802300 |  |  |
-| %{response.account} | The account used to bid | hello:world |  |  |
-| %{imp.id} | The id of the impression | 1 |  |  |
+| Macro                      | Expansion                                             | Example                  |
+|----------------------------|-------------------------------------------------------|--------------------------|
+| %{exchange}                | Name of the exchange connector                        | rubicon                  |
+| %{creative.id}             | ID of the creative                                    | 1                        |
+| %{creative.name}           | Name of the creative                                  | android_300x200          |
+| %{creative.width}          | Width of the creative                                 | 300                      |
+| %{creative.height}         | Height of the creative                                | 200                      |
+| %{bidrequest.id}           | ID of the bidrequest                                  | 164208                   |
+| %{bidrequest.user.id}      | ID of the user                                        | VpC0f8AoJ64AAA..PIIAAABZ |
+| %{bidrequest.publisher.id} | ID of the publisher                                   | 178697                   |
+| %{bidrequest.timestamp}    | The timestamp (seconds since epoch) of the bidrequest | 1462802300               |
+| %{response.account}        | The account used to bid                               | hello:world              |
+| %{imp.id}                  | The id of the impression                              | 1                        |
