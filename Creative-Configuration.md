@@ -119,7 +119,7 @@ In addition to macros, RTBKit provides a bunch of filters to "transform" the out
 | upper     | Uppercase the content of the macro | RUBICON                         |
 | urlencode | Encode a string like an URL        | http%3A%2F%2Fnews.google.com%2F |
 
-Filters are specified after the macro of the macro, separated by `#`:
+Filters are specified after the name of the macro, separated by `#`:
 ```
 %{exchange#upper}
 ```
