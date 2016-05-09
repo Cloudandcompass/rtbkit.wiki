@@ -8,7 +8,7 @@ Bid request pipeline plug-in is used for implementing custom actions prior and a
 You can create a new bid request pipeline under the folder `rtbkit/plugins/request_pipeline`. The custom pipeline should:
 - derive from the class `BidRequestPipeline`
 - define a constructor with the same parameters as the one of `BidRequestPipeline`
-- overload the the `preBidRequest` and `postBidRequest` functions
+- overload `preBidRequest` and `postBidRequest` functions
 - provide an `AtInit` structure, so it can be loaded dynamically
 
 ### Example: custom_pipeline.h
