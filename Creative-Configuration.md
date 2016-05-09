@@ -84,3 +84,27 @@ Here, we just call `Datacratic::jsonDecode` to decode and store the field in the
 Some fields can be marked `required()` while others can be marked `snippet()`. To understand what `snippet()` means, let's jump to the next section.
 
 Note that you can also mark a field `optional()` if you want. By default, all fields are optional.
+
+## Creative macros
+
+When sending back bids to the exchange, you usually need to include information in some of the fields that are only known at runtime and not during configuration. For example, in the `adm` or `nurl` field, you usually have to include the bid request id as well as the impression id to later re-conciliate with a potential WIN.
+
+Some exchanges have built-in macros that they expand when receiving your response like ${AUCTION_PRICE} for the final win price. RTBKit on its turn offers a bunch of macros that you can use in your fields. Such fields must be marked as `snippet()` when initialization your creative configuration.
+
+All the macros are then expanded by the `ExchangeConnector` when sending the response back to the exchange.
+
+You will find below the list of all the macros provided by RTBKit and what they expand to at runtime:
+
+| Macro | Expansion | Example |  |  |
+|----------------------------|-------------------------------------------------------|--------------------------|---|---|
+| %{exchange} | Name of the exchange connector | rubicon |  |  |
+| %{creative.id} | ID of the creative | 1 |  |  |
+| %{creative.name} | Name of the creative | android_300x200 |  |  |
+| %{creative.width} | Width of the creative | 300 |  |  |
+| %{creative.height} | Height of the creative | 200 |  |  |
+| %{bidrequest.id} | ID of the bidrequest | 164208 |  |  |
+| %{bidrequest.user.id} | ID of the user | VpC0f8AoJ64AAA..PIIAAABZ |  |  |
+| %{bidrequest.publisher.id} | ID of the publisher | 178697 |  |  |
+| %{bidrequest.timestamp} | The timestamp (seconds since epoch) of the bidrequest | 1462802300 |  |  |
+| %{response.account} | The account used to bid | hello:world |  |  |
+| %{imp.id} | The id of the impression | 1 |  |  |
