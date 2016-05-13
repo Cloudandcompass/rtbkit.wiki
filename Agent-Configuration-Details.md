@@ -19,62 +19,62 @@
         “include” :[“^google.com”],
             “exclude” :[“yahoo.*.com”]
     }</td></tr></tbody></table></td><td colspan="1" >Include/Exclude list of regex’s to match URLs</td></tr><tr><td colspan="1" >hostFilter</td><td colspan="1" ><table    ><tbody><tr><td >{
-        “include” :{“STRING"},
-            “exclude” :{“STRING"}
+        “include” :[“STRING"],
+            “exclude” :[“STRING"]
     }</td></tr></tbody></table><p>e.g:</p><p>&nbsp;</p><table    ><tbody><tr><td >{
         "include" :["com","google.com","bob.org"],
             "exclude" :[]
     }</td></tr></tbody></table></td><td colspan="1" ><p>Include/Exclude list of strings for matching domains and subdomains</p><p>The provided example, numbering the items as (1),(2) and (3) would match as follows for the domains:</p><p><span>“site.google.com” -&gt; (1) and (2)</span></p><p><span><span>“google.com” -&gt; (1) and (2)</span></span></p><p><span><span><span>“com” -&gt; (1)</span></span></span></p><p><span><span><span><span>“blah.com” -&gt; (1)</span></span></span></span></p><p><span><span><span><span><span>“bob.org” -&gt; (3)</span></span></span></span></span></p></td></tr><tr><td colspan="1" >locationFilter</td><td colspan="1" ><table    ><tbody><tr><td >{
-        “include” :{“REGEX"},
-            “exclude” :{“REGEX"}
+        “include” :[“REGEX"],
+            “exclude” :[“REGEX"]
     }</td></tr></tbody></table><p>e.g:</p><table    ><tbody><tr><td >{
-        “include” :{“CAN”, “^US"},
-            “exclude” :{“^US:NY"}
+        “include” :[“CAN”, “^US"],
+            “exclude” :[“^US:NY"]
     }</td></tr></tbody></table></td><td colspan="1" ><p>Include/Exclude list of regex’s applied to the full location string.</p><p>Full Location String format: COUNTRY:REGION:CITY:POSTAL:DMA:METRO</p><p>Country Code: ISO-3166-1 Alpha-3 (e.g Canada -&gt; CAN) // Care if exchanges using 2 letter codes, need to check</p><p>Region Code: ISO-3166-2 or FIPS (e.g Canada 10 Provinces, 3 Territories -&gt; CA-AB, CA-QC, etc...)</p><p>DMA: Designated Market Area</p><p>&nbsp;</p></td></tr><tr><td colspan="1" >languageFilter</td><td colspan="1" ><table    ><tbody><tr><td >{
-“include” :{“STRING"},
-    “exclude” :{“STRING"}
+“include” :[“STRING"],
+    “exclude” :[“STRING"]
     }</td></tr></tbody></table><p>e.g:</p><p>&nbsp;</p><table    ><tbody><tr><td >{
-        “include” :{“en”,”fr"},
-            “exclude” :{“es"}
+        “include” :[“en”,”fr"],
+            “exclude” :[“es"]
     }</td></tr></tbody></table></td><td colspan="1" ><p>Include/Exclude list of strings for matching languages</p><p>&nbsp;</p></td></tr><tr><td colspan="1" >exchangeFilter</td><td colspan="1" ><table    ><tbody><tr><td >{
-        “include” :{“STRING"},
-            “exclude” :{“STRING"}
+        “include” :[“STRING"],
+            “exclude” :[“STRING"]
     }</td></tr></tbody></table><p>e.g:</p><table    ><tbody><tr><td >{
-        “include” :{“rubicon"},
-            “exclude” :{“adx"}
+        “include” :[“rubicon"],
+            “exclude” :[“adx"]
     }</td></tr></tbody></table></td><td colspan="1" ><p>Include/Exclude list of strings for matching exchanges</p></td></tr><tr><td colspan="1" >segmentFilter</td><td colspan="1" ><table    ><tbody><tr><td >{
         “STRING-NAME” : {
-            “include” :{“STRING"},
-                “exclude” :{“STRING”},
+            “include” :[“STRING"],
+                “exclude” :[“STRING”],
                 “excludeIfNotPresent”: BOOLEAN,
                 “applyToExchanges” : {
-                    “include” : {“STRING”},
-                    “exclude” : {“STRING”}
+                    “include” : [“STRING”],
+                    “exclude” : [“STRING”]
                 }
         },
             ...
     }</td></tr></tbody></table><p>e.g:</p><table    ><tbody><tr><td >{
         “categories” : {
-            “include” :{“IAB1”,”IAB1-1"},
-                “exclude” :{“IAB3"}
+            “include” :[“IAB1”,”IAB1-1"],
+                “exclude” :[“IAB3"]
         },
             “colors” : {
-                “include” :{“red”},
-                “exclude” :{“black"}
+                “include” :[“red”],
+                “exclude” :[“black"]
             }
     }</td></tr></tbody></table></td><td colspan="1" ><p>Segment filters names user defined in bid request.</p><p>Name is a string.</p><p>Include/Exclude list of strings to match against</p><p>ExcludeIfNotPresent: This applies to the segment names or types. If this segment name is not present in the bid request then exclude from bidder.</p><p>ApplyToExchanges: The result of a segment filter should be ignored whether it succeeded or not if the exchange filter failed for that segment.<br> (Applies to both Inc/Exc and ExcludeIfNotPresent)&nbsp;</p><p>&nbsp;</p><div>The <strong>segment approach</strong> would be to define a segment called "device" and store a value of "mobile" there and then your configuration would have {... segmentFilter: { device: { include: ["mobile"]} } ...}. The difference between segments and tags is that tags are all one big namespace whereas segments each have their own namespace.</div></td></tr><tr><td colspan="1" >tagFilter</td><td colspan="1" ><p>SegmentInfo JSON See description.</p><table    ><tbody><tr><td >{
-        “include” :{“STRING"},
-            “exclude” :{“STRING”},
+        “include” :[“STRING"],
+            “exclude” :[“STRING”],
             “excludeIfNotPresent”: BOOLEAN,
             “applyToExchanges” : {
-                “include” : {“STRING”},
-                “exclude” : {“STRING”}
+                “include” : [“STRING”],
+                “exclude” : [“STRING”]
             }
     }
 </td></tr></tbody></table><p>e.g:</p><p>&nbsp;</p><table    ><tbody><tr><td >{	...
     “tagfilter” : {
-        “include” :{“mobiledevice”},
-            “exclude” :{}
+        “include” :[“mobiledevice”],
+            “exclude” :[]
     },
         ...
 }</td></tr></tbody></table></td><td colspan="1" ><div>With the <strong>tag approach</strong>&nbsp;your parser could store that information in the bid request object with a tag such as "mobiledevice" and your agent configuration could have {...tagFilter: {include:["mobiledevice"]}...} in it.&nbsp;</div></td></tr><tr><td colspan="1" >augmentations</td><td colspan="1" ><table    ><tbody><tr><td >{
