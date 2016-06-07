@@ -17,7 +17,8 @@ You should run the following command to ensure you have all of the required depe
                        libcrypto++-dev libACE-dev gfortran liblapack-dev \
                        libevent-dev libssh2-1-dev libicu-dev libv8-dev \
                        g++ google-perftools libgoogle-perftools-dev \
-                       zlib1g-dev git pkg-config valgrind autoconf
+                       zlib1g-dev git pkg-config valgrind autoconf \
+                       libcurl4-openssl-dev
 </pre>
 
 ### Environment Variables
@@ -82,11 +83,6 @@ $ sudo su - rtbkit
 $ git clone https://github.com/rtbkit/rtbkit.git
 $ cd rtbkit
 $ cp jml-build/sample.local.mk local.mk
-</pre>
-
-If you are compiling on **Ubuntu14** you need to change branches to use the ubuntu14 branch of rtbkit:
-<pre>
-$ git checkout ubuntu14
 </pre>
 
 Again here you will have to use the NODEJS_ENABLED flag depending on which OS you're building.
