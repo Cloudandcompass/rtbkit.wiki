@@ -1,4 +1,10 @@
-We are releasing a new dependency repo which is rtbkit-deps. It is a trimmed down version of platform-deps, and includes updates to boost and snappy.
+This guide will show you how to set up a machine and user environment to build RTBkit and run a demo program.
+
+There are three levels of setup: 
+
+1. you need to have a machine with all the right packages installed
+1. you need to install some packages within a user's home directory
+1. you need to build RTBkit.
 
 We tested this release on:
 
@@ -7,7 +13,11 @@ We tested this release on:
 
 An Ubuntu 14.04 AMI (ami-c6d485ae) is available in US East(N. Virginia).
 
-### Machine Setup
+## 1) Machine-level Setup
+
+**Important note: if you are using Amazon instances for this, please do not use a Micro instance, as it will have insufficient RAM to compile. Amazon Small instances should be sufficient to build RTBKit. To run RTBKit or its tests, you'll need at least a xlarge instance.**
+
+Make sure you have at least 16GB of disk for building from the source. Also, your CPU should have support for SSE4.2 as it greatly improves performance. 
 
 You should run the following command to ensure you have all of the required dependencies which can be installed via apt:
 
@@ -21,6 +31,7 @@ You should run the following command to ensure you have all of the required depe
                        libcurl4-openssl-dev
 </pre>
 
+## 2) User-level Setup
 ### Environment Variables
 
 Add the following to your ~/.profile and/or whatever your shell requires for the equivalent effect:
@@ -53,7 +64,7 @@ PATH=/home/rtbkit/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/s
 PKG_CONFIG_PATH=/home/rtbkit/local/lib/pkgconfig/:/home/rtbkit/local/lib/pkg-config/
 </pre>
 
-## RTBkit-deps
+### RTBkit-deps
 
 You should now be ready to install the [rtbkit-deps](https://github.com/rtbkit/rtbkit-deps):
 
@@ -74,7 +85,7 @@ $ make all NODEJS_ENABLED=0
 To speed up compilation times you should **not** use the `-jX` argument on make, but instead give it `JOBS=X`.
 
 
-### Building RTBkit
+## 3) Building RTBkit
 
 Now you're ready to build RTBkit.
 
@@ -103,3 +114,9 @@ $ make test
 For the test suite to pass it is currently required that you do not have a `bootstrap.json` in your project root and that you do not try to run `make test` in parallel mode (`-jX` option).
 
 Note that make should be invoked from the root directory of RTBKit.
+
+## Now what?
+
+The best entry-points into the RTBkit source are in the /examples directory, especially the rtbkit_integration_test, which can be run with `make rtbkit_integration_test`
+
+Also, some of those example components are used by the [[Demo Stack]] that provides a simple runnable RTB stack using a synthetic exchange.
