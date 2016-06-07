@@ -81,14 +81,14 @@
     “STRING-NAME” : {
         “required”: BOOLEAN,
             “config”: { JSON },
-            “filter” : {
+            “filters” : {
                 “include”:[“STRING”], “exclude”:[“STRING”]
             }
     }</td></tr></tbody></table><p>e.g:</p><table    ><tbody><tr><td >    "augmentations": {
         "freq-rec": {
             "required": true,
                 "config": {"maxPerDay": 10},
-                "filter": { "include": [], "exclude": ["too-many"] }
+                "filters": { "include": [], "exclude": ["too-many"] }
         }
     },</td></tr></tbody></table></td><td colspan="1" ><div>The <strong>augmentation tags</strong> are similar to the tag case but instead of your bid request parser doing this work, you would define an augmenter which would do it.</div></td></tr><tr><td colspan="1" >foldPositionFilter</td><td colspan="1" ><p>JSON IncludeExclude array of AdPosition Enum:</p><table    ><tbody><tr><td >{
         “include” :[“STRING or INT?”],
