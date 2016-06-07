@@ -1,1 +1,1 @@
-Moved to https://github.com/rtbkit/rtbkit/wiki/Getting-Started
+Moved to [Getting Started](https://github.com/rtbkit/rtbkit/wiki/Getting-Started)
