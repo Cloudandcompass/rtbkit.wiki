@@ -28,7 +28,7 @@ You should run the following command to ensure you have all of the required depe
                        libevent-dev libssh2-1-dev libicu-dev libv8-dev \
                        g++ google-perftools libgoogle-perftools-dev \
                        zlib1g-dev git pkg-config valgrind autoconf \
-                       libcurl4-openssl-dev cmake
+                       libcurl4-openssl-dev cmake libsigc++-2.0-dev
 </pre>
 
 ## 2) User-level Setup
