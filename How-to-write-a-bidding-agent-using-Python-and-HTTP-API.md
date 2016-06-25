@@ -12,7 +12,7 @@ As described in the [HttpBidderInterface](https://github.com/rtbkit/rtbkit/wiki/
 
 The API used to exchange bids between the bidding agent and the router is that described on OpenRTB standard, which are build on top of the HTTP protocol and relies on JSON messages to send requests and responses between the router and the bidding agent.
 
-The bidding agent has to provide an HTTP service that will be queried by the router over TCP, using an HTTP POST method. The query must contain a JSON OpenRTB request message in its body. The bidding agent must them serve an HTTP response with a JSON OpenRTB response in the body of the message.
+The bidding agent has to provide an HTTP service that will be queried by the router over TCP, using an HTTP POST method. The query must contain a JSON OpenRTB request message in its body. The bidding agent must then serve an HTTP response with a JSON OpenRTB response in the body of the message.
 
 For further details about this workflow please refer to [OpenRTB](http://openrtb.github.io/OpenRTB/) standard.
 
