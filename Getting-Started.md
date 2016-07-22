@@ -108,7 +108,7 @@ $ make test
 **Ubuntu 14** you will have to use `NODEJS_ENABLED=0`
 <pre>
 $ make compile NODEJS_ENABLED=0
-$ make test
+$ make test NODEJS_ENABLED=0
 </pre>
 
 For the test suite to pass it is currently required that you do not have a `bootstrap.json` in your project root and that you do not try to run `make test` in parallel mode (`-jX` option).
