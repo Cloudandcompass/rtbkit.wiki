@@ -6,7 +6,7 @@ Assumptions :
   * All accounts have just been created and thus they are all clean
   * Only one bid request arrives to the stack 
 
-###Account structure
+### Account structure
 
 The example uses the following account structure.
 <pre>
@@ -25,7 +25,7 @@ the bid request was processed and more than 15 second have gone by.
 Next to some of the money pools are the references to the steps, ie:
 === 3.1 === means step 3 sub-step 1.
 
-###Budget Account - nemi
+### Budget Account - nemi
 
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi
@@ -57,7 +57,7 @@ $ curl http://localhost:9985/v1/accounts/nemi
 }
 </pre>
 
-###Budget Account - nemi:saturno
+### Budget Account - nemi:saturno
 
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi:saturno
@@ -91,7 +91,7 @@ $ curl http://localhost:9985/v1/accounts/nemi:saturno
 }
 </pre>
 
-###Budget Account - nemi:jupiter
+### Budget Account - nemi:jupiter
 
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi:jupiter
@@ -121,7 +121,7 @@ $ curl http://localhost:9985/v1/accounts/nemi:jupiter
 }
 </pre>
 
-###Spend Account - nemi:saturno:router.slaveBanker
+### Spend Account - nemi:saturno:router.slaveBanker
 
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi:saturno:router.slaveBanker
@@ -151,7 +151,7 @@ $ curl http://localhost:9985/v1/accounts/nemi:saturno:router.slaveBanker
 }
 </pre>
 
-###Spend Account - nemi:saturno:postAuction.slaveBanker
+### Spend Account - nemi:saturno:postAuction.slaveBanker
 
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi:saturno:postAuction.slaveBanker
@@ -183,7 +183,7 @@ $ curl http://localhost:9985/v1/accounts/nemi:saturno:postAuction.slaveBanker
 }
 </pre>
 
-###Spend Account - : nemi:jupiter:router.slaveBanker
+### Spend Account - : nemi:jupiter:router.slaveBanker
 
 <pre>
 $ curl http://localhost:9985/v1/accounts/nemi:jupiter:router.slaveBanker
@@ -215,7 +215,7 @@ $ curl http://localhost:9985/v1/accounts/nemi:jupiter:router.slaveBanker
 }
 </pre>
 
-###Steps for the cash flow
+### Steps for the cash flow
 
 1. external call to nemi.setBudget(123 USD): causes nemi.budgetIncreases to go up by 123,000,000
 1. external calls to saturno.setBalance(1USD) and jupiter.setBalance(1USD):  causes nemi->allocatedOut to go up by 2,000,000 and :
