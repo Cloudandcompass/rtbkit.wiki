@@ -1,9 +1,9 @@
-##Table of Contents
+## Table of Contents
 
 * [[What is RTBkit?]]
 * [[Roadmap]]
 
-###Developer Documentation
+### Developer Documentation
 * [[Getting Started]]
 * [[Pull Request Guidelines]]
 * [[Coding Standards]]
@@ -13,7 +13,7 @@
 * [[How to compile static filters test]]
 * [[RTBkit Binary Package]] 
 
-###System Description
+### System Description
 * [[Architecture]]
 * [[Bid Request Lifecycle]]
 * [[ZooKeeper Nodes]]
@@ -29,7 +29,7 @@
 * [[Post-Auction Loop Sharding]]
 * [[ZMQ Endpoints]]
 
-###:electric_plug: Plugins
+### :electric_plug: Plugins
 * [[Analytics Plugin]]
 * [[Exchange connector]]
     * [[Overview of Developing an Exchange Connector]]
@@ -54,7 +54,7 @@
 * [[Creative Configuration]]
     * [[Custom macros]]
 
-###:wrench: Tools and Scripts
+### :wrench: Tools and Scripts
 * [[Description]]
 * [[Integration Endpoints]]
 * :chart_with_upwards_trend: [[Monitoring using graphite]] 
