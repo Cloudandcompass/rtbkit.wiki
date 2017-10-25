@@ -8,7 +8,8 @@ Currently, we have many configuration files :
 
 * launch_sequence.json: describes the topology of the installation, what services to launch for the current node ;
 * router_config.json: the router configuration file (specifies what type of exchange connector, auction endpoint, ...) ;
-* exchange.json: the exchange configuration file (type of bids, ... ) ; adserver-config.json: the Adserver configuration (type of adserver connector, ..) ;
+* exchange.json: the exchange configuration file (type of bids, ... ) ;
+* adserver-config.json: the Adserver configuration (type of adserver connector, ..) ;
 * bootstrap.json: common configuration file for various components (ZooKeeper, carbon, port ranges. ...).
 
 Which makes a total of ﻿5 ﻿configuration files to configure the whole stack. Moreover, the launch sequence configuration file could be simplified. Switching between configuration files is sometimes less convenient rather than searching for a configuration element in a single configuration file.
