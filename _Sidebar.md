@@ -1,7 +1,6 @@
 ## Table of Contents
 
 * [[What is RTBkit?]]
-* [[Roadmap]]
 
 ### Developer Documentation
 * [[Getting Started]]
