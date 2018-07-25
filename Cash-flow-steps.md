@@ -216,37 +216,31 @@ $ curl http://localhost:9985/v1/accounts/nemi:jupiter:router.slaveBanker
 </pre>
 
 ### Steps for the cash flow
+1.	external call to nemi.setBudget(123 USD): causes nemi.budgetIncreases to go up by 123,000,000
+2.	external calls to saturno.setBalance(1USD) and jupiter.setBalance(1USD): causes nemi->allocatedOut to go up by 2,000,000 and :
+    1.	saturno->budgetIncreases to go up by 1,000,000
+    2.	jupiter->budgetIncreases to go up by 1,000,000
+3.	internal timed calls every second to *-router.setBalance(0.1USD) and *-pal.setBalance(0.1USD) cause each of these accounts' budgetIncreases to go up by 100,000 and the parent accounts' allocatedOut to go up by 200,000 and thus:
+    1.	saturno:router.slaveBanker->budgetIncreases goes up by 100,000
+    2.	saturno:postAuction.slaveBanker->budgetIncreases goes up by 100,000
+    3.	saturno->allocatedOut goes up by 200,000
+    4.	jupiter:router.slaveBanker->budgetIncreases goes up by 100,000
+    5.	jupiter->allocatedOut goes up by 100,000
+4.	now we can bid!
+    1.	router call to jupiter-router.authorizeBid(5) causes jupiter-router.commitmentsMade to go up by 5
+    2.	router call to saturno-router.authorizeBid(20) causes saturno-router.commitmentsMade to go up by 20
+    3.	jupiter loses the internal auction, so router call to jupiter-router.cancelBid() causes jupiter-router.commitmentsRetired to go up by 5
+    4.	saturno wins the internal auction, so the commitment is communicated out of band to the post-auction loop
+5.	now we wait 1 second
+    1.	internal timed calls every second to *-router.setBalance(0.1USD) and *-pal.setBalance(0.1USD) cause saturno.allocatedOut to increase by 20 and saturno-router.budgetIncreases to go up by 20
+6.	now we wait 1 second
+    1.	internal timed calls every second to *-router.setBalance(0.1USD) and *-pal.setBalance(0.1USD) cause no change
+    2.	... 13 more times...
+7.	15 seconds after the bid, the post-auction loop declares that saturno's bid has been lost
+    1.	post-auction-loop call to saturno-pal.commitBid() causes saturno-pal.commitmentsRetired to go up by 20
+8.	now we wait 1 second
+    1.	internal timed calls every second to *-router.setBalance(0.1USD) and *-pal.setBalance(0.1USD) cause saturno-pal.recycledOut to increase by 20 and saturno.recycledIn to go up by 20
+9.	now we wait 1 second
+    1.	internal timed calls every second to *-router.setBalance(0.1USD) and *-pal.setBalance(0.1USD) cause no change
+    2.	... and so on ...
 
-1. external call to nemi.setBudget(123 USD): causes nemi.budgetIncreases to go up by 123,000,000
-1. external calls to saturno.setBalance(1USD) and jupiter.setBalance(1USD):  causes nemi->allocatedOut to go up by 2,000,000 and :
-  1. saturno->budgetIncreases to go up by 1,000,000 
-  1. jupiter->budgetIncreases to go up by 1,000,000
-
-3.  internal timed calls every second to *-router.setBalance(0.1USD) and *-pal.setBalance(0.1USD) cause each of these accounts' budgetIncreases to go up by 100,000 and the parent accounts' allocatedOut to go up by 200,000  and thus:
-   1.  saturno:router.slaveBanker->budgetIncreases goes up by 100,000
-   2.  saturno:postAuction.slaveBanker->budgetIncreases goes up by 100,000
-   3.  saturno->allocatedOut goes up by 200,000
-   4.  jupiter:router.slaveBanker->budgetIncreases goes up by 100,000
-   5.  jupiter->allocatedOut goes up by 100,000
-4.  now we can bid!
-    1.  router call to jupiter-router.authorizeBid(5) causes 
-        jupiter-router.commitmentsMade to go up by 5
-    2.  router call to saturno-router.authorizeBid(20) causes 
-        saturno-router.commitmentsMade to go up by 20
-    3.  jupiter loses the internal auction, so router call to 
-        jupiter-router.cancelBid() causes jupiter-router.commitmentsRetired 
-        to go up by 5
-    4.  saturno wins the internal auction, so the commitment is communicated 
-        out of band to the post-auction loop
-5.  now we wait 1 second
-    1.  internal timed calls every second to *-router.setBalance(0.1USD) and *-pal.setBalance(0.1USD)  cause saturno.allocatedOut to increase by 20 and saturno-router.budgetIncreases to go up by 20
-6.  now we wait 1 second
-    1.  internal timed calls every second to *-router.setBalance(0.1USD) and *-pal.setBalance(0.1USD)  cause no change
-    2.  ... 13 more times...
-7.  15 seconds after the bid, the post-auction loop declares that saturno's bid has been lost
-    1.  post-auction-loop call to saturno-pal.commitBid() causes saturno-pal.commitmentsRetired to go up by 20
-8.  now we wait 1 second
-    1.  internal timed calls every second to *-router.setBalance(0.1USD) and *-pal.setBalance(0.1USD) cause saturno-pal.recycledOut to increase by 20 and saturno.recycledIn to go up by 20
-9.  now we wait 1 second
-    1.  internal timed calls every second to *-router.setBalance(0.1USD) and *-pal.setBalance(0.1USD)  cause no change
-    2.  ... and so on ...
