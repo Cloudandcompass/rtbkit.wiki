@@ -19,17 +19,18 @@ An Ubuntu 14.04 AMI (ami-c6d485ae) is available in US East(N. Virginia).
 
 Make sure you have at least 16GB of disk for building from the source. Also, your CPU should have support for SSE4.2 as it greatly improves performance. 
 
-You should run the following command to ensure you have all of the required dependencies which can be installed via apt:
+1. You should run the following command to ensure you have all of the required dependencies which can be installed via apt:
 
 <pre>$ sudo apt-get install linux-tools-generic libbz2-dev python-dev scons\
-                       libtool liblzma-dev libblas-dev make automake \
-                       ccache ant openjdk-7-jdk libcppunit-dev doxygen \
+                       libtool liblzma-dev libblas-dev make cmake automake \
+                       ccache ant libcppunit-dev doxygen \
                        libcrypto++-dev libACE-dev gfortran liblapack-dev \
                        libevent-dev libssh2-1-dev libicu-dev libv8-dev \
                        g++ google-perftools libgoogle-perftools-dev \
                        zlib1g-dev git pkg-config valgrind autoconf \
                        libcurl4-openssl-dev cmake libsigc++-2.0-dev
 </pre>
+2. Please also have JDK8 installed. 
 
 ## 2) User-level Setup
 ### Environment Variables
@@ -77,13 +78,13 @@ $ git submodule update --init
 **Ubuntu 12** You may choose if you want nodejs enabled `NODEJS_ENABLED=1` or disabled `NODEJS_ENABLED=0`.
 
 **Ubuntu 14** You will have to disable nodejs `NODEJS_ENABLED=0`.
-
 <pre>
 $ make all NODEJS_ENABLED=0
 </pre>
 
 To speed up compilation times you should **not** use the `-jX` argument on make, but instead give it `JOBS=X`.
 
+You would also need to add your SSH key to your github account to use `git submodule update`. Please see [github instruction](https://help.github.com/en/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
 
 ## 3) Building RTBkit
 
