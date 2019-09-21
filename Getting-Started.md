@@ -22,7 +22,7 @@ Make sure you have at least 16GB of disk for building from the source. Also, you
 1. You should run the following command to ensure you have all of the required dependencies which can be installed via apt:
 
 <pre>$ sudo apt-get install linux-tools-generic libbz2-dev python-dev scons\
-                       libtool liblzma-dev libblas-dev make cmake automake \
+                       libtool liblzma-dev libblas-dev make automake \
                        ccache ant libcppunit-dev doxygen \
                        libcrypto++-dev libACE-dev gfortran liblapack-dev \
                        libevent-dev libssh2-1-dev libicu-dev libv8-dev \
