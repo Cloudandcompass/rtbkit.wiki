@@ -1,7 +1,7 @@
 Package Install
-- [ ] linux-tools-generic
-- [ ] libbz2-dev
-- [ ] python-dev
+- [x] linux-tools-generic
+- [x] libbz2-dev
+- [ x] python-dev
 - [ ] scons
 - [ ] libtool
 - [ ] liblzma-dev
