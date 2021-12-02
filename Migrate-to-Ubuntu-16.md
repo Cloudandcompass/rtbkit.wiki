@@ -34,4 +34,4 @@ Package Install
 
 Additonal Packages
 
-- [x] libtool-dev
+- [x] libtool-bin
