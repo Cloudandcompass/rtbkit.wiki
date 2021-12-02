@@ -42,3 +42,6 @@ Changes
 ZooKeeper install:
 * Change build.xml to use new maven url 
 * Change ivy config to use https
+
+RTBkit make:
+* Added -Wno-error-unused-function to Make file
