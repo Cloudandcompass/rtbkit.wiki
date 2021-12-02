@@ -35,3 +35,4 @@ Package Install
 Additonal Packages
 
 - [x] libtool-bin
+- [x] unzip
