@@ -36,3 +36,8 @@ Additonal Packages
 
 - [x] libtool-bin
 - [x] unzip
+
+Changes
+
+`install_zookeeper:`
+	`cd zookeeper && (ulimit -v unlimited; JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64/ ant compile) && cd src/c && autoreconf -if && ./configure --prefix $(TARGET) && make -j$(JOBS) -k install && make doxygen-doc && rm -f ~/local/bin/zookeeper && cd ../.. && ln -s `pwd` ~/local/bin/zookeeper`
