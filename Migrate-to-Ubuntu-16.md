@@ -31,3 +31,7 @@ Package Install
 - [x] libcurl4-openssl-dev
 - [x] cmake 
 - [x] libsigc++-2.0-dev
+
+Additonal Packages
+
+- [x] libtool-dev
