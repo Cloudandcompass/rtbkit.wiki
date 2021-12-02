@@ -36,6 +36,7 @@ Additonal Packages
 
 - [x] libtool-bin
 - [x] unzip
+- [x] libssl-dev
 
 Changes
 
