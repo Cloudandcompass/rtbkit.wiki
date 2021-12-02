@@ -1,33 +1,33 @@
 Package Install
 - [x] linux-tools-generic
 - [x] libbz2-dev
-- [] python-dev
-- [ ] scons
-- [ ] libtool
-- [ ] liblzma-dev
-- [ ] libblas-dev
-- [ ] make 
-- [ ] automake 
-- [ ] ccache 
-- [ ] ant 
-- [ ] libcppunit-dev 
-- [ ] doxygen 
-- [ ] libcrypto++-dev
-- [ ] libACE-dev 
-- [ ] gfortran
-- [ ] liblapack-dev 
-- [ ] libevent-dev
-- [ ] libssh2-1-dev
-- [ ] libicu-dev 
-- [ ] libv8-dev 
-- [ ] g++ 
-- [ ] google-perftools 
-- [ ] libgoogle-perftools-dev 
-- [ ] zlib1g-dev 
-- [ ] git 
-- [ ] pkg-config
-- [ ] valgrind
-- [ ] autoconf 
-- [ ] libcurl4-openssl-dev
-- [ ] cmake 
-- [ ] libsigc++-2.0-dev
+- [x] python-dev
+- [x] scons
+- [x] libtool
+- [x] liblzma-dev
+- [x] libblas-dev
+- [x] make 
+- [x] automake 
+- [x] ccache 
+- [x] ant 
+- [x] libcppunit-dev 
+- [x] doxygen 
+- [x] libcrypto++-dev
+- [x] libACE-dev replaced with libace-dev
+- [x] gfortran
+- [x] liblapack-dev 
+- [x] libevent-dev
+- [x] libssh2-1-dev
+- [x] libicu-dev 
+- [x] libv8-dev 
+- [x] g++ 
+- [x] google-perftools 
+- [x] libgoogle-perftools-dev 
+- [x] zlib1g-dev 
+- [x] git 
+- [x] pkg-config
+- [x] valgrind
+- [x] autoconf 
+- [x] libcurl4-openssl-dev
+- [x] cmake 
+- [x] libsigc++-2.0-dev
