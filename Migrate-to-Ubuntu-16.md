@@ -20,7 +20,7 @@ Package Install
 - [x] libssh2-1-dev
 - [x] libicu-dev 
 - [x] libv8-dev 
-- [x] g++ 
+- [x] g++ replaced with g++-4.8
 - [x] google-perftools 
 - [x] libgoogle-perftools-dev 
 - [x] zlib1g-dev 
