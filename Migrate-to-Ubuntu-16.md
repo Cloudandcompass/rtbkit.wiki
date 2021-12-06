@@ -49,4 +49,5 @@ RTBkit make:
 
 GCC version:
 * install gcc4.8
-* update alternatives
+* update alternatives sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.8 10
+* update alternatives sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 10
