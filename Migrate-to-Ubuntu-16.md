@@ -40,6 +40,9 @@ Additonal Packages
 
 Changes
 
+RTKBit Deps:
+* update Makefile to use java 8
+
 ZooKeeper install:
 * Change build.xml to use new maven url 
 * Change ivy config to use https
