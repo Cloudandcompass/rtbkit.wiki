@@ -37,6 +37,7 @@ Additonal Packages
 - [x] libtool-bin
 - [x] unzip
 - [x] libssl-dev
+- [x] gfortran-4.8
 
 Changes
 
@@ -54,3 +55,8 @@ GCC version:
 * install gcc4.8
 * update alternatives sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.8 10
 * update alternatives sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 10
+
+Add math.h and std:: prefix to isnan() calls to the following
+*  ./jml/boosting/naive_bayes.cc
+*  ./jml/stats/distribution_ops.h
+
