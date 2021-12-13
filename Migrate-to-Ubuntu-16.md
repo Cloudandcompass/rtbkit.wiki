@@ -50,9 +50,10 @@ ZooKeeper install:
 * Change ivy config to use https
 
 RTBkit make:
-* Added -Wno-error-unused-function to Make file
-OR
-* -Wno-unused-function
+* Added the below to Makefile
+* CFLAGS +=  -Wno-unused-function
+* CFLAGS +=  -Wno-error-unused-function
+* appended CXXFLAGS += -Wno-error-unused-function -Wno-unused-function
 
 GCC version:
 * install gcc4.8
