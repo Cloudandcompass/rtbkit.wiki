@@ -43,6 +43,7 @@ Changes
 
 RTKBit Deps:
 * update Makefile to use java 8
+* add JAVA_HOME variable
 
 ZooKeeper install:
 * Change build.xml to use new maven url 
