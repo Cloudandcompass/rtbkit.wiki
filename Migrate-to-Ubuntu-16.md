@@ -52,8 +52,7 @@ ZooKeeper install:
 RTBkit make:
 * Added the below to Makefile
 * CFLAGS +=  -Wno-unused-function
-* CFLAGS +=  -Wno-error-unused-function
-* appended CXXFLAGS += -Wno-error-unused-function -Wno-unused-function
+* appended CXXFLAGS += -Wno-unused-function
 
 GCC version:
 * install gcc4.8
