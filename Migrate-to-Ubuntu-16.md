@@ -51,6 +51,8 @@ ZooKeeper install:
 
 RTBkit make:
 * Added -Wno-error-unused-function to Make file
+OR
+* -Wno-unused-function
 
 GCC version:
 * install gcc4.8
